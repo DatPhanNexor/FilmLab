@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["labs"]
+}
+
+enum LabStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  SUSPENDED
+
+  @@schema("labs")
+}
+
+enum LabStaffRole {
+  LAB_OWNER
+  STAFF
+
+  @@schema("labs")
+}
+
+model Lab {
+  id                  String       @id @default(uuid()) @db.Uuid
+  ownerId             String       @map("owner_id") @db.Uuid
+  name                String       @db.VarChar(180)
+  slug                String       @unique @db.VarChar(180)
+  description         String?      @db.Text
+  city                String       @db.VarChar(100)
+  district            String?      @db.VarChar(100)
+  address             String       @db.VarChar(300)
+  latitude            Float?       @db.DoublePrecision
+  longitude           Float?       @db.DoublePrecision
+  directoryType       String       @default("PARTNER") @map("directory_type") @db.VarChar(30)
+  sourceUrl           String?      @map("source_url") @db.VarChar(500)
+  verifiedAt          DateTime?    @map("verified_at") @db.Timestamptz(6)
+  phone               String?      @db.VarChar(30)
+  email               String?      @db.VarChar(255)
+  supportedFormats    String[]     @map("supported_formats")
+  supportedProcesses  String[]     @map("supported_processes")
+  avgTurnaroundHours  Int          @default(48) @map("avg_turnaround_hours")
+  supportsPickup      Boolean      @default(false) @map("supports_pickup")
+  ratingAvg           Decimal      @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  reviewCount         Int          @default(0) @map("review_count")
+  status              LabStatus    @default(PENDING_APPROVAL)
+  approvedBy          String?      @map("approved_by") @db.Uuid
+  approvedAt          DateTime?    @map("approved_at") @db.Timestamptz(6)
+  rejectionReason     String?      @map("rejection_reason") @db.VarChar(500)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  services            LabService[]
+  staff               LabStaff[]
+
+  @@index([status, city])
+  @@index([ownerId])
+  @@map("labs")
+  @@schema("labs")
+}
+
+model LabService {
+  id                  String   @id @default(uuid()) @db.Uuid
+  labId               String   @map("lab_id") @db.Uuid
+  name                String   @db.VarChar(180)
+  description         String?  @db.Text
+  filmFormat          String   @map("film_format") @db.VarChar(20)
+  processType         String   @map("process_type") @db.VarChar(30)
+  scanResolution      String   @default("STANDARD") @map("scan_resolution") @db.VarChar(40)
+  printOption         String   @default("NONE") @map("print_option") @db.VarChar(40)
+  priceVnd            Int      @map("price_vnd")
+  turnaroundHours     Int      @default(48) @map("turnaround_hours")
+  isActive            Boolean  @default(true) @map("is_active")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  lab                 Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+
+  @@index([labId, isActive])
+  @@index([filmFormat, processType])
+  @@map("lab_services")
+  @@schema("labs")
+}
+
+model LabStaff {
+  id        String       @id @default(uuid()) @db.Uuid
+  labId     String       @map("lab_id") @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  staffRole LabStaffRole @default(STAFF) @map("staff_role")
+  isActive  Boolean      @default(true) @map("is_active")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lab       Lab          @relation(fields: [labId], references: [id], onDelete: Cascade)
+
+  @@unique([labId, userId])
+  @@index([userId, isActive])
+  @@map("lab_staff")
+  @@schema("labs")
+}

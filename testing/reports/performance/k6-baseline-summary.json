@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-26T14:30:48.529Z",
+  "testType": "SUSTAINED_END_TO_END_BASELINE_WITHIN_GATEWAY_QUOTA",
+  "targetBaseUrl": "http://api-gateway:3000",
+  "vusMax": 5,
+  "totalRequests": 74,
+  "throughputRps": 1.64,
+  "errorRate": 0,
+  "latencyMs": {
+    "avg": 7.79,
+    "p50": 6.6,
+    "p90": 11.88,
+    "p95": 14.92,
+    "p99": 19.67,
+    "max": 23.31
+  },
+  "thresholdsPassed": true
+}

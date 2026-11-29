@@ -1,0 +1,40 @@
+{
+  "eyebrow": "PRIVATE DIGITAL FILM ARCHIVE",
+  "title": "Digital Film Archive",
+  "subtitle": "Organize your film scans into private albums with full camera, lens, and stock metadata. Downloads use 15-minute owner-scoped signed URLs.",
+  "privacyNotice": "All film scans are stored privately and never exposed publicly. AI scan quality analysis stays OFF by default until you explicitly enable per-scan consent.",
+  "albumsTitle": "My Albums",
+  "allScans": "All Scans",
+  "createAlbumTitle": "Create new album",
+  "albumTitlePlaceholder": "Example: Da Lat Trip — Portra 400",
+  "albumDescPlaceholder": "Notes about camera body, lens, or roll context...",
+  "createAlbumAction": "Create Album",
+  "deleteAlbum": "Delete album",
+  "filterStockPlaceholder": "Filter by film stock (Portra, HP5)...",
+  "filterCameraPlaceholder": "Filter by camera (Nikon FM2)...",
+  "scanCount": "{{count}} scans",
+  "emptyScans": "No scans in your private archive yet. Once your lab uploads finished scans for your orders, they will appear here.",
+  "emptyIllustrationAlt": "35mm black-and-white film canisters illustrating the digital film archive category",
+  "metadata": {
+    "filmStock": "Film stock",
+    "camera": "Camera",
+    "lens": "Lens",
+    "processType": "Process",
+    "scanSpec": "Scan spec",
+    "fileSize": "File size",
+    "album": "Album",
+    "unassigned": "No album"
+  },
+  "actions": {
+    "view": "Inspect",
+    "signedDownload": "Get 15-min Signed Link",
+    "signedReady": "Signed link ready (expires: {{time}})",
+    "analyzeQuality": "Analyze Scan Quality",
+    "aiConsentOn": "AI Consent: Enabled",
+    "aiConsentOff": "AI Consent: Disabled",
+    "toggleConsent": "Toggle AI Consent",
+    "deleteScan": "Delete scan"
+  },
+  "viewerTitle": "Film Scan Details",
+  "viewerPrivateNote": "Original asset is protected in private storage ({{provider}}). Generate a temporary signed URL to access the full-resolution master file."
+}

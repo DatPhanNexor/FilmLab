@@ -1,0 +1,12 @@
+# FilmLab Enterprise AI Platform — Snyk Security Policy
+# No broad vulnerability or CVE exclusions are permitted.
+version: v1.25.0
+exclude:
+  global:
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/build/**"
+    - "**/coverage/**"
+    - "mobile/.dart_tool/**"
+    - "backend/prisma/*/generated/**"
+    - "testing/reports/**"

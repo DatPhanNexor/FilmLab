@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build artifacts
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.crt
+*.key
+
+# Prisma generated clients (re-generated via npm run prisma:generate)
+backend/prisma/*/generated/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Testing & reports (keep structure, ignore heavy generated traces)
+playwright-report/
+test-results/
+
+# Flutter / Dart / Android
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins*
+mobile/android/.gradle/
+mobile/android/local.properties
+*.apk
+*.aab
+
+# AI large artifacts (never commit weights or raw datasets)
+research/ai/datasets/raw/
+*.onnx
+*.pt
+*.bin
+*.safetensors
+
+# Private scans & dumps
+*.sql.gz
+*.dump
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db

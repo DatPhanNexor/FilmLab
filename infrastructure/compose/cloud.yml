@@ -1,0 +1,100 @@
+# FilmLab Mode 4 — CLOUD HYBRID Override (Supabase PostgreSQL Cloud + Supabase Auth + Gemini API)
+# Usage (after configuring .env with real Supabase & Gemini credentials):
+#   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml up -d --no-deps api-gateway frontend profile lab order workflow media payment logistics marketplace community review ai notification platform-operations rabbitmq
+# Notes:
+#   - Disables ALLOW_DEV_JWT_FALLBACK (enforces Supabase ES256 JWKS / JWT verification).
+#   - Uses external SUPABASE_DATABASE_URL (Session Pooler) with PG_POOL_MAX=1 per service (13 * 1 = 13 <= Supabase free pool budget).
+#   - Does NOT require local postgres container when invoked with --no-deps.
+name: film-lab
+
+x-cloud-common: &cloud-common
+  environment:
+    NODE_ENV: production
+    ALLOW_DEV_JWT_FALLBACK: "false"
+    PG_POOL_MAX: "${PG_POOL_MAX:-1}"
+    PG_SSL_CA_PATH: "${PG_SSL_CA_PATH_CONTAINER:-}"
+    SUPABASE_URL: "${SUPABASE_URL}"
+    SUPABASE_JWKS_URL: "${SUPABASE_JWKS_URL}"
+    SUPABASE_JWT_SECRET: "${SUPABASE_JWT_SECRET:-}"
+    SUPABASE_AUDIENCE: "${SUPABASE_AUDIENCE:-authenticated}"
+    SUPABASE_DATABASE_URL: "${SUPABASE_DATABASE_URL:-}"
+    DATABASE_URL: "${SUPABASE_DATABASE_URL:-${DATABASE_URL}}"
+  volumes:
+    - ./infrastructure/certs:/app/certs:ro
+
+services:
+  frontend:
+    build:
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:-http://localhost:3000/api/v1}"
+        VITE_DEMO_MODE: "false"
+        VITE_SUPABASE_URL: "${VITE_SUPABASE_URL:-${SUPABASE_URL}}"
+        VITE_SUPABASE_PUBLISHABLE_KEY: "${VITE_SUPABASE_PUBLISHABLE_KEY:-${SUPABASE_PUBLISHABLE_KEY}}"
+  profile:
+    <<: *cloud-common
+  lab:
+    <<: *cloud-common
+  order:
+    <<: *cloud-common
+  workflow:
+    <<: *cloud-common
+  media:
+    environment:
+      NODE_ENV: production
+      ALLOW_DEV_JWT_FALLBACK: "false"
+      PG_POOL_MAX: "${PG_POOL_MAX:-1}"
+      PG_SSL_CA_PATH: "${PG_SSL_CA_PATH_CONTAINER:-}"
+      SUPABASE_DATABASE_URL: "${SUPABASE_DATABASE_URL:-}"
+      DATABASE_URL: "${SUPABASE_DATABASE_URL:-${DATABASE_URL}}"
+      SUPABASE_URL: "${SUPABASE_URL}"
+      SUPABASE_JWKS_URL: "${SUPABASE_JWKS_URL}"
+      SUPABASE_JWT_SECRET: "${SUPABASE_JWT_SECRET:-}"
+      SUPABASE_AUDIENCE: "${SUPABASE_AUDIENCE:-authenticated}"
+      SUPABASE_SECRET_KEY: "${SUPABASE_SECRET_KEY:-}"
+      SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY:-}"
+      SUPABASE_STORAGE_BUCKET_SCANS: "${SUPABASE_STORAGE_BUCKET_SCANS:-film-scans-private}"
+      MEDIA_SIGNING_SECRET: "${MEDIA_SIGNING_SECRET:-${INTERNAL_SERVICE_SECRET}}"
+    volumes:
+      - ./infrastructure/certs:/app/certs:ro
+  payment:
+    <<: *cloud-common
+  logistics:
+    <<: *cloud-common
+  marketplace:
+    <<: *cloud-common
+  community:
+    <<: *cloud-common
+  review:
+    <<: *cloud-common
+  ai:
+    environment:
+      NODE_ENV: production
+      ALLOW_DEV_JWT_FALLBACK: "false"
+      PG_POOL_MAX: "${PG_POOL_MAX:-1}"
+      PG_SSL_CA_PATH: "${PG_SSL_CA_PATH_CONTAINER:-}"
+      SUPABASE_DATABASE_URL: "${SUPABASE_DATABASE_URL:-}"
+      DATABASE_URL: "${SUPABASE_DATABASE_URL:-${DATABASE_URL}}"
+      SUPABASE_URL: "${SUPABASE_URL}"
+      SUPABASE_JWKS_URL: "${SUPABASE_JWKS_URL}"
+      SUPABASE_JWT_SECRET: "${SUPABASE_JWT_SECRET:-}"
+      SUPABASE_AUDIENCE: "${SUPABASE_AUDIENCE:-authenticated}"
+      AI_PROVIDER: "${AI_PROVIDER:-gemini}"
+      AI_DISABLE_PAID_FALLBACK: "true"
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      GEMINI_MODEL_ID: "${GEMINI_MODEL_ID:-gemini-3.5-flash-lite}"
+      GEMINI_EMBEDDING_MODEL_ID: "${GEMINI_EMBEDDING_MODEL_ID:-gemini-embedding-2}"
+    volumes:
+      - ./infrastructure/certs:/app/certs:ro
+  notification:
+    <<: *cloud-common
+  platform-operations:
+    <<: *cloud-common
+  api-gateway:
+    environment:
+      NODE_ENV: production
+      ALLOW_DEV_JWT_FALLBACK: "false"
+      TRUST_PROXY_HOPS: "${TRUST_PROXY_HOPS:-1}"
+      SUPABASE_URL: "${SUPABASE_URL}"
+      SUPABASE_JWKS_URL: "${SUPABASE_JWKS_URL}"
+      SUPABASE_JWT_SECRET: "${SUPABASE_JWT_SECRET:-}"
+      SUPABASE_AUDIENCE: "${SUPABASE_AUDIENCE:-authenticated}"

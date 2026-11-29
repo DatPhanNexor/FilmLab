@@ -1,0 +1,309 @@
+name: FilmLab DevSecOps 2026
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly automated security sweep (Monday 02:00 UTC)
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devsecops-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets-audit:
+    name: Secrets Detection (Gitleaks & GitGuardian)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks working-tree & git history scan
+        run: |
+          mkdir -p testing/reports/security
+          docker run --rm -v "${{ github.workspace }}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            dir /repo --verbose --redact --report-format sarif --report-path /repo/testing/reports/security/gitleaks-dir.sarif
+          docker run --rm -v "${{ github.workspace }}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --verbose --redact --report-format sarif --report-path /repo/testing/reports/security/gitleaks.sarif
+
+      - name: Run GitGuardian ggshield scan (non-fork event with GITGUARDIAN_API_KEY)
+        if: >-
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+        run: |
+          if [ -z "${GITGUARDIAN_API_KEY:-}" ]; then
+            echo "GITGUARDIAN_API_KEY secret not configured; skipping GitGuardian cloud scan."
+            exit 0
+          fi
+          docker run --rm -e GITGUARDIAN_API_KEY -v "${{ github.workspace }}:/data" -w /data gitguardian/ggshield:v1.57.0 \
+            secret scan ci --show-secrets=false
+
+      - name: Upload Secret Scan SARIF Artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: secret-scan-reports
+          path: |
+            testing/reports/security/gitleaks-dir.sarif
+            testing/reports/security/gitleaks.sarif
+          if-no-files-found: ignore
+
+  sast-semgrep:
+    name: SAST (Semgrep Cloud / OSS & Custom FilmLab Rules)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Setup Python 3.12 & Pinned Semgrep CLI
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Install Semgrep CLI
+        run: python -m pip install --no-cache-dir "semgrep==1.187.0"
+
+      - name: Validate custom Semgrep rules against regression fixtures
+        run: semgrep --test --config testing/security/semgrep/filmlab-security-rules.yml testing/security/semgrep/rule-tests.ts
+
+      - name: Run Semgrep AppSec Cloud CI (when SEMGREP_APP_TOKEN configured)
+        if: >-
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+        run: |
+          if [ -z "${SEMGREP_APP_TOKEN:-}" ]; then
+            echo "SEMGREP_APP_TOKEN secret not configured; skipping Semgrep AppSec Cloud sync."
+            exit 0
+          fi
+          semgrep ci
+
+      - name: Run Semgrep OSS + Custom FilmLab Security Gate
+        run: |
+          mkdir -p testing/reports/security
+          semgrep scan --config p/security-audit --config p/owasp-top-ten --config p/typescript \
+            --config testing/security/semgrep/filmlab-security-rules.yml \
+            --error --sarif --sarif-output=testing/reports/security/semgrep.sarif \
+            backend/apps backend/libs frontend/src mobile/lib infrastructure
+
+      - name: Upload Semgrep SARIF to GitHub Security (when GHAS / Public Repo available)
+        if: >-
+          (!github.event.repository.private || vars.ENABLE_GH_CODE_SCANNING == 'true') &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: testing/reports/security/semgrep.sarif
+          category: semgrep
+
+      - name: Upload Semgrep SARIF Artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: semgrep-sarif-report
+          path: testing/reports/security/semgrep.sarif
+
+  sca-and-sbom:
+    name: SCA (npm audit, Trivy FS, Snyk Open Source & Code) & SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+
+      - name: Run npm audit (--omit=dev high severity gate) on Backend & Frontend
+        run: |
+          npm --prefix backend ci --ignore-scripts
+          npm --prefix backend audit --omit=dev --audit-level=high
+          npm --prefix frontend ci --ignore-scripts
+          npm --prefix frontend audit --omit=dev --audit-level=high
+
+      - name: Trivy Filesystem Vulnerability Scan (CRITICAL & HIGH gate)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'testing/reports/security/trivy-fs.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+      - name: Generate CycloneDX Repository SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: '.'
+          format: 'cyclonedx-json'
+          output-file: 'testing/reports/security/sbom/filmlab-repo-cyclonedx.json'
+
+      - name: Run Snyk Open-Source & Snyk Code Scan (when SNYK_TOKEN configured)
+        if: >-
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "${SNYK_TOKEN:-}" ]; then
+            echo "SNYK_TOKEN secret not configured; skipping Snyk Cloud SCA/Code."
+            exit 0
+          fi
+          npm install --no-save snyk@1.1309.0
+          npx snyk test backend/package.json --severity-threshold=high --prune-repeated-subdependencies
+          npx snyk test frontend/package.json --severity-threshold=high --prune-repeated-subdependencies
+          if [ "${{ vars.ENABLE_SNYK_CODE }}" = "true" ]; then
+            npx snyk code test --severity-threshold=high backend/apps backend/libs frontend/src
+          else
+            echo "ENABLE_SNYK_CODE != true; skipping Snyk Code (enable in Snyk Org settings -> set repo variable ENABLE_SNYK_CODE=true)."
+          fi
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            npx snyk monitor backend/package.json --project-name=filmlab-backend
+            npx snyk monitor frontend/package.json --project-name=filmlab-frontend
+          fi
+
+      - name: Upload Trivy FS SARIF to GitHub Security (when GHAS / Public Repo available)
+        if: >-
+          always() &&
+          (!github.event.repository.private || vars.ENABLE_GH_CODE_SCANNING == 'true') &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: testing/reports/security/trivy-fs.sarif
+          category: trivy-fs
+
+      - name: Upload SCA & SBOM Artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: sca-and-sbom-reports
+          path: |
+            testing/reports/security/trivy-fs.sarif
+            testing/reports/security/sbom/filmlab-repo-cyclonedx.json
+          if-no-files-found: ignore
+
+  iac-and-container-security:
+    name: IaC Config & Representative Container Image Security (Trivy & Snyk Container)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+
+      - name: Trivy IaC Misconfiguration Scan (Dockerfiles & Compose)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'config'
+          scan-ref: 'infrastructure'
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+      - name: Build Representative Runtime Images (api-gateway & frontend)
+        run: |
+          docker build -f infrastructure/docker/backend.Dockerfile --build-arg SERVICE_NAME=api-gateway -t filmlab-api-gateway:ci ./backend
+          docker build -f infrastructure/docker/web.Dockerfile -t filmlab-frontend:ci ./frontend
+
+      - name: Trivy Container Image Scan (api-gateway)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'image'
+          image-ref: 'filmlab-api-gateway:ci'
+          format: 'sarif'
+          output: 'testing/reports/security/trivy-image-gateway.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+      - name: Trivy Container Image Scan (frontend)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'image'
+          image-ref: 'filmlab-frontend:ci'
+          format: 'sarif'
+          output: 'testing/reports/security/trivy-image-frontend.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+      - name: Snyk Container Scan on Representative Images (Quota-Safe, when SNYK_TOKEN set)
+        if: >-
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "${SNYK_TOKEN:-}" ]; then
+            echo "SNYK_TOKEN secret not configured; skipping Snyk Container scan."
+            exit 0
+          fi
+          npm install --no-save snyk@1.1309.0
+          npx snyk container test filmlab-api-gateway:ci --file=infrastructure/docker/backend.Dockerfile --severity-threshold=high --exclude-app-vulns
+          npx snyk container test filmlab-frontend:ci --file=infrastructure/docker/web.Dockerfile --severity-threshold=high --exclude-app-vulns
+
+      - name: Upload Trivy Container SARIF (when GHAS / Public Repo available)
+        if: >-
+          always() &&
+          (!github.event.repository.private || vars.ENABLE_GH_CODE_SCANNING == 'true') &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: testing/reports/security/trivy-image-gateway.sarif
+          category: trivy-container-gateway
+
+      - name: Upload Container Security Artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: trivy-container-reports
+          path: |
+            testing/reports/security/trivy-image-gateway.sarif
+            testing/reports/security/trivy-image-frontend.sarif
+          if-no-files-found: ignore
+
+  security-regression-tests:
+    name: Targeted Security & Integration Regression Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+
+      - name: Run Targeted Backend Security & Cloud Tests
+        working-directory: backend
+        run: |
+          npm ci --ignore-scripts
+          npm run prisma:generate:core
+          node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand \
+            test/unit/v6-cloud-integration.spec.ts \
+            test/e2e/security-hardening.spec.ts \
+            test/e2e/db-least-privilege.spec.ts
+
+      - name: Run Targeted Frontend Security, Auth & Parity Tests
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm test

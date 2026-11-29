@@ -1,0 +1,14 @@
+# FilmLab Semgrep Ignore Paths (generated artifacts & dependencies only)
+node_modules/
+dist/
+build/
+coverage/
+.dart_tool/
+backend/prisma/*/generated/
+testing/reports/
+package-lock.json
+*.min.js
+*.apk
+*.aab
+*.onnx
+*.safetensors

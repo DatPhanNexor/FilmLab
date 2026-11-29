@@ -1,0 +1,76 @@
+{
+  "eyebrow": "CHỢ THIẾT BỊ & PHIM ANALOG",
+  "title": "Chợ thiết bị nhiếp ảnh phim",
+  "subtitle": "Mua bán và trao đổi máy ảnh phim, ống kính, cuộn phim và dụng cụ phòng tối giữa các thành viên cộng đồng FilmLab.",
+  "sandboxNotice": "Chế độ giao dịch mô phỏng (Sandbox): Mọi đề nghị mua hoặc trao đổi trên chợ đều là mô phỏng an toàn, không thu tiền thật và không yêu cầu nhập thẻ ngân hàng.",
+  "tabs": {
+    "browse": "Tin đăng đang mở",
+    "myTransactions": "Giao dịch của tôi",
+    "create": "Đăng tin mới"
+  },
+  "categories": {
+    "ALL": "Tất cả",
+    "CAMERA": "Máy ảnh phim",
+    "LENS": "Ống kính",
+    "FILM_ROLL": "Cuộn phim",
+    "DARKROOM": "Phòng tối",
+    "ACCESSORY": "Phụ kiện"
+  },
+  "listingTypes": {
+    "SALE": "Bán",
+    "EXCHANGE": "Trao đổi"
+  },
+  "conditions": {
+    "NEW": "Mới 100%",
+    "MINT": "Như mới (Mint)",
+    "GOOD": "Tốt",
+    "FAIR": "Khá"
+  },
+  "statuses": {
+    "ACTIVE": "Đang mở",
+    "SOLD": "Đã giao dịch",
+    "HIDDEN": "Đã ẩn",
+    "PENDING_SANDBOX": "Đang chờ (Sandbox)",
+    "ACCEPTED": "Đã chấp nhận (Sandbox)",
+    "DECLINED": "Đã từ chối",
+    "CANCELLED": "Đã hủy"
+  },
+  "editorialPhotoAlt": "Bộ sưu tập máy ảnh phim cổ điển, ống kính và cuộn phim trên bàn gỗ",
+  "editorialCaption": "Ảnh minh họa danh mục thiết bị — không phải ảnh sản phẩm của từng người đăng.",
+  "searchPlaceholder": "Tìm máy ảnh, ống kính, cuộn phim...",
+  "createForm": {
+    "title": "Tiêu đề tin đăng",
+    "category": "Danh mục",
+    "listingType": "Hình thức",
+    "priceVnd": "Giá đề xuất (VND)",
+    "condition": "Tình trạng",
+    "description": "Mô tả chi tiết tình trạng hoạt động & phụ kiện đi kèm",
+    "submit": "Đăng tin lên chợ",
+    "created": "Đã đăng tin thành công."
+  },
+  "actions": {
+    "offer": "Gửi đề nghị (Sandbox)",
+    "markSold": "Đánh dấu đã giao dịch",
+    "report": "Báo cáo tin đăng",
+    "reported": "Đã ghi nhận báo cáo gửi quản trị viên.",
+    "offerSubmitted": "Đã gửi đề nghị mô phỏng thành công.",
+    "acceptOffer": "Chấp nhận đề nghị",
+    "declineOffer": "Từ chối đề nghị",
+    "cancelOffer": "Hủy đề nghị",
+    "offerUpdated": "Đã cập nhật trạng thái giao dịch mô phỏng.",
+    "rateSeller": "Đánh giá người bán",
+    "sellerRated": "Đã gửi đánh giá người bán thành công.",
+    "sellerReviewPlaceholder": "Nhận xét nhanh về mức độ uy tín của người bán..."
+  },
+  "offerModal": {
+    "title": "Gửi đề nghị mua / trao đổi (Sandbox)",
+    "offerType": "Loại đề nghị",
+    "purchase": "Đề nghị mua",
+    "exchange": "Đề nghị trao đổi",
+    "offerPrice": "Mức giá đề xuất (VND)",
+    "note": "Lời nhắn cho người đăng",
+    "submit": "Xác nhận gửi đề nghị"
+  },
+  "empty": "Chưa có tin đăng nào phù hợp bộ lọc.",
+  "emptyTransactions": "Bạn chưa có giao dịch mô phỏng nào."
+}

@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-11-28T19:53:15.904Z",
+  "authMode": "DEV_TOKEN_BLOCKED_HTTP_403",
+  "datasetLabel": "SYNTHETIC_TECHNICAL_FIXTURE",
+  "realWorldResearchBenchmarkStatus": "NOT_EVALUATED",
+  "onnxDeepLearningStatus": "NOT_EVALUATED",
+  "scientificHonestyDisclaimer": "Metrics below verify harness & endpoint correctness on synthetic technical fixtures only. Real-world photography accuracy and ONNX defect inference remain NOT_EVALUATED.",
+  "recommendationFixtureComparison": {
+    "popularity": {
+      "httpStatus": 201,
+      "rankedIds": [
+        "lab-a"
+      ],
+      "excludedIncompatibleCount": 2,
+      "precisionAt1": 1,
+      "hitRateAt3": 1,
+      "ndcgAt3": 1,
+      "mrr": 1
+    },
+    "rule": {
+      "httpStatus": 201,
+      "rankedIds": [
+        "lab-a"
+      ],
+      "excludedIncompatibleCount": 2,
+      "precisionAt1": 1,
+      "hitRateAt3": 1,
+      "ndcgAt3": 1,
+      "mrr": 1
+    },
+    "content": {
+      "httpStatus": 201,
+      "rankedIds": [
+        "lab-a"
+      ],
+      "excludedIncompatibleCount": 2,
+      "precisionAt1": 1,
+      "hitRateAt3": 1,
+      "ndcgAt3": 1,
+      "mrr": 1
+    },
+    "hybrid": {
+      "httpStatus": 201,
+      "rankedIds": [
+        "lab-a"
+      ],
+      "excludedIncompatibleCount": 2,
+      "precisionAt1": 1,
+      "hitRateAt3": 1,
+      "ndcgAt3": 1,
+      "mrr": 1
+    }
+  },
+  "knowledgeGraphFixtureMetrics": {
+    "graphHttpStatus": 200,
+    "entityCount": 16,
+    "relationCount": 25,
+    "portraNeighborsCount": 3,
+    "hp5NeighborsCount": 4,
+    "portraProcessedByC41": true,
+    "hp5ProcessedByBw": true
+  },
+  "semanticSearchFixtureMetrics": {
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
+  },
+  "ragSafetyAndGrounding": {
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
+  },
+  "cvScanQualityGate": {
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
+  }
+}

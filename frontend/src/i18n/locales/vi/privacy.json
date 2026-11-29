@@ -1,0 +1,105 @@
+{
+  "eyebrow": "QUYỀN RIÊNG TƯ & DỮ LIỆU",
+  "title": "Chính sách bảo mật",
+  "subtitle": "Tài liệu dự thảo mô tả cách FilmLab xử lý dữ liệu dựa trên các luồng nghiệp vụ và lưu trữ đang vận hành thực tế.",
+  "draftNoticeTitle": "Bản dự thảo chờ hoàn thiện thông tin đơn vị vận hành",
+  "draftNoticeBody": "Thông tin pháp nhân chính thức, ngày hiệu lực, thời hạn lưu trữ bắt buộc và địa chỉ liên hệ bảo vệ dữ liệu đang chờ đơn vị chủ quản và bộ phận pháp lý phê duyệt trước khi công bố thương mại.",
+  "tocTitle": "Mục lục chính sách",
+  "sections": [
+    {
+      "id": "scope",
+      "title": "1. Phạm vi áp dụng",
+      "paragraphs": [
+        "Chính sách này mô tả cách nền tảng web và ứng dụng di động FilmLab thu thập, sử dụng và bảo vệ thông tin khi bạn tạo tài khoản, tìm kiếm phòng lab, đặt đơn tráng phim, theo dõi quy trình phòng tối hoặc sử dụng các tính năng cộng đồng và trợ lý nhiếp ảnh.",
+        "Tài liệu này phản ánh đúng các luồng dữ liệu đang được cài đặt trong hệ thống và không cấu thành cam kết tuân thủ chứng chỉ pháp lý riêng nếu chưa được đơn vị vận hành công bố."
+      ]
+    },
+    {
+      "id": "data-collected",
+      "title": "2. Thông tin được thu thập",
+      "paragraphs": [
+        "Thông tin tài khoản và hồ sơ: địa chỉ email, mật khẩu xác thực (do dịch vụ xác thực xử lý), họ tên, thành phố, số điện thoại và đường dẫn ảnh đại diện nếu bạn cập nhật.",
+        "Thông tin đơn hàng và giao nhận: phòng lab được chọn, gói dịch vụ, loại phim, số lượng cuộn, ghi chú kỹ thuật, địa chỉ lấy/giao phim do bạn chủ động nhập khi chọn hình thức giao nhận.",
+        "Thông tin thiết bị, tùy chọn hiển thị và vị trí tùy chọn: lựa chọn ngôn ngữ (VI/EN) và giao diện (Sáng/Tối/Theo hệ thống). Khi bạn chủ động nhấn nút Tìm lab gần tôi, trình duyệt sẽ xin quyền vị trí để tính khoảng cách đường chim bay tới các phòng lab trong phiên làm việc hiện tại; tọa độ vị trí không được lưu cố định vào hồ sơ tài khoản."
+      ]
+    },
+    {
+      "id": "how-used",
+      "title": "3. Mục đích xử lý dữ liệu",
+      "paragraphs": [
+        "Xác thực phiên làm việc và áp dụng phân quyền tài khoản phù hợp (Khách hàng, Chủ phòng lab, Nhân viên phòng tối, Quản trị viên).",
+        "Chuyển thông tin đơn hàng, danh sách cuộn phim và yêu cầu giao nhận tới đúng phòng lab mà bạn chọn xử lý.",
+        "Tính toán và lưu cố định tổng giá trị đơn hàng bằng VND theo bảng giá hiện hành, cập nhật 8 giai đoạn tiến độ xử lý và trả kết quả qua liên kết tải xuống riêng tư."
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "4. Chia sẻ dữ liệu và bên thứ ba",
+      "paragraphs": [
+        "Phòng lab đối tác: chỉ nhận thông tin đơn hàng, thông số cuộn phim và địa chỉ giao nhận liên quan trực tiếp đến đơn đặt tại chính phòng lab đó.",
+        "Nhà cung cấp hạ tầng bên ngoài: khi cấu hình môi trường đám mây được bật, dữ liệu xác thực, cơ sở dữ liệu và tệp ảnh scan riêng tư có thể được truyền tải và lưu trữ trên dịch vụ đám mây của Supabase; câu hỏi gửi tới trợ lý AI có thể được gửi tới dịch vụ Google Gemini API.",
+        "FilmLab không bán dữ liệu cá nhân hoặc sử dụng SDK quảng cáo của bên thứ ba."
+      ]
+    },
+    {
+      "id": "film-scans",
+      "title": "5. Ảnh scan và nội dung cá nhân",
+      "paragraphs": [
+        "Ảnh scan tải lên thuộc phạm vi đơn hàng được cấu hình hướng tới kho lưu trữ riêng tư (không công khai). Hệ thống kiểm tra định dạng tệp hợp lệ (JPEG, PNG, WebP, TIFF) trong giới hạn dung lượng quy định.",
+        "Đường dẫn tải lên và tải xuống được cấp dưới dạng liên kết ký tạm thời có thời hạn 15 phút và kiểm tra quyền sở hữu tài khoản trước khi cấp phát."
+      ]
+    },
+    {
+      "id": "ai-services",
+      "title": "6. Dịch vụ trí tuệ nhân tạo",
+      "paragraphs": [
+        "Tính năng hỏi đáp trợ lý nhiếp ảnh sử dụng nguồn kiến thức được phê duyệt và dịch vụ Google Gemini API khi có khóa cấu hình hợp lệ. Theo điều khoản Gói Miễn phí (Free Tier) của Google AI Studio khi chưa bật thanh toán trả phí, dữ liệu gửi trong truy vấn trợ lý có thể được Google sử dụng để cải thiện dịch vụ theo chính sách của Google — vui lòng không nhập thông tin định danh cá nhân vào khung hỏi đáp AI.",
+        "Các chức năng đánh giá chất lượng ảnh scan yêu cầu cờ xác nhận đồng ý riêng cho từng ảnh và từ chối xử lý nếu thiếu sự đồng ý này."
+      ]
+    },
+    {
+      "id": "user-rights",
+      "title": "7. Quyền riêng tư và lựa chọn của người dùng",
+      "paragraphs": [
+        "Bạn có quyền chỉnh sửa họ tên, số điện thoại, thành phố và tùy chọn giao diện/ngôn ngữ trong hồ sơ cá nhân, hủy đơn hàng khi đơn còn ở trạng thái Chờ xác nhận, và quyết định có đồng ý phân tích AI đối với từng ảnh scan hay không.",
+        "Lưu ý hiện trạng: chức năng tự động xóa vĩnh viễn tài khoản hoặc xuất toàn bộ dữ liệu trực tuyến chưa được kích hoạt trong phiên bản phần mềm hiện tại; mọi yêu cầu xóa dữ liệu cần thực hiện theo quy trình của đơn vị vận hành khi được công bố."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "8. Lưu trữ và xóa dữ liệu",
+      "paragraphs": [
+        "Thông tin đơn hàng, lịch sử trạng thái cuộn phim và nhật ký kiểm toán được lưu giữ trong cơ sở dữ liệu nhằm phục vụ tra cứu tiến độ và đối soát đơn giá. Thời hạn lưu trữ cụ thể và lịch xóa định kỳ chưa được thiết lập cố định bằng chính sách tự động và đang chờ đơn vị chủ quản quyết định."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "9. Bảo vệ thông tin",
+      "paragraphs": [
+        "Hệ thống áp dụng xác thực phiên bằng chữ ký số, kiểm tra quyền truy cập theo vai trò và quyền sở hữu đối tượng trên máy chủ, đồng thời kết nối qua kênh mã hóa vận chuyển khi triển khai môi trường trực tuyến.",
+        "Không có hệ thống trực tuyến nào có thể bảo đảm an toàn tuyệt đối trước mọi rủi ro mạng; người dùng nên sử dụng mật khẩu mạnh và đăng xuất khi dùng thiết bị dùng chung."
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "10. Cookie và lưu trữ cục bộ",
+      "paragraphs": [
+        "Phiên bản Web hiện sử dụng bộ nhớ cục bộ của trình duyệt (localStorage) để lưu lựa chọn ngôn ngữ, chủ đề hiển thị và mã phiên đăng nhập sau xác thực (ứng dụng di động dùng vùng lưu trữ bảo mật trên thiết bị cho mã phiên). Nền tảng không sử dụng cookie theo dõi quảng cáo."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "11. Thay đổi chính sách",
+      "paragraphs": [
+        "Chính sách bảo mật có thể được cập nhật khi bổ sung tính năng mới hoặc khi đơn vị vận hành chính thức công bố pháp nhân và quy định lưu trữ. Phiên bản cập nhật sẽ được hiển thị tại trang này cùng ngày áp dụng chính thức khi được phê duyệt."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "12. Thông tin liên hệ",
+      "paragraphs": [
+        "Đơn vị vận hành, địa chỉ trụ sở, người phụ trách bảo vệ dữ liệu và hộp thư liên hệ quyền riêng tư chính thức: Đang chờ chủ sở hữu nền tảng cấu hình và phê duyệt trước khi vận hành thương mại."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "filmlab-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FilmLab Enterprise AI Platform — NestJS Microservices Monorepo (13 Business Services + 1 API Gateway)",
+  "scripts": {
+    "build:gateway": "nest build api-gateway",
+    "build:profile": "nest build profile",
+    "build:lab": "nest build lab",
+    "build:order": "nest build order",
+    "build:workflow": "nest build workflow",
+    "build:core": "npm run build:gateway && npm run build:profile && npm run build:lab && npm run build:order && npm run build:workflow",
+    "build:phase2": "nest build media && nest build payment && nest build logistics && nest build marketplace && nest build community && nest build review && nest build ai && nest build notification && nest build platform-operations",
+    "build:all": "npm run build:core && npm run build:phase2",
+    "start:gateway": "SERVICE_NAME=api-gateway node -r ./register-paths.js dist/apps/api-gateway/apps/api-gateway/src/main.js",
+    "start:profile": "SERVICE_NAME=profile node -r ./register-paths.js dist/apps/profile/apps/profile/src/main.js",
+    "start:lab": "SERVICE_NAME=lab node -r ./register-paths.js dist/apps/lab/apps/lab/src/main.js",
+    "start:order": "SERVICE_NAME=order node -r ./register-paths.js dist/apps/order/apps/order/src/main.js",
+    "start:workflow": "SERVICE_NAME=workflow node -r ./register-paths.js dist/apps/workflow/apps/workflow/src/main.js",
+    "prisma:generate:core": "prisma generate --schema=prisma/profiles/schema.prisma && prisma generate --schema=prisma/labs/schema.prisma && prisma generate --schema=prisma/orders/schema.prisma && prisma generate --schema=prisma/workflows/schema.prisma",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage",
+    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --testPathPattern=test/e2e"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@nestjs/swagger": "12.1.3",
+    "@nestjs/throttler": "6.8.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "amqplib": "0.10.9",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "helmet": "8.3.0",
+    "jose": "6.2.18",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nestjs/cli": "12.0.15",
+    "@nestjs/testing": "12.6.3",
+    "@types/amqplib": "0.10.7",
+    "@types/express": "5.0.6",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.0.0",
+    "@types/pg": "8.20.0",
+    "@types/supertest": "6.0.3",
+    "eslint": "^10.15.0",
+    "jest": "30.5.2",
+    "prisma": "7.10.1",
+    "supertest": "7.3.2",
+    "ts-jest": "29.4.15",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.5"
+    }
+  }
+}

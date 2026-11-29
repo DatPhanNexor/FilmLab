@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FilmLab: Start Core (Docker film-lab)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./scripts/start-core.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "FilmLab: Start Full 13 Services (Docker film-lab)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./scripts/start-full.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "FilmLab: Verify All Quality Gates",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./scripts/verify-all.ps1",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "FilmLab: Health Check",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./scripts/health-check.ps1",
+      "problemMatcher": []
+    }
+  ]
+}

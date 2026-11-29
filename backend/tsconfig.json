@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": false,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@filmlab/contracts": ["./libs/contracts/src"],
+      "@filmlab/contracts/*": ["./libs/contracts/src/*"],
+      "@filmlab/common": ["./libs/common/src"],
+      "@filmlab/common/*": ["./libs/common/src/*"],
+      "@filmlab/auth": ["./libs/auth/src"],
+      "@filmlab/auth/*": ["./libs/auth/src/*"],
+      "@filmlab/messaging": ["./libs/messaging/src"],
+      "@filmlab/messaging/*": ["./libs/messaging/src/*"],
+      "@filmlab/observability": ["./libs/observability/src"],
+      "@filmlab/observability/*": ["./libs/observability/src/*"],
+      "@filmlab/configuration": ["./libs/configuration/src"],
+      "@filmlab/configuration/*": ["./libs/configuration/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "coverage", "prisma/**/generated"]
+}

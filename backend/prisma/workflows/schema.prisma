@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["workflows"]
+}
+
+enum FilmJobStage {
+  WAITING_FOR_FILM
+  RECEIVED
+  DEVELOPING
+  WASHING
+  DRYING
+  SCANNING
+  QC
+  COMPLETED
+
+  @@schema("workflows")
+}
+
+model FilmJob {
+  id                  String       @id @default(uuid()) @db.Uuid
+  orderId             String       @map("order_id") @db.Uuid
+  orderCode           String       @map("order_code") @db.VarChar(32)
+  orderItemId         String       @unique @map("order_item_id") @db.Uuid
+  customerId          String       @map("customer_id") @db.Uuid
+  labId               String       @map("lab_id") @db.Uuid
+  serviceNameSnapshot String       @map("service_name_snapshot") @db.VarChar(180)
+  filmStock           String       @map("film_stock") @db.VarChar(100)
+  filmFormat          String       @map("film_format") @db.VarChar(20)
+  processType         String       @map("process_type") @db.VarChar(30)
+  scanResolution      String       @map("scan_resolution") @db.VarChar(40)
+  stage               FilmJobStage @default(WAITING_FOR_FILM)
+  assignedStaffId     String?      @map("assigned_staff_id") @db.Uuid
+  completedAt         DateTime?    @map("completed_at") @db.Timestamptz(6)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  history             JobHistory[]
+
+  @@index([orderId])
+  @@index([labId, stage])
+  @@index([customerId])
+  @@map("film_jobs")
+  @@schema("workflows")
+}
+
+model JobHistory {
+  id        String        @id @default(uuid()) @db.Uuid
+  jobId     String        @map("job_id") @db.Uuid
+  fromStage FilmJobStage? @map("from_stage")
+  toStage   FilmJobStage  @map("to_stage")
+  actorId   String        @map("actor_id") @db.Uuid
+  actorRole String        @map("actor_role") @db.VarChar(40)
+  note      String?       @db.VarChar(500)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  job       FilmJob       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt])
+  @@map("job_history")
+  @@schema("workflows")
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid()) @db.Uuid
+  eventType     String    @map("event_type") @db.VarChar(100)
+  aggregateId   String    @map("aggregate_id") @db.Uuid
+  correlationId String    @map("correlation_id") @db.VarChar(100)
+  payload       Json
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(6)
+  retryCount    Int       @default(0) @map("retry_count")
+  lastError     String?   @map("last_error") @db.Text
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([publishedAt, createdAt])
+  @@map("outbox_events")
+  @@schema("workflows")
+}
+
+model ProcessedEvent {
+  eventId     String   @id @map("event_id") @db.Uuid
+  eventType   String   @map("event_type") @db.VarChar(100)
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+
+  @@map("processed_events")
+  @@schema("workflows")
+}

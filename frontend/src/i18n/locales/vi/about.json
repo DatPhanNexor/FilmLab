@@ -1,0 +1,60 @@
+{
+  "eyebrow": "GIỚI THIỆU NỀN TẢNG",
+  "title": "Về FilmLab",
+  "intro": "Kết nối đam mê. Lưu giữ giá trị.",
+  "body": "FilmLab là nền tảng kết nối cộng đồng nhiếp ảnh film với các phòng lab và dịch vụ xử lý phim, giúp khách hàng khám phá địa điểm, so sánh dịch vụ và quản lý hành trình lưu giữ những khoảnh khắc đáng giá.",
+  "sections": [
+    {
+      "id": "vision",
+      "title": "Tầm nhìn",
+      "paragraphs": [
+        "Xây dựng không gian số đáng tin cậy giúp cộng đồng yêu ảnh film dễ dàng tiếp cận dịch vụ phòng tối chất lượng, minh bạch và nhất quán theo từng cuộn phim."
+      ]
+    },
+    {
+      "id": "mission",
+      "title": "Sứ mệnh",
+      "paragraphs": [
+        "Đơn giản hóa việc tìm kiếm phòng lab, so sánh gói tráng scan và theo dõi tiến độ xử lý, đồng thời hỗ trợ các phòng lab vận hành quy trình tiếp nhận đơn hàng có hệ thống."
+      ]
+    },
+    {
+      "id": "values",
+      "title": "Giá trị cốt lõi",
+      "paragraphs": [
+        "Minh bạch về thông số gói dịch vụ và đơn giá cố định tại thời điểm đặt đơn.",
+        "Tôn trọng quyền riêng tư của khách hàng đối với file ảnh scan cá nhân và thông tin giao nhận.",
+        "Hỗ trợ thực chất dựa trên năng lực vận hành hiện có của nền tảng và phòng lab đối tác."
+      ]
+    },
+    {
+      "id": "discover",
+      "title": "Khám phá FilmLab",
+      "paragraphs": [
+        "Người dùng có thể tìm kiếm phòng lab theo thành phố, khổ phim 35mm hoặc 120 và các kỹ thuật xử lý như C-41, B&W, ECN-2 hoặc E-6.",
+        "Công cụ so sánh song song hiển thị thời gian xử lý tham khảo, mức giá khởi điểm, khả năng nhận phim tận nơi và các gói scan để bạn chọn dịch vụ phù hợp."
+      ]
+    },
+    {
+      "id": "photographers",
+      "title": "Dành cho người yêu nhiếp ảnh",
+      "paragraphs": [
+        "Đặt đơn tráng và scan nhiều cuộn phim trong một lần gửi, đính kèm ghi chú đẩy/kéo sáng (Push/Pull) hoặc cách cắt phim theo nhu cầu.",
+        "Theo dõi lộ trình xử lý theo từng cuộn qua 8 trạng thái từ lúc chờ nhận phim, tráng, rửa, sấy, scan đến kiểm tra chất lượng và hoàn tất, cùng các bài viết kiến thức trong mục Cộng đồng."
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "Dành cho phòng lab",
+      "paragraphs": [
+        "Các phòng lab được phê duyệt hiển thị công khai bảng giá, khổ phim hỗ trợ và thời gian xử lý ước tính tới cộng đồng nhiếp ảnh film.",
+        "Quản lý đơn hàng tiếp nhận theo vai trò tài khoản và cập nhật tiến độ từng công đoạn giúp khách hàng nắm thông tin kịp thời mà không cần hỏi thủ công."
+      ]
+    }
+  ],
+  "cta": {
+    "discoverLabs": "Tìm Film Lab",
+    "compareLabs": "So sánh Lab",
+    "exploreCommunity": "Khám phá Cộng đồng"
+  }
+}

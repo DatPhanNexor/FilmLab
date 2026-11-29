@@ -1,0 +1,19 @@
+{
+  "description": "Connecting the film photography community with trusted analog processing labs and grounded AI guidance.",
+  "exploreHeading": "Explore",
+  "supportHeading": "Information & Support",
+  "explore": {
+    "discoverLabs": "Find a Film Lab",
+    "compareLabs": "Compare Labs",
+    "marketplace": "Marketplace",
+    "community": "Community",
+    "aiAssistant": "AI Assistant"
+  },
+  "support": {
+    "about": "About FilmLab",
+    "help": "Help Center",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "copyright": "FilmLab. All rights reserved."
+}

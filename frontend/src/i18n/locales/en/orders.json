@@ -1,0 +1,32 @@
+{
+  "eyebrow": "FILM PROCESSING BOOKING",
+  "createTitle": "Create new film developing & scanning order",
+  "myOrdersTitle": "My Processing Orders",
+  "labOrdersTitle": "Film Lab Order Management",
+  "selectLab": "Select Film Lab",
+  "selectService": "Select developing / scanning package",
+  "filmStock": "Film Stock",
+  "filmStockPlaceholder": "e.g. Kodak Portra 400, Ilford HP5 Plus 400",
+  "quantity": "Number of rolls",
+  "deliveryMethod": "Hand-off method",
+  "dropOff": "Drop off at Film Lab",
+  "pickup": "Schedule courier pickup",
+  "pickupAddress": "Pickup address",
+  "notes": "Darkroom notes (Push/Pull, sleeve cut...)",
+  "addRoll": "Add roll",
+  "removeRoll": "Remove",
+  "estimatedTotal": "Estimated total (Fixed at booking pricing)",
+  "submitOrder": "Submit order",
+  "orderCreatedSuccess": "Order submitted successfully! Code: {{code}}",
+  "confirmOrder": "Order Confirmation",
+  "rejectOrder": "Reject order",
+  "cancelOrder": "Cancel order",
+  "priceSnapshotNote": "Unit prices are locked at the published rate at booking time.",
+  "statuses": {
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "REJECTED": "Rejected",
+    "CANCELLED": "Cancelled",
+    "COMPLETED": "Completed"
+  }
+}

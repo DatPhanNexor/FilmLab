@@ -1,0 +1,18 @@
+{
+  "eyebrow": "TIẾN ĐỘ PHÒNG TỐI",
+  "timelineTitle": "Lộ trình xử lý từng cuộn phim",
+  "kanbanTitle": "Bảng Kanban Phòng tối (8 công đoạn)",
+  "advanceStage": "Chuyển công đoạn kế tiếp",
+  "completedAll": "Đã hoàn tất toàn bộ 8 công đoạn",
+  "noJobsYet": "Chưa có cuộn phim nào vào dây chuyền. Đơn cần được Film Lab xác nhận trước.",
+  "stages": {
+    "WAITING_FOR_FILM": "Chờ nhận phim",
+    "RECEIVED": "Đã tiếp nhận",
+    "DEVELOPING": "Đang tráng phim",
+    "WASHING": "Đang rửa hóa chất",
+    "DRYING": "Đang sấy phim",
+    "SCANNING": "Đang scan phim",
+    "QC": "Kiểm tra chất lượng",
+    "COMPLETED": "Hoàn tất"
+  }
+}

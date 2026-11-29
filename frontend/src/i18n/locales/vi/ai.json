@@ -1,0 +1,117 @@
+{
+  "eyebrow": "FILMLAB AI STUDIO",
+  "title": "Trợ lý Nhiếp ảnh Phim & Công cụ AI",
+  "subtitle": "5 mô-đun AI hỗ trợ người chơi phim với nguồn trích dẫn minh bạch, ràng buộc kỹ thuật phòng tối nghiêm ngặt và tôn trọng quyền riêng tư.",
+  "tabs": {
+    "assistant": "Trợ lý Nhiếp ảnh (RAG)",
+    "recommender": "Gợi ý Film Lab",
+    "semantic": "Tìm kiếm ngữ nghĩa",
+    "graph": "Đồ thị tri thức phim",
+    "scanQuality": "Kiểm tra ảnh scan (CV)"
+  },
+  "badges": {
+    "live": "Trực tiếp",
+    "degraded": "Chế độ dự phòng ngoại tuyến",
+    "blocked": "Đã chặn bảo mật",
+    "notEvaluated": "CHƯA ĐÁNH GIÁ ĐỘ CHÍNH XÁC THỰC TẾ",
+    "heuristic": "XỬ LÝ ẢNH HEURISTIC",
+    "onnxNotEvaluated": "MÔ HÌNH ONNX: CHƯA HUẤN LUYỆN / CHƯA ĐÁNH GIÁ"
+  },
+  "assistant": {
+    "title": "Hỏi đáp kỹ thuật nhiếp ảnh phim có trích dẫn",
+    "description": "Câu trả lời chỉ dựa trên nguồn tri thức đã được phê duyệt. Trợ lý AI không bao giờ tự ý tạo đơn hàng hay thay đổi phân quyền.",
+    "placeholder": "Hỏi về nhiệt độ tráng C-41, push Ilford HP5 Plus 400, hay quy trình scan phim...",
+    "askButton": "Gửi câu hỏi",
+    "asking": "Đang tra cứu...",
+    "suggestedTitle": "Gợi ý câu hỏi nhanh",
+    "suggested": [
+      "Nhiệt độ tiêu chuẩn cho quy trình tráng C-41 là bao nhiêu?",
+      "Ilford HP5 Plus 400 nên push bao nhiêu stop với thuốc hiện nào?",
+      "Nên chọn độ phân giải scan nào khi muốn in ảnh khổ lớn?"
+    ],
+    "sourcesTitle": "Nguồn trích dẫn đã kiểm duyệt",
+    "noSources": "Chưa có nguồn trích dẫn khớp hoàn toàn trong kho tri thức.",
+    "providerLabel": "Nguồn xử lý",
+    "privacyWarning": "Vui lòng không nhập thông tin định danh cá nhân (số điện thoại, địa chỉ nhà, mật khẩu) vào khung hỏi đáp AI.",
+    "signInPrompt": "Đăng nhập tài khoản FilmLab để trò chuyện trực tiếp với Trợ lý Nhiếp ảnh AI.",
+    "injectionBlockedNote": "Hệ thống bảo vệ đã chặn chỉ thị không hợp lệ nhằm giữ an toàn cho tài khoản và kho tri thức."
+  },
+  "recommender": {
+    "title": "Gợi ý phòng Film Lab theo ràng buộc kỹ thuật",
+    "description": "Luôn lọc cứng theo khổ phim và quy trình hóa chất tương thích trước khi xếp hạng theo giá, thành phố, thời gian trả ảnh và đánh giá.",
+    "filmFormat": "Khổ phim",
+    "processType": "Quy trình tráng",
+    "preferredCity": "Thành phố ưu tiên",
+    "allCities": "Tất cả thành phố",
+    "maxPriceVnd": "Ngân sách tối đa (VND)",
+    "strategy": "Thuật toán xếp hạng",
+    "strategies": {
+      "hybrid": "Kết hợp (Hybrid — an toàn cho lab mới)",
+      "rule": "Theo quy tắc thành phố & giá",
+      "content": "Theo thông số dịch vụ",
+      "popularity": "Theo mức độ phổ biến"
+    },
+    "runButton": "Tìm phòng Lab phù hợp",
+    "eligibleSummary": "Tìm thấy {{eligible}} phòng lab tương thích (đã loại {{excluded}} phòng lab không hỗ trợ khổ phim / hóa chất này).",
+    "scoreLabel": "Điểm phù hợp",
+    "bookThisLab": "Đặt tráng tại Lab này",
+    "noMatch": "Không có phòng lab nào đáp ứng đồng thời khổ phim và quy trình đã chọn."
+  },
+  "semantic": {
+    "title": "Tìm kiếm ngữ nghĩa kho tri thức",
+    "description": "Tìm kiếm kết hợp tương đồng vector và từ khóa trên các hướng dẫn kỹ thuật phòng tối đã được phê duyệt.",
+    "placeholder": "Ví dụ: tráng đẩy phim đen trắng tăng tương phản vùng tối...",
+    "category": "Chuyên mục",
+    "allCategories": "Tất cả chuyên mục",
+    "searchButton": "Tìm kiếm ngữ nghĩa",
+    "embeddingMode": "Chế độ vector",
+    "hybridScore": "Điểm tương đồng",
+    "signInPrompt": "Đăng nhập tài khoản FilmLab để sử dụng Tìm kiếm ngữ nghĩa vector.",
+    "noResults": "Không tìm thấy tài liệu phù hợp với truy vấn."
+  },
+  "graph": {
+    "title": "Đồ thị tri thức Nhiếp ảnh Phim",
+    "description": "Khám phá mối quan hệ giữa dòng phim (Film Stock), quy trình hóa chất (C-41, B&W) và khổ phim (35mm, 120) từ cơ sở dữ liệu FilmLab.",
+    "searchPlaceholder": "Tìm thực thể (ví dụ: Portra, HP5, C-41)...",
+    "inspectButton": "Xem lân cận",
+    "allNodesTitle": "Toàn bộ thực thể và liên kết",
+    "neighborsTitle": "Liên kết của thực thể: {{name}}",
+    "entityTypes": {
+      "FILM_STOCK": "Dòng phim",
+      "PROCESSING_METHOD": "Quy trình tráng",
+      "FILM_FORMAT": "Khổ phim"
+    },
+    "relationTypes": {
+      "PROCESSED_BY": "Tráng bằng",
+      "AVAILABLE_IN": "Có khổ phim"
+    },
+    "selectNodeHint": "Chọn một nút trên đồ thị hoặc trong bảng để xem chi tiết các kết nối tương thích."
+  },
+  "scanQuality": {
+    "title": "Kiểm tra chất lượng ảnh scan (Yêu cầu đồng ý riêng tư)",
+    "description": "Đánh giá nhanh độ sáng trung bình, độ tương phản RMS và độ sắc nét biên theo xử lý ảnh heuristic cổ điển. Chỉ chạy khi chủ ảnh bật xác nhận đồng ý.",
+    "honestyBanner": "Minh bạch khoa học: Các chỉ số hiển thị dưới đây là xử lý ảnh heuristic cổ điển (độ sáng, độ tương phản RMS, gradient biên), KHÔNG phải suy luận Deep Learning. Trọng số mô hình ONNX phát hiện bụi/xước hiện ở trạng thái CHƯA ĐÁNH GIÁ.",
+    "consentCheckbox": "Tôi xác nhận cho phép FilmLab phân tích mẫu độ sáng của ảnh scan riêng tư này (aiConsent = true).",
+    "consentRequiredError": "Không thể phân tích nếu chưa có xác nhận đồng ý rõ ràng từ chủ ảnh (aiConsent).",
+    "assetIdLabel": "Mã ảnh scan (từ Kho lưu trữ hoặc mẫu kiểm thử)",
+    "samplePresetLabel": "Mẫu phân bố độ sáng kiểm thử",
+    "presets": {
+      "balanced": "Cân bằng chuẩn (Balanced — 110–145)",
+      "underexposed": "Thiếu sáng (Underexposed — 18–36)",
+      "overexposed": "Cháy sáng (Overexposed — 222–245)"
+    },
+    "runButton": "Chạy kiểm tra chất lượng",
+    "signInPrompt": "Đăng nhập tài khoản FilmLab để chạy kiểm tra chất lượng ảnh scan có kiểm soát quyền riêng tư.",
+    "metrics": {
+      "meanLuminance": "Độ sáng trung bình (0–255)",
+      "rmsContrast": "Độ tương phản RMS",
+      "sharpness": "Chỉ số biên sắc nét (Heuristic)",
+      "exposure": "Đánh giá phơi sáng"
+    },
+    "exposureLabels": {
+      "BALANCED": "Phơi sáng cân bằng",
+      "UNDEREXPOSED": "Thiếu sáng",
+      "OVEREXPOSED": "Dư sáng"
+    }
+  }
+}

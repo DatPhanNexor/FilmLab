@@ -1,0 +1,12 @@
+{
+  "permissionDeniedTitle": "Permission denied",
+  "permissionDeniedBody": "Your current account does not have permission to view this page or perform this action.",
+  "networkError": "Unable to connect to FilmLab services. Check your connection and try again.",
+  "genericError": "Something went wrong while processing your request. Please try again later.",
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Please enter a valid email address.",
+    "minRolls": "Please select at least 1 film roll.",
+    "pickupAddressRequired": "Pickup address is required when courier pickup is selected."
+  }
+}

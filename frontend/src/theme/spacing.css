@@ -1,0 +1,17 @@
+:root {
+  --fl-space-1: 0.25rem;
+  --fl-space-2: 0.5rem;
+  --fl-space-3: 0.75rem;
+  --fl-space-4: 1rem;
+  --fl-space-5: 1.25rem;
+  --fl-space-6: 1.5rem;
+  --fl-space-8: 2rem;
+  --fl-space-12: 3rem;
+  --fl-container-max: 1240px;
+
+  --fl-radius-xs: 4px;
+  --fl-radius-sm: 6px;
+  --fl-radius-md: 10px;
+  --fl-radius-lg: 14px;
+  --fl-radius-pill: 9999px;
+}

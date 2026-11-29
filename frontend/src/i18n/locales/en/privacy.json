@@ -1,0 +1,105 @@
+{
+  "eyebrow": "PRIVACY & DATA FLOWS",
+  "title": "Privacy Policy",
+  "subtitle": "Review-ready draft describing how FilmLab collects and handles information across currently implemented platform features.",
+  "draftNoticeTitle": "Review-Ready Draft — Pending Official Operator Details",
+  "draftNoticeBody": "Legal entity name, effective date, formal retention periods, and dedicated privacy contact channels await final confirmation and approval from the platform operator and legal reviewers prior to commercial launch.",
+  "tocTitle": "Policy Contents",
+  "sections": [
+    {
+      "id": "scope",
+      "title": "1. Scope",
+      "paragraphs": [
+        "This policy outlines how the FilmLab web portal and mobile app handle data when you create an account, search film labs, submit developing orders, track workflow stages, or browse community resources.",
+        "Statements reflect currently implemented system data flows only and do not represent formal regulatory certifications until independently verified and published by the operator."
+      ]
+    },
+    {
+      "id": "data-collected",
+      "title": "2. Information We Collect",
+      "paragraphs": [
+        "Account and profile details: email address, authentication credentials (processed by the authentication provider), full name, city, phone number, and optional avatar URL.",
+        "Booking and hand-off details: selected lab, service packages, film stocks, quantities, darkroom notes, and pickup or delivery addresses voluntarily submitted by you.",
+        "Device, display preferences, and opt-in location: selected language (VI/EN) and theme mode. Only when you explicitly click Find labs near me does the browser request location permission to compute straight-line distance to Film Labs for the active search session; coordinates are not permanently stored in your profile."
+      ]
+    },
+    {
+      "id": "how-used",
+      "title": "3. How We Use Information",
+      "paragraphs": [
+        "Authenticate user sessions and enforce account role permissions (Customer, Film Lab Owner, Darkroom Technician, Administrator).",
+        "Route your booking details, roll specifications, and pickup instructions to the specific lab you select.",
+        "Calculate and lock VND unit-price totals at order submission, record 8-stage workflow updates, and deliver scan access through private links."
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "4. Data Sharing and Third Parties",
+      "paragraphs": [
+        "Partner film labs: receive only the booking specifications, roll instructions, and hand-off details required to fulfill orders placed directly with them.",
+        "External infrastructure providers: when cloud integration is active, account sessions, database records, and private scan files are transmitted to and hosted on Supabase; photography assistant questions may be transmitted to Google Gemini API.",
+        "FilmLab does not sell personal information or embed third-party advertising trackers."
+      ]
+    },
+    {
+      "id": "film-scans",
+      "title": "5. Film Scans and Personal Content",
+      "paragraphs": [
+        "Uploaded film scans are routed to non-public private storage with allowed format checks (JPEG, PNG, WebP, TIFF) within configured file size limits.",
+        "Upload and download links use temporary signed URLs valid for 15 minutes and require account ownership verification before issuance."
+      ]
+    },
+    {
+      "id": "ai-services",
+      "title": "6. Artificial Intelligence Services",
+      "paragraphs": [
+        "Photography assistant queries may use approved community articles alongside Google Gemini API when configured. Under Google AI Studio Free Tier terms when paid billing is disabled, submitted assistant prompts may be used by Google per Google's policies — avoid entering personal identifying details in AI prompts.",
+        "Scan quality evaluation requires an explicit per-scan consent flag and rejects processing if consent is absent."
+      ]
+    },
+    {
+      "id": "user-rights",
+      "title": "7. User Privacy Rights and Choices",
+      "paragraphs": [
+        "You can update editable profile fields, cancel Pending orders prior to lab acceptance, switch interface preferences, and choose whether individual scans may be analyzed by AI.",
+        "Current capability note: self-service permanent account deletion and automated full-data export endpoints are not yet implemented; formal deletion workflows await operator configuration."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "8. Data Retention and Deletion",
+      "paragraphs": [
+        "Order records, roll processing history, and audit trails are stored in the platform database to support tracking and pricing verification. Fixed statutory retention periods and automated purge schedules remain to be defined by the platform operator."
+      ]
+    },
+    {
+      "id": "security",
+      "title": "9. Information Security",
+      "paragraphs": [
+        "FilmLab applies signed token verification, server-side role and resource-ownership checks, and transport encryption controls where configured.",
+        "No online service can guarantee absolute security; use strong credentials and sign out on shared devices."
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "10. Cookies and Local Storage",
+      "paragraphs": [
+        "The web app currently stores language preference, theme setting, and session token in browser localStorage (the mobile app stores session tokens in device secure storage). No third-party advertising cookies are used."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "11. Changes to This Policy",
+      "paragraphs": [
+        "This policy may be revised as features expand or once the operator finalizes legal entity details and retention schedules. Updated versions and official effective dates will appear on this page."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "12. Contact Information",
+      "paragraphs": [
+        "Operator entity name, registered office address, privacy contact person, and official support email: Pending configuration and approval by the platform owner."
+      ]
+    }
+  ]
+}

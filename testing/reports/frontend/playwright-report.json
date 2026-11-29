@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-11-28T19:53:15.464Z",
+  "frontendUrl": "http://127.0.0.1:5173",
+  "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "status": "PASS",
+  "offlineMapTileFallback": true,
+  "totalChecks": 10,
+  "passedChecks": 10,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "checks": [
+    {
+      "name": "01. Homepage renders V11 editorial hero photography, 4 service cards, 5-link header, and zero broken images",
+      "status": "PASS",
+      "durationMs": 1473,
+      "detail": {
+        "title": "FilmLab — Kết nối Nhiếp ảnh Film & Phòng Lab Tráng Scan",
+        "timelessFooter": true,
+        "verifiedImages": 10,
+        "brokenImages": 0
+      }
+    },
+    {
+      "name": "02. Language switcher [VI | EN] instant switch + reload persistence",
+      "status": "PASS",
+      "durationMs": 1344,
+      "detail": {
+        "viEnPersisted": true
+      }
+    },
+    {
+      "name": "03. Theme switcher [Light | Dark | System] + reload persistence",
+      "status": "PASS",
+      "durationMs": 855,
+      "detail": {
+        "darkPersisted": true
+      }
+    },
+    {
+      "name": "04. Lab Map Discovery, HCMC/Hanoi focus, Compare sub-nav exclusivity, and Lab Detail reviews",
+      "status": "PASS",
+      "durationMs": 1058,
+      "detail": {
+        "mapRendered": true,
+        "compareExclusive": true
+      }
+    },
+    {
+      "name": "05. FilmLab AI Workspace renders all 5 modules cleanly with live Recommender & Knowledge Graph",
+      "status": "PASS",
+      "durationMs": 982,
+      "detail": {
+        "fiveTabsVerified": true
+      }
+    },
+    {
+      "name": "06. Marketplace & Community pages render live backend state cleanly",
+      "status": "PASS",
+      "durationMs": 862,
+      "detail": {
+        "marketplaceAndCommunityOk": true
+      }
+    },
+    {
+      "name": "07. About, Help FAQ accordion, Privacy (geo disclosure), and Terms work in VI & EN",
+      "status": "PASS",
+      "durationMs": 829,
+      "detail": {
+        "fourInfoPagesOk": true
+      }
+    },
+    {
+      "name": "08. Auth page & RBAC route guards protect Customer, Lab, Expert, Delivery, and Admin portals",
+      "status": "PASS",
+      "durationMs": 2704,
+      "detail": {
+        "devTokenStatus": 403,
+        "rbacGuardsVerified": 5
+      }
+    },
+    {
+      "name": "09. Zero horizontal overflow across Desktop, Laptop, Tablet, and Mobile viewports",
+      "status": "PASS",
+      "durationMs": 4685,
+      "detail": {
+        "desktop-xl": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "laptop": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "tablet": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "mobile-390": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "mobile-360": {
+          "homeOv": 0,
+          "labsOv": 0
+        }
+      }
+    },
+    {
+      "name": "10. Zero browser console errors, page errors, and 5xx HTTP responses",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "server5xxErrors": 0
+      }
+    }
+  ]
+}

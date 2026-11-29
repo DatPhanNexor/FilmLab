@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "FilmLab Security & Negative Tests",
+    "description": "Self-contained OWASP API Security Top 10 negative checks: Unauthenticated (401), Role Self-Elevation (400), BFLA Admin Guard (403), Client Price Tampering (400), Cross-Tenant Isolation (403), Duplicate State Transition (409), Illegal Stage Skip (409), Forged HMAC Webhook (401), AI CV No-Consent (403).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00. Setup Security Actors & Fixture Order/Job",
+      "item": [
+        {
+          "name": "POST Dev Token (Customer)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"email\": \"customer@filmlab.demo\" }" }, "url": "{{base_url}}/api/v1/auth/dev-token" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('customer_token', pm.response.json().accessToken);"] } }]
+        },
+        {
+          "name": "POST Dev Token (Lab Owner Saigon)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"email\": \"owner.saigon@filmlab.demo\" }" }, "url": "{{base_url}}/api/v1/auth/dev-token" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('lab_owner_token', pm.response.json().accessToken);"] } }]
+        },
+        {
+          "name": "POST Dev Token (Lab Owner Hanoi)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"email\": \"owner.hanoi@filmlab.demo\" }" }, "url": "{{base_url}}/api/v1/auth/dev-token" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('hanoi_owner_token', pm.response.json().accessToken);"] } }]
+        },
+        {
+          "name": "POST Dev Token (Staff Saigon)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"email\": \"staff.saigon@filmlab.demo\" }" }, "url": "{{base_url}}/api/v1/auth/dev-token" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('staff_token', pm.response.json().accessToken);"] } }]
+        },
+        {
+          "name": "GET Saigon Lab & Service",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/labs" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "const s = pm.response.json().data.find(l => l.slug === 'saigon-silver-darkroom') || pm.response.json().data[0];", "pm.environment.set('lab_id', s.id);"] } }]
+        },
+        {
+          "name": "GET Saigon Lab Services",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/labs/{{lab_id}}/services" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.environment.set('service_id', pm.response.json()[0].id);"] } }]
+        },
+        {
+          "name": "POST Fixture Order for Cross-Tenant & Job Checks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Idempotency-Key", "value": "{{$guid}}" }],
+            "body": { "mode": "raw", "raw": "{ \"labId\": \"{{lab_id}}\", \"deliveryMethod\": \"DROP_OFF\", \"items\": [{ \"labServiceId\": \"{{service_id}}\", \"filmStock\": \"Kodak Gold 200\", \"quantity\": 1 }] }" },
+            "url": "{{base_url}}/api/v1/orders"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.environment.set('order_id', pm.response.json().id);"] } }]
+        }
+      ]
+    },
+    {
+      "name": "01. OWASP Negative Assertions",
+      "item": [
+        {
+          "name": "NEG-01: Unauthenticated Protected Route Blocked (401)",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/profiles/me" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Blocked with 401', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "NEG-02: Customer Role Self-Elevation Blocked (400)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"fullName\": \"Attacker\", \"role\": \"ADMIN\" }" },
+            "url": "{{base_url}}/api/v1/profiles/me"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Blocked with 400', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "NEG-03: Customer Calls Admin Approve Lab API Blocked (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"APPROVED\" }" },
+            "url": "{{base_url}}/api/v1/admin/labs/{{lab_id}}/approve"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Forbidden 403', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "NEG-04: Client Price Tampering Blocked (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"labId\": \"{{lab_id}}\", \"deliveryMethod\": \"DROP_OFF\", \"totalAmountVnd\": 1, \"items\": [{ \"labServiceId\": \"{{service_id}}\", \"filmStock\": \"Gold 200\" }] }" },
+            "url": "{{base_url}}/api/v1/orders"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Blocked with 400', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "NEG-05: Cross-Tenant Lab Owner Blocked (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{hanoi_owner_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"reason\": \"Cross-tenant confirm\" }" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Forbidden 403', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "SETUP: Valid Confirm & Wait Job",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{lab_owner_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"reason\": \"Valid owner confirm\" }" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Confirmed 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "NEG-06: Duplicate Order Confirm Blocked (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{lab_owner_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Conflict 409', () => pm.response.to.have.status(409));"] } }]
+        },
+        {
+          "name": "SETUP: Fetch Created Film Job ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/workflows/orders/{{order_id}}"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": ["setTimeout(() => {}, 1000);"] } },
+            { "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.environment.set('job_id', pm.response.json()[0].id);"] } }
+          ]
+        },
+        {
+          "name": "NEG-07: Illegal Workflow Stage Skip Blocked (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{staff_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"stage\": \"COMPLETED\" }" },
+            "url": "{{base_url}}/api/v1/workflows/jobs/{{job_id}}/stage"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Conflict 409', () => pm.response.to.have.status(409));"] } }]
+        },
+        {
+          "name": "NEG-08: Forged Payment Webhook Blocked (401)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "x-filmlab-signature", "value": "forged-sig" }],
+            "body": { "mode": "raw", "raw": "{ \"providerRef\": \"SBX-NONEXISTENT\", \"outcome\": \"SUCCEEDED\" }" },
+            "url": "{{base_url}}/api/v1/payments/webhooks/sandbox"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Unauthorized 401', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "NEG-09: AI CV Scan Quality Without Consent Blocked (403)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"assetId\": \"00000000-0000-4000-8000-000000000001\", \"aiConsent\": false, \"sampleLuminanceValues\": [100, 120] }" },
+            "url": "{{base_url}}/api/v1/ai/cv/scan-quality"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Forbidden 403', () => pm.response.to.have.status(403));"] } }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "eyebrow": "QUẢN TRỊ NỀN TẢNG",
+  "dashboardTitle": "Bảng điều khiển Quản trị FilmLab",
+  "pendingLabsTitle": "Danh sách Film Lab chờ phê duyệt",
+  "usersTitle": "Quản lý Người dùng & Phân quyền",
+  "approveLab": "Phê duyệt Lab",
+  "rejectLab": "Từ chối Lab",
+  "assignRole": "Cập nhật vai trò",
+  "roleForUser": "Vai trò cho {{email}}",
+  "metrics": {
+    "approvedLabs": "Film Lab đang hoạt động",
+    "pendingLabs": "Film Lab chờ duyệt",
+    "activeOrders": "Đơn đang xử lý",
+    "completedRolls": "Cuộn phim hoàn tất"
+  }
+}

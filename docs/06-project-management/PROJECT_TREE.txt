@@ -1,0 +1,626 @@
+FilmLab/
+|-- .github
+|   |-- workflows
+|   |   |-- ci.yml
+|   |   \-- devsecops-2026.yml
+|   \-- dependabot.yml
+|-- .vscode
+|   |-- extensions.json
+|   |-- launch.json
+|   |-- settings.json
+|   \-- tasks.json
+|-- backend
+|   |-- apps
+|   |   |-- ai
+|   |   |   |-- src
+|   |   |   |   |-- providers
+|   |   |   |   |   \-- ai-provider.ts
+|   |   |   |   |-- rag
+|   |   |   |   |   \-- rag.pipeline.ts
+|   |   |   |   |-- recommendation
+|   |   |   |   |   \-- ai-engines.ts
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- api-gateway
+|   |   |   |-- src
+|   |   |   |   |-- presentation
+|   |   |   |   |   \-- gateway.controller.ts
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- community
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- lab
+|   |   |   |-- src
+|   |   |   |   |-- application
+|   |   |   |   |   \-- lab.service.ts
+|   |   |   |   |-- domain
+|   |   |   |   |   \-- lab.domain.ts
+|   |   |   |   |-- infrastructure
+|   |   |   |   |   \-- lab.repository.ts
+|   |   |   |   |-- presentation
+|   |   |   |   |   \-- lab.controller.ts
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- logistics
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- marketplace
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- media
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- notification
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- order
+|   |   |   |-- src
+|   |   |   |   |-- application
+|   |   |   |   |   \-- order.service.ts
+|   |   |   |   |-- domain
+|   |   |   |   |   \-- order.domain.ts
+|   |   |   |   |-- events
+|   |   |   |   |   \-- workflow-events.consumer.ts
+|   |   |   |   |-- infrastructure
+|   |   |   |   |   \-- order.repository.ts
+|   |   |   |   |-- presentation
+|   |   |   |   |   \-- order.controller.ts
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- payment
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- platform-operations
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- profile
+|   |   |   |-- src
+|   |   |   |   |-- application
+|   |   |   |   |   \-- profile.service.ts
+|   |   |   |   |-- domain
+|   |   |   |   |   \-- profile.domain.ts
+|   |   |   |   |-- infrastructure
+|   |   |   |   |   \-- profile.repository.ts
+|   |   |   |   |-- presentation
+|   |   |   |   |   \-- profile.controller.ts
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   |-- review
+|   |   |   |-- src
+|   |   |   |   |-- app.module.ts
+|   |   |   |   \-- main.ts
+|   |   |   \-- tsconfig.app.json
+|   |   \-- workflow
+|   |       |-- src
+|   |       |   |-- application
+|   |       |   |   \-- workflow.service.ts
+|   |       |   |-- domain
+|   |       |   |   \-- workflow.domain.ts
+|   |       |   |-- events
+|   |       |   |   \-- order-events.consumer.ts
+|   |       |   |-- infrastructure
+|   |       |   |   \-- workflow.repository.ts
+|   |       |   |-- presentation
+|   |       |   |   \-- workflow.controller.ts
+|   |       |   |-- app.module.ts
+|   |       |   \-- main.ts
+|   |       \-- tsconfig.app.json
+|   |-- database
+|   |   |-- migrations
+|   |   |   |-- 001_init_core_schemas.sql
+|   |   |   |-- 002_init_phase2_schemas.sql
+|   |   |   |-- 003_align_prisma_enums.sql
+|   |   |   |-- 004_security_least_privilege.sql
+|   |   |   |-- 005_service_runtime_users.sql
+|   |   |   |-- 006_supabase_cloud_least_privilege.sql
+|   |   |   \-- 007_v10_geo_and_product_extensions.sql
+|   |   \-- seeds
+|   |       \-- seed-core.ts
+|   |-- libs
+|   |   |-- auth
+|   |   |   \-- src
+|   |   |       \-- index.ts
+|   |   |-- common
+|   |   |   \-- src
+|   |   |       \-- index.ts
+|   |   |-- configuration
+|   |   |   \-- src
+|   |   |       \-- index.ts
+|   |   |-- contracts
+|   |   |   \-- src
+|   |   |       \-- index.ts
+|   |   |-- messaging
+|   |   |   \-- src
+|   |   |       \-- index.ts
+|   |   \-- observability
+|   |       \-- src
+|   |           \-- index.ts
+|   |-- prisma
+|   |   |-- labs
+|   |   |   \-- schema.prisma
+|   |   |-- orders
+|   |   |   \-- schema.prisma
+|   |   |-- profiles
+|   |   |   \-- schema.prisma
+|   |   \-- workflows
+|   |       \-- schema.prisma
+|   |-- test
+|   |   |-- e2e
+|   |   |   |-- db-least-privilege.spec.ts
+|   |   |   |-- phase1-core-lifecycle.spec.ts
+|   |   |   |-- phase2-extended-services.spec.ts
+|   |   |   |-- security-hardening.spec.ts
+|   |   |   \-- v11-six-flows.spec.ts
+|   |   \-- unit
+|   |       |-- domain-rules.spec.ts
+|   |       |-- v10-product-extensions.spec.ts
+|   |       \-- v6-cloud-integration.spec.ts
+|   |-- .dockerignore
+|   |-- .env.example
+|   |-- eslint.config.mjs
+|   |-- jest.config.js
+|   |-- nest-cli.json
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- register-paths.js
+|   \-- tsconfig.json
+|-- docs
+|   |-- 00-source-materials
+|   |   \-- README.md
+|   |-- 01-requirements
+|   |   |-- REQUIREMENTS_TRACEABILITY_MATRIX.md
+|   |   |-- ROLE_PERMISSION_MATRIX.md
+|   |   \-- SOURCE_AUDIT.md
+|   |-- 02-architecture
+|   |   |-- ARCHITECTURE_DECISIONS.md
+|   |   |-- EVENT_CATALOG.md
+|   |   \-- SYSTEM_ARCHITECTURE.md
+|   |-- 03-api
+|   |   \-- API_REFERENCE.md
+|   |-- 03-system-design
+|   |   |-- DESIGN_SYSTEM.md
+|   |   |-- FRONTEND_INFORMATION_ARCHITECTURE.md
+|   |   \-- ROLE_PERMISSION_MATRIX.md
+|   |-- 04-database
+|   |   \-- DATABASE_DESIGN.md
+|   |-- 05-ui-ux
+|   |   \-- ALJAZEERA_REFERENCE.md
+|   |-- 06-project-management
+|   |   |-- IMPLEMENTATION_PLAN.md
+|   |   |-- PROJECT_STATUS.md
+|   |   |-- PROJECT_TREE.txt
+|   |   |-- REPOSITORY_CLEANUP_REPORT.md
+|   |   |-- REQUIREMENTS_TRACEABILITY_MATRIX.md
+|   |   |-- V10_ENTERPRISE_PRODUCT_REPORT.md
+|   |   |-- V11_RELEASE_CANDIDATE_REPORT.md
+|   |   |-- V7_FINAL_ACCEPTANCE_REPORT.md
+|   |   |-- V8_CLOSURE_REPORT.md
+|   |   \-- V9_PRODUCT_EXPERIENCE_REPORT.md
+|   |-- 07-devops
+|   |   |-- CLOUD_DEPLOYMENT.md
+|   |   |-- EXTERNAL_ACCOUNTS_AND_CREDENTIALS.md
+|   |   |-- GEMINI_SETUP_GUIDE.md
+|   |   |-- LOCAL_SETUP.md
+|   |   \-- SUPABASE_SETUP_GUIDE.md
+|   |-- 08-security
+|   |   |-- DEVSECOPS_GUIDE.md
+|   |   |-- OWASP_ASVS_MATRIX.md
+|   |   |-- SECURITY_TEST_REPORT.md
+|   |   \-- THREAT_MODEL.md
+|   |-- 09-testing
+|   |   |-- BROWSER_TEST_REPORT.md
+|   |   |-- DOCKER_RUNTIME_REPORT.md
+|   |   |-- MICROSERVICES_VERIFICATION_MATRIX.md
+|   |   |-- PERFORMANCE_REPORT.md
+|   |   |-- RELEASE_ACCEPTANCE_REPORT.md
+|   |   |-- TEST_PLAN.md
+|   |   \-- TEST_REPORT.md
+|   \-- 10-ai-research
+|       \-- RESEARCH_METHODOLOGY.md
+|-- frontend
+|   |-- mobile
+|   |-- public
+|   |   \-- theme-init.js
+|   |-- src
+|   |   |-- api
+|   |   |   |-- httpClient.ts
+|   |   |   \-- PlatformStoreContext.tsx
+|   |   |-- app
+|   |   |   \-- App.tsx
+|   |   |-- assets
+|   |   |   \-- images
+|   |   |       |-- archive
+|   |   |       |   \-- film-reels-wooden-surface.webp
+|   |   |       |-- community
+|   |   |       |   |-- analog-editorial-film.webp
+|   |   |       |   \-- darkroom-monochrome-workshop.webp
+|   |   |       |-- hero
+|   |   |       |   \-- analog-camera-wooden-table.webp
+|   |   |       |-- marketplace
+|   |   |       |   |-- film-rolls-collection.webp
+|   |   |       |   \-- retro-cameras-collection.webp
+|   |   |       |-- services
+|   |   |       |   |-- digital-film-archive-negative.webp
+|   |   |       |   |-- film-developing-darkroom.webp
+|   |   |       |   |-- film-scanning-light-table.webp
+|   |   |       |   \-- photo-printing-color-film.webp
+|   |   |       |-- IMAGE_PROVENANCE.json
+|   |   |       \-- index.ts
+|   |   |-- auth
+|   |   |   \-- AuthContext.tsx
+|   |   |-- components
+|   |   |   \-- shared
+|   |   |       |-- FilmLabLogo.tsx
+|   |   |       |-- Footer.tsx
+|   |   |       |-- Header.tsx
+|   |   |       |-- InfoPageLayout.tsx
+|   |   |       |-- StatusBadge.tsx
+|   |   |       \-- WorkspaceShell.tsx
+|   |   |-- features
+|   |   |   |-- administration
+|   |   |   |   \-- AdminPortalPage.tsx
+|   |   |   |-- ai
+|   |   |   |   \-- AiWorkspacePage.tsx
+|   |   |   |-- community
+|   |   |   |   \-- CommunityPage.tsx
+|   |   |   |-- expert
+|   |   |   |   \-- ExpertPortalPage.tsx
+|   |   |   |-- labs
+|   |   |   |   |-- LabComparePage.tsx
+|   |   |   |   |-- LabDetailPage.tsx
+|   |   |   |   |-- LabDiscoveryPage.tsx
+|   |   |   |   \-- LabMapPanel.tsx
+|   |   |   |-- logistics
+|   |   |   |   |-- DeliveryPage.tsx
+|   |   |   |   \-- DeliveryPartnerPortalPage.tsx
+|   |   |   |-- marketplace
+|   |   |   |   \-- MarketplacePage.tsx
+|   |   |   |-- media
+|   |   |   |   \-- DigitalArchivePage.tsx
+|   |   |   |-- notifications
+|   |   |   |   \-- NotificationsPage.tsx
+|   |   |   |-- orders
+|   |   |   |   |-- CreateOrderPage.tsx
+|   |   |   |   \-- CustomerOrdersPage.tsx
+|   |   |   |-- payments
+|   |   |   |   \-- PaymentsPage.tsx
+|   |   |   |-- profile
+|   |   |   |   \-- ProfileSettingsPage.tsx
+|   |   |   \-- workflow
+|   |   |       \-- LabPortalPage.tsx
+|   |   |-- i18n
+|   |   |   |-- locales
+|   |   |   |   |-- en
+|   |   |   |   |   |-- about.json
+|   |   |   |   |   |-- admin.json
+|   |   |   |   |   |-- ai.json
+|   |   |   |   |   |-- archive.json
+|   |   |   |   |   |-- auth.json
+|   |   |   |   |   |-- common.json
+|   |   |   |   |   |-- community.json
+|   |   |   |   |   |-- errors.json
+|   |   |   |   |   |-- footer.json
+|   |   |   |   |   |-- help.json
+|   |   |   |   |   |-- labs.json
+|   |   |   |   |   |-- marketplace.json
+|   |   |   |   |   |-- navigation.json
+|   |   |   |   |   |-- orders.json
+|   |   |   |   |   |-- privacy.json
+|   |   |   |   |   |-- terms.json
+|   |   |   |   |   |-- workflow.json
+|   |   |   |   |   \-- workspace.json
+|   |   |   |   \-- vi
+|   |   |   |       |-- about.json
+|   |   |   |       |-- admin.json
+|   |   |   |       |-- ai.json
+|   |   |   |       |-- archive.json
+|   |   |   |       |-- auth.json
+|   |   |   |       |-- common.json
+|   |   |   |       |-- community.json
+|   |   |   |       |-- errors.json
+|   |   |   |       |-- footer.json
+|   |   |   |       |-- help.json
+|   |   |   |       |-- labs.json
+|   |   |   |       |-- marketplace.json
+|   |   |   |       |-- navigation.json
+|   |   |   |       |-- orders.json
+|   |   |   |       |-- privacy.json
+|   |   |   |       |-- terms.json
+|   |   |   |       |-- workflow.json
+|   |   |   |       \-- workspace.json
+|   |   |   \-- index.ts
+|   |   |-- layouts
+|   |   |   \-- MainLayout.tsx
+|   |   |-- pages
+|   |   |   |-- AuthPage.tsx
+|   |   |   |-- HomePage.tsx
+|   |   |   \-- StaticInfoPage.tsx
+|   |   |-- styles
+|   |   |   \-- global.css
+|   |   |-- theme
+|   |   |   |-- colors.css
+|   |   |   |-- index.ts
+|   |   |   |-- motion.css
+|   |   |   |-- shadows.css
+|   |   |   |-- spacing.css
+|   |   |   |-- ThemeContext.tsx
+|   |   |   \-- typography.css
+|   |   |-- types
+|   |   |   \-- domain.ts
+|   |   |-- utils
+|   |   |   \-- format.ts
+|   |   |-- main.tsx
+|   |   \-- vite-env.d.ts
+|   |-- tests
+|   |   |-- auth-supabase.test.tsx
+|   |   |-- i18n-parity.test.ts
+|   |   |-- navigation-active.test.tsx
+|   |   |-- setup.ts
+|   |   |-- ui-bilingual-and-theme.test.tsx
+|   |   |-- v10-enterprise-product.test.tsx
+|   |   \-- v9-product-and-i18n.test.tsx
+|   |-- .dockerignore
+|   |-- .env.example
+|   |-- eslint.config.mjs
+|   |-- index.html
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- tsconfig.json
+|   |-- vite.config.ts
+|   \-- vitest.config.ts
+|-- infrastructure
+|   |-- certs
+|   |   \-- README.md
+|   |-- compose
+|   |   |-- cloud.yml
+|   |   |-- debug.yml
+|   |   \-- full.yml
+|   \-- docker
+|       |-- backend.Dockerfile
+|       |-- postgres.Dockerfile
+|       |-- rabbitmq.Dockerfile
+|       \-- web.Dockerfile
+|-- mobile
+|   |-- android
+|   |   |-- .kotlin
+|   |   |   \-- sessions
+|   |   |-- app
+|   |   |   |-- src
+|   |   |   |   |-- debug
+|   |   |   |   |   \-- AndroidManifest.xml
+|   |   |   |   |-- main
+|   |   |   |   |   |-- java
+|   |   |   |   |   |   \-- io
+|   |   |   |   |   |       \-- flutter
+|   |   |   |   |   |           \-- plugins
+|   |   |   |   |   |               \-- GeneratedPluginRegistrant.java
+|   |   |   |   |   |-- kotlin
+|   |   |   |   |   |   \-- dev
+|   |   |   |   |   |       \-- filmlab
+|   |   |   |   |   |           \-- filmlab_mobile
+|   |   |   |   |   |               \-- MainActivity.kt
+|   |   |   |   |   |-- res
+|   |   |   |   |   |   |-- drawable
+|   |   |   |   |   |   |   \-- launch_background.xml
+|   |   |   |   |   |   |-- drawable-v21
+|   |   |   |   |   |   |   \-- launch_background.xml
+|   |   |   |   |   |   |-- mipmap-hdpi
+|   |   |   |   |   |   |   \-- ic_launcher.png
+|   |   |   |   |   |   |-- mipmap-mdpi
+|   |   |   |   |   |   |   \-- ic_launcher.png
+|   |   |   |   |   |   |-- mipmap-xhdpi
+|   |   |   |   |   |   |   \-- ic_launcher.png
+|   |   |   |   |   |   |-- mipmap-xxhdpi
+|   |   |   |   |   |   |   \-- ic_launcher.png
+|   |   |   |   |   |   |-- mipmap-xxxhdpi
+|   |   |   |   |   |   |   \-- ic_launcher.png
+|   |   |   |   |   |   |-- values
+|   |   |   |   |   |   |   \-- styles.xml
+|   |   |   |   |   |   |-- values-night
+|   |   |   |   |   |   |   \-- styles.xml
+|   |   |   |   |   |   \-- xml
+|   |   |   |   |   |       \-- network_security_config.xml
+|   |   |   |   |   \-- AndroidManifest.xml
+|   |   |   |   \-- profile
+|   |   |   |       \-- AndroidManifest.xml
+|   |   |   \-- build.gradle.kts
+|   |   |-- gradle
+|   |   |   \-- wrapper
+|   |   |       |-- gradle-wrapper.jar
+|   |   |       \-- gradle-wrapper.properties
+|   |   |-- .gitignore
+|   |   |-- build.gradle.kts
+|   |   |-- gradle.properties
+|   |   |-- gradlew
+|   |   |-- gradlew.bat
+|   |   |-- local.properties
+|   |   \-- settings.gradle.kts
+|   |-- assets
+|   |   \-- images
+|   |       \-- hero-film-camera.webp
+|   |-- lib
+|   |   |-- app
+|   |   |   \-- app_state.dart
+|   |   |-- core
+|   |   |   |-- config
+|   |   |   |   \-- app_config.dart
+|   |   |   |-- network
+|   |   |   |   \-- api_client.dart
+|   |   |   \-- theme
+|   |   |       \-- filmlab_theme.dart
+|   |   |-- features
+|   |   |   \-- home
+|   |   |       \-- filmlab_shell.dart
+|   |   |-- l10n
+|   |   |   \-- app_strings.dart
+|   |   \-- main.dart
+|   |-- test
+|   |   \-- widget_test.dart
+|   |-- .flutter-plugins-dependencies
+|   |-- .gitignore
+|   |-- .metadata
+|   |-- analysis_options.yaml
+|   |-- pubspec.lock
+|   |-- pubspec.yaml
+|   \-- README.md
+|-- research
+|   \-- ai
+|       |-- datasets
+|       |   \-- manifest.json
+|       |-- evaluation
+|       |   \-- run-eval.mjs
+|       \-- model-card
+|           \-- SCAN_QUALITY_MODEL_CARD.md
+|-- scripts
+|   |-- check-config.ps1
+|   |-- doctor.ps1
+|   |-- generate-tree.ps1
+|   |-- health-check.ps1
+|   |-- logs.ps1
+|   |-- migrate.ps1
+|   |-- security-scan.ps1
+|   |-- seed.ps1
+|   |-- setup.ps1
+|   |-- start-core.ps1
+|   |-- start-full.ps1
+|   |-- start-mobile.ps1
+|   |-- status.ps1
+|   |-- stop.ps1
+|   |-- test-all.ps1
+|   \-- verify-all.ps1
+|-- testing
+|   |-- performance
+|   |   |-- baseline-load-test.js
+|   |   \-- full-load-test.js
+|   |-- playwright
+|   |   |-- e2e.mjs
+|   |   |-- package.json
+|   |   \-- package-lock.json
+|   |-- postman
+|   |   |-- FilmLab.Core.postman_collection.json
+|   |   |-- FilmLab.Demo.postman_environment.json
+|   |   |-- FilmLab.Full.postman_collection.json
+|   |   |-- FilmLab.Local.postman_environment.json
+|   |   |-- FilmLab.Security.postman_collection.json
+|   |   \-- README.md
+|   |-- reports
+|   |   |-- ai
+|   |   |   \-- synthetic-eval-results.json
+|   |   |-- backend
+|   |   |-- database
+|   |   |   |-- backups
+|   |   |   |   \-- filmlab_backup_20261128-125949.dump
+|   |   |   \-- backup-restore-report.json
+|   |   |-- docker
+|   |   |   \-- live-runtime-report.json
+|   |   |-- frontend
+|   |   |   |-- screenshots
+|   |   |   |   |-- before-v11
+|   |   |   |   |   |-- 01-home-desktop.png
+|   |   |   |   |   |-- 03-home-dark.png
+|   |   |   |   |   \-- 04-labs-map-discovery.png
+|   |   |   |   |-- 01-home-desktop.png
+|   |   |   |   |-- 02-home-en.png
+|   |   |   |   |-- 03-home-dark.png
+|   |   |   |   |-- 04-labs-map-discovery.png
+|   |   |   |   |-- 05-labs-compare.png
+|   |   |   |   |-- 06-lab-detail.png
+|   |   |   |   |-- 07-ai-assistant.png
+|   |   |   |   |-- 08-ai-recommender.png
+|   |   |   |   |-- 09-ai-knowledge-graph.png
+|   |   |   |   |-- 10-ai-scan-quality.png
+|   |   |   |   |-- 11-marketplace.png
+|   |   |   |   |-- 12-community.png
+|   |   |   |   |-- 13-help-faq.png
+|   |   |   |   |-- 14-login.png
+|   |   |   |   |-- 15-ai-mobile-390.png
+|   |   |   |   \-- 16-mobile-drawer.png
+|   |   |   \-- playwright-report.json
+|   |   |-- messaging
+|   |   |   \-- rabbitmq-resilience-report.json
+|   |   |-- mobile
+|   |   |-- performance
+|   |   |   |-- k6-baseline-summary.json
+|   |   |   \-- k6-burst-ratelimit-summary.json
+|   |   |-- postman
+|   |   |   \-- newman-full-report.json
+|   |   \-- security
+|   |       |-- sbom
+|   |       |   |-- filmlab-fs-cyclonedx.json
+|   |       |   |-- sbom-film-lab-api-gateway.cdx.json
+|   |       |   |-- sbom-film-lab-frontend.cdx.json
+|   |       |   |-- sbom-filmlab-postgres_pg16-patched.cdx.json
+|   |       |   \-- sbom-filmlab-rabbitmq_3.13-alpine-patched.cdx.json
+|   |       |-- backend-audit-prod.json
+|   |       |-- frontend-audit-prod.json
+|   |       |-- gitleaks-dir.sarif
+|   |       |-- gitleaks-history.sarif
+|   |       |-- security-scan-summary.json
+|   |       |-- semgrep.sarif
+|   |       |-- trivy-config.json
+|   |       |-- trivy-fs.json
+|   |       |-- trivy-img-film-lab-ai.json
+|   |       |-- trivy-img-film-lab-api-gateway.json
+|   |       |-- trivy-img-film-lab-community.json
+|   |       |-- trivy-img-film-lab-frontend.json
+|   |       |-- trivy-img-film-lab-lab.json
+|   |       |-- trivy-img-film-lab-logistics.json
+|   |       |-- trivy-img-film-lab-marketplace.json
+|   |       |-- trivy-img-film-lab-media.json
+|   |       |-- trivy-img-film-lab-notification.json
+|   |       |-- trivy-img-film-lab-order.json
+|   |       |-- trivy-img-film-lab-payment.json
+|   |       |-- trivy-img-film-lab-platform-operations.json
+|   |       |-- trivy-img-filmlab-postgres_pg16-patched.json
+|   |       |-- trivy-img-film-lab-profile.json
+|   |       |-- trivy-img-filmlab-rabbitmq_3.13-alpine-patched.json
+|   |       |-- trivy-img-film-lab-review.json
+|   |       |-- trivy-img-film-lab-workflow.json
+|   |       |-- zap.yaml
+|   |       |-- zap-frontend-baseline.json
+|   |       \-- zap-gateway-baseline.json
+|   |-- scripts
+|   |   |-- precommit-ggshield.ps1
+|   |   |-- precommit-semgrep.ps1
+|   |   |-- run-newman.ps1
+|   |   |-- verify-db-backup-restore.ps1
+|   |   |-- verify-live-runtime.mjs
+|   |   \-- verify-rabbitmq-resilience.mjs
+|   \-- security
+|       \-- semgrep
+|           |-- filmlab-security-rules.yml
+|           \-- rule-tests.ts
+|-- .editorconfig
+|-- .env
+|-- .env.example
+|-- .gitguardian.yaml
+|-- .gitignore
+|-- .pre-commit-config.yaml
+|-- .semgrepignore
+|-- .snyk
+|-- AGENTS.md
+|-- CHANGELOG.md
+|-- DESIGN.md
+|-- docker-compose.yml
+|-- README.md
+\-- SECURITY.md

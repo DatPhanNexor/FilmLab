@@ -1,0 +1,16 @@
+{
+  "eyebrow": "PLATFORM ADMINISTRATION",
+  "dashboardTitle": "FilmLab Administration Dashboard",
+  "pendingLabsTitle": "Film Labs Pending Approval",
+  "usersTitle": "Users & Role Permissions",
+  "approveLab": "Approve Lab",
+  "rejectLab": "Reject Lab",
+  "assignRole": "Update role",
+  "roleForUser": "Role for {{email}}",
+  "metrics": {
+    "approvedLabs": "Approved Film Labs",
+    "pendingLabs": "Pending Approval",
+    "activeOrders": "Active Orders",
+    "completedRolls": "Completed Rolls"
+  }
+}

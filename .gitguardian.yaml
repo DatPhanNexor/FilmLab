@@ -1,0 +1,12 @@
+# FilmLab GitGuardian Configuration (ggshield v2)
+version: 2
+secret:
+  ignored_paths:
+    - "**/.env.example"
+    - "**/package-lock.json"
+    - "testing/reports/**"
+    - "testing/security/semgrep/rule-tests.ts"
+    - "frontend/node_modules/**"
+    - "backend/node_modules/**"
+    - "backend/dist/**"
+    - "mobile/.dart_tool/**"

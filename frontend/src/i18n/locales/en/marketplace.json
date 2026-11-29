@@ -1,0 +1,76 @@
+{
+  "eyebrow": "ANALOG GEAR & FILM MARKETPLACE",
+  "title": "Film Photography Marketplace",
+  "subtitle": "Browse, list, and exchange film cameras, lenses, film stocks, and darkroom gear across the FilmLab community.",
+  "sandboxNotice": "Sandbox Transaction Mode: All purchase and exchange offers are simulated safely without real money charges or payment card collection.",
+  "tabs": {
+    "browse": "Active Listings",
+    "myTransactions": "My Transactions",
+    "create": "Post a Listing"
+  },
+  "categories": {
+    "ALL": "All",
+    "CAMERA": "Film Cameras",
+    "LENS": "Lenses",
+    "FILM_ROLL": "Film Rolls",
+    "DARKROOM": "Darkroom Gear",
+    "ACCESSORY": "Accessories"
+  },
+  "listingTypes": {
+    "SALE": "For Sale",
+    "EXCHANGE": "Exchange"
+  },
+  "conditions": {
+    "NEW": "Brand New",
+    "MINT": "Mint",
+    "GOOD": "Good",
+    "FAIR": "Fair"
+  },
+  "statuses": {
+    "ACTIVE": "Active",
+    "SOLD": "Sold",
+    "HIDDEN": "Hidden",
+    "PENDING_SANDBOX": "Pending (Sandbox)",
+    "ACCEPTED": "Accepted (Sandbox)",
+    "DECLINED": "Declined",
+    "CANCELLED": "Cancelled"
+  },
+  "editorialPhotoAlt": "Collection of vintage SLR film cameras, lens, and canisters on dark wood",
+  "editorialCaption": "Editorial category photography — does not depict individual seller items.",
+  "searchPlaceholder": "Search cameras, lenses, film rolls...",
+  "createForm": {
+    "title": "Listing title",
+    "category": "Category",
+    "listingType": "Listing type",
+    "priceVnd": "Asking price (VND)",
+    "condition": "Condition",
+    "description": "Describe optical/mechanical condition and included accessories",
+    "submit": "Publish Listing",
+    "created": "Listing published successfully."
+  },
+  "actions": {
+    "offer": "Make Offer (Sandbox)",
+    "markSold": "Mark as Sold",
+    "report": "Report listing",
+    "reported": "Listing reported for administrator review.",
+    "offerSubmitted": "Sandbox offer submitted successfully.",
+    "acceptOffer": "Accept Offer",
+    "declineOffer": "Decline",
+    "cancelOffer": "Cancel Offer",
+    "offerUpdated": "Sandbox transaction status updated.",
+    "rateSeller": "Rate Seller",
+    "sellerRated": "Seller review submitted.",
+    "sellerReviewPlaceholder": "Brief feedback about this seller's communication and item accuracy..."
+  },
+  "offerModal": {
+    "title": "Submit Purchase / Exchange Offer (Sandbox)",
+    "offerType": "Offer type",
+    "purchase": "Purchase offer",
+    "exchange": "Exchange proposal",
+    "offerPrice": "Proposed price (VND)",
+    "note": "Message to seller",
+    "submit": "Submit Offer"
+  },
+  "empty": "No listings match your current filters.",
+  "emptyTransactions": "You have no sandbox marketplace transactions yet."
+}

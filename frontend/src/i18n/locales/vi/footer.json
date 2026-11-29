@@ -1,0 +1,19 @@
+{
+  "description": "Nền tảng kết nối cộng đồng nhiếp ảnh phim và các phòng Film Lab chuyên nghiệp tích hợp trợ lý AI.",
+  "exploreHeading": "Khám phá",
+  "supportHeading": "Thông tin & Hỗ trợ",
+  "explore": {
+    "discoverLabs": "Tìm Film Lab",
+    "compareLabs": "So sánh Lab",
+    "marketplace": "Chợ thiết bị phim",
+    "community": "Cộng đồng",
+    "aiAssistant": "Trợ lý AI"
+  },
+  "support": {
+    "about": "Về FilmLab",
+    "help": "Trung tâm hỗ trợ",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ"
+  },
+  "copyright": "FilmLab. Bảo lưu mọi quyền."
+}

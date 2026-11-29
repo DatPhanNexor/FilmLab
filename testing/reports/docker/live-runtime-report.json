@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-11-28T05:13:21.322Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "name": "Gateway /health & OpenAPI /docs + Frontend :5173",
+      "status": "PASS",
+      "durationMs": 54,
+      "detail": {
+        "documentedPaths": 38
+      }
+    },
+    {
+      "name": "Issue signed JWTs for Customer, Lab Owner, Staff, Admin from Postgres profiles",
+      "status": "PASS",
+      "durationMs": 1080,
+      "detail": {
+        "roles": {
+          "customer": "CUSTOMER",
+          "labOwner": "STAFF",
+          "staff": "STAFF",
+          "admin": "ADMIN"
+        }
+      }
+    },
+    {
+      "name": "Flow 1 — Lab Discovery & Services from PostgreSQL",
+      "status": "PASS",
+      "durationMs": 986,
+      "detail": {
+        "approvedLabs": 2,
+        "selectedLabId": "22222222-2222-4222-8222-222222222201",
+        "servicePriceVnd": 75000
+      }
+    },
+    {
+      "name": "Live Security Checks (Self-Elevation 400, BFLA 403, Price Tamper 400)",
+      "status": "PASS",
+      "durationMs": 104,
+      "detail": {
+        "selfElevation": 400,
+        "adminBfla": 403,
+        "priceTamper": 400
+      }
+    },
+    {
+      "name": "Flows 2 & 3 — 2-Roll Order -> Live RabbitMQ -> 2 Film Jobs -> 8 Stages -> Order COMPLETED",
+      "status": "PASS",
+      "durationMs": 3725,
+      "detail": {
+        "orderCode": "FL-261128-9E8F",
+        "finalStatus": "COMPLETED",
+        "jobsCreated": 2,
+        "notificationsReceived": 17
+      }
+    },
+    {
+      "name": "Flows 4, 5 & 6 — Media, Payment HMAC, Logistics, Marketplace, Community, Review, AI (Postgres), Platform Ops",
+      "status": "PASS",
+      "durationMs": 982,
+      "detail": {
+        "allPhase2ServicesVerified": true,
+        "kgPersistence": "postgresql"
+      }
+    },
+    {
+      "name": "Performance Smoke Measurement (60 live requests through API Gateway)",
+      "status": "PASS",
+      "durationMs": 932,
+      "detail": {
+        "requests": 60,
+        "errors": 0,
+        "errorRate": 0,
+        "throughputRps": 64.41,
+        "p50": 14.64,
+        "p95": 24.75,
+        "p99": 27.14
+      }
+    }
+  ],
+  "latencyMs": {
+    "requests": 60,
+    "errors": 0,
+    "errorRate": 0,
+    "throughputRps": 64.41,
+    "p50": 14.64,
+    "p95": 24.75,
+    "p99": 27.14
+  }
+}

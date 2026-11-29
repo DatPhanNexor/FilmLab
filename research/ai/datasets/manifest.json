@@ -1,0 +1,14 @@
+{
+  "datasetName": "filmlab-synthetic-technical-fixtures",
+  "version": "0.1.0",
+  "datasetType": "SYNTHETIC_TECHNICAL_FIXTURE",
+  "warning": "Synthetic fixture data strictly for technical pipeline verification. Does NOT represent real-world research accuracy or model performance.",
+  "license": "MIT (FilmLab Project Internal)",
+  "randomSeed": 42,
+  "evaluationMetrics": {
+    "ragPrecision": "NOT_EVALUATED",
+    "recommendationNdcgAt5": "NOT_EVALUATED",
+    "semanticSearchMrr": "NOT_EVALUATED",
+    "scanQualityOnnxF1": "NOT_EVALUATED"
+  }
+}

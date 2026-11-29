@@ -1,0 +1,60 @@
+{
+  "eyebrow": "ABOUT THE PLATFORM",
+  "title": "About FilmLab",
+  "intro": "Connecting passion. Preserving memories.",
+  "body": "FilmLab connects film photography enthusiasts with film processing labs and services, helping customers discover locations, compare services and manage their photographic journey.",
+  "sections": [
+    {
+      "id": "vision",
+      "title": "Our Vision",
+      "paragraphs": [
+        "Build a dependable digital space where film photographers can access clear, consistent darkroom and scanning services for every roll they shoot."
+      ]
+    },
+    {
+      "id": "mission",
+      "title": "Our Mission",
+      "paragraphs": [
+        "Simplify lab discovery, side-by-side package comparison, and per-roll progress tracking while helping independent labs coordinate incoming orders smoothly."
+      ]
+    },
+    {
+      "id": "values",
+      "title": "Our Values",
+      "paragraphs": [
+        "Transparent package specifications and locked booking prices calculated at order creation.",
+        "Respect for customer privacy across personal film scans and hand-off details.",
+        "Honest product communication grounded strictly in currently available platform capabilities."
+      ]
+    },
+    {
+      "id": "discover",
+      "title": "Discover FilmLab",
+      "paragraphs": [
+        "Browse listed film labs by city, film format (35mm or 120), developing process (C-41, B&W, ECN-2, E-6), and pickup availability.",
+        "Use side-by-side comparison tables to evaluate reference turnaround times, customer ratings, delivery options, and starting prices."
+      ]
+    },
+    {
+      "id": "photographers",
+      "title": "For Film Photography Enthusiasts",
+      "paragraphs": [
+        "Submit single or multi-roll developing and scanning bookings with technical notes such as push/pull processing or sleeving preferences.",
+        "Follow each roll across 8 stages from waiting for film, developing, washing, and drying through scanning, quality control, and completion, plus read darkroom guides in Community."
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "For Film Labs",
+      "paragraphs": [
+        "Approved labs publish transparent service packages, supported formats, and reference turnaround estimates to reach film photographers.",
+        "Manage incoming bookings by role and update per-stage darkroom progress so customers stay informed without manual follow-ups."
+      ]
+    }
+  ],
+  "cta": {
+    "discoverLabs": "Find a Film Lab",
+    "compareLabs": "Compare Labs",
+    "exploreCommunity": "Explore Community"
+  }
+}

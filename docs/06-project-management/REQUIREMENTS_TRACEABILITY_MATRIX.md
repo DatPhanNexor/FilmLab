@@ -1,0 +1,51 @@
+# REQUIREMENTS TRACEABILITY MATRIX (RTM) — FILMLAB V11 RELEASE CANDIDATE
+
+**Version:** 3.0 (`v1.8.0-rc1` — Complete 13-Microservice, 6-Flow, Visual & Mobile Parity Traceability)
+**Aligned With:** [docs/01-requirements/REQUIREMENTS_TRACEABILITY_MATRIX.md](../01-requirements/REQUIREMENTS_TRACEABILITY_MATRIX.md)
+**Legend:** `PASS` | `PARTIAL` | `FAIL` | `BLOCKED` | `DEGRADED` | `NOT_EVALUATED` | `NOT_TESTED`
+
+---
+
+## 1. Stage 1 — Core Business Requirements (Services 01–04 + API Gateway)
+
+| Req ID | Domain | Requirement Summary | Backend Service(s) | Web / Mobile UI | Verification Evidence | Status |
+|---|---|---|---|---|---|---|
+| REQ-S1-01 | Architecture | 1 API Gateway (`3000`) + 13 independent business microservices (`3001`–`3013`), schema-per-service PostgreSQL isolation + `svc_*` runtime users | All 14 NestJS apps | Full Web + Flutter | `backend` `14/14` builds, `8/8` Jest suites (`38/38`), `17/17` Docker healthy | **PASS** |
+| REQ-S1-02 | Identity & RBAC | Supabase Auth (`ES256` JWKS), default `CUSTOMER` role, zero self-elevation, 6-role RBAC enforcement, Profile Settings (`PUT /profiles/me`) | `api-gateway`, `profile` (`3001`) | `/login`, `/register`, `/auth/callback`, `/profile`, Mobile Account | Jest E2E + Vitest + Flutter deep-link tests (`4/4`); remote Supabase cloud writes await owner gate | **PASS (Local)** / **PARTIAL (Cloud)** |
+| REQ-S1-03 | Lab Discovery & Geo Map | Approved lab discovery, HCMC/Hanoi focus, Leaflet + OSM map, validated WGS84 coordinates, Haversine straight-line distance (`km`) & radius filter, `PARTNER` vs `DIRECTORY_ONLY`, side-by-side Compare | `lab` (`3002`), migration `007` | `/labs`, `/labs/compare`, `/labs/:id`, Mobile Labs + Compare modal | Jest `v10` + `v11-six-flows` Flow 1, Vitest `v10`, Live Playwright `10/10` | **PASS** |
+| REQ-S1-04 | Lab Management | Lab onboarding (`PENDING_APPROVAL`), owner profile/service pricing CRUD (integer VND), staff management strictly restricted to `LAB_OWNER`/`ADMIN`, Admin approval | `lab` (`3002`) | `/lab-portal` (Services & Staff tabs), `/admin` (Lab Approvals) | Jest E2E + `v11-six-flows` + Vitest STAFF tab isolation (`PASS`) | **PASS** |
+| REQ-S1-05 | Order Booking & State Machine | Multi-roll booking, authoritative Lab price snapshot (`unitPriceVnd`), `Idempotency-Key`, strict `PENDING -> CONFIRMED/REJECTED/CANCELLED -> COMPLETED`, `DIRECTORY_ONLY` booking blocked (`400`) | `order` (`3003`), `lab` (`3002`) | `/customer/orders`, `/customer/orders/new`, `/lab-portal` Orders, Mobile Quick Book & Cancel | Jest `phase1` + `v11-six-flows` Flow 2 (`PASS`), Vitest | **PASS** |
+| REQ-S1-06 | 8-Stage Darkroom Workflow | Per-roll `film_job` initialized via RabbitMQ Outbox/Inbox (`order.confirmed.v1`), strict 8-stage progression (`WAITING_FOR_FILM` .. `COMPLETED`), timestamps, `workflow.completed.v1` completes order | `workflow` (`3004`) | Customer 8-stage vertical rail, Lab Kanban + Recharts, Mobile Order Timeline sheet | Jest `phase1` + `v11-six-flows` Flow 3 + RabbitMQ resilience drill | **PASS** |
+
+---
+
+## 2. Stage 2 — Extended Ecosystem, 5 AI Modules & Mobile (Services 05–13)
+
+| Req ID | Domain | Requirement Summary | Backend Service(s) | Web / Mobile UI | Verification Evidence | Status |
+|---|---|---|---|---|---|---|
+| REQ-S2-01 | Media & Private Digital Film Archive | Lab signed direct-upload session (`50 MB`, JPEG/PNG/WebP/TIFF magic bytes), owner-only 15-min Signed URLs, Albums CRUD, per-scan album assignment & `aiConsent` toggle, delete with BOLA `403` protection | `media` (`3005`) | `/customer/archive`, `/lab-portal` Scan Upload, Mobile Archive | Jest `security-hardening` + `v10` + `v11-six-flows` Flow 4 (`PASS`), Vitest | **PASS** |
+| REQ-S2-02 | Sandbox Payments & Reconciliation | Integer VND payment intents + `5%` platform fee, timestamped HMAC + `event_id` replay-protected webhook, Admin monitoring & simulated refunds, clear Sandbox banner (zero card collection) | `payment` (`3006`) | `/customer/payments`, `/admin` Payments tab, Mobile Account Payments | Jest `security-hardening` + `v11-six-flows` Flow 2 (`PASS`) | **PASS** |
+| REQ-S2-03 | Pickup & Delivery Logistics | Request film pickup, tracking codes, 6-stage shipment updates restricted to `DELIVERY_PARTNER`/`LAB_OWNER`/`ADMIN`, Sandbox notice | `logistics` (`3007`) | `/customer/delivery`, `/delivery`, Mobile Account Shipments | Jest `v11-six-flows` Flow 2 + Vitest + Playwright RBAC guard | **PASS** |
+| REQ-S2-04 | Analog Gear Marketplace | 5 categories (`CAMERA`, `LENS`, `FILM_ROLL`, `DARKROOM`, `ACCESSORY`), search/filter, create/edit/mark-sold, Sandbox offers (self-offer blocked), Seller Accept/Decline & Buyer Cancel (`PATCH /transactions/:id/status` auto-marking `SOLD`), reporting & Admin moderation | `marketplace` (`3008`), migration `007` | `/marketplace` (with Seller Accept/Decline & Rate Seller), `/admin` Marketplace tab, Mobile Explore | Jest `v10` + `v11-six-flows` Flow 5 (`PASS`), Vitest, Live Playwright | **PASS** |
+| REQ-S2-05 | Community, Q&A, Events & Expert Hub | Search/category filters (`TUTORIAL`, `REVIEW`, `QA`, `WORKSHOP`, `PHOTOWALK`), customer Q&A/discussion composer, event registration, Expert authoring portal, Admin moderation & AI KB approval gate | `community` (`3009`), migration `007` | `/community` (with Ask/Discussion composer & RSVP), `/expert`, `/admin` Community & AI KB, Mobile Explore | Jest `phase2` + `v10` + `v11-six-flows` Flow 6 (`PASS`), Live Playwright | **PASS** |
+| REQ-S2-06 | Verified Lab & Seller Reviews | Lab & Seller reviews (`LAB`, `SERVICE`, `SELLER`), duplicate blocked (`409`), Lab Owner replies, reporting & Admin moderation | `review` (`3010`), migration `007` | `/labs/:id` Reviews, `/marketplace` Rate Seller modal, `/lab-portal` Reviews, `/admin` Reviews | Jest `v10` + `v11-six-flows` Flow 5 (`PASS`), Live Playwright | **PASS** |
+| REQ-S2-07 | AI Module 1 — RAG Photography Assistant | Approved-only KB retrieval + live EventBus subscription on `community.knowledge-published.v1`, bilingual `lang`, citations, Gemini Free Tier (`gemini-3.5-flash-lite`, paid fallback blocked), prompt-injection defense | `ai` (`3011`) | `/ai` Tab 1, Mobile Assistant tab | Jest `security-hardening` + `v11-six-flows` Flow 6 (`PASS`), Vitest; real-world accuracy: **NOT_EVALUATED** | **PASS (Functional)** / **NOT_EVALUATED (Real Accuracy)** |
+| REQ-S2-08 | AI Module 2 — Hard-Constraint Lab Recommender | Filters incompatible film format & chemical process BEFORE scoring; 4 strategies (`popularity`, `rule`, `content`, `hybrid`) with cold-start safety | `ai` (`3011`) | `/ai` Tab 2, Mobile AI Recommender chips | Jest `phase2` + `v11-six-flows` Flow 1, AI synthetic eval harness (`4/4` strategies), Live Playwright; real benchmark: **NOT_EVALUATED** | **PASS (Functional)** / **NOT_EVALUATED (Real Benchmark)** |
+| REQ-S2-09 | AI Module 3 — Hybrid Semantic Search | `pgvector` `768d` (`gemini-embedding-2`) cleanly separated from `local-hashed-64d-cosine` fallback | `ai` (`3011`) | `/ai` Tab 3 | Jest `v6-cloud-integration` (`PASS`), Vitest; real benchmark: **NOT_EVALUATED** | **PASS (Functional)** / **NOT_EVALUATED (Real Benchmark)** |
+| REQ-S2-10 | AI Module 4 — Photography Knowledge Graph | PostgreSQL `ai.kg_entities` & `ai.kg_relations` enriched with canonical datasheet facts (`16` entities / `25` relations), graph overview + neighbor traversal | `ai` (`3011`) | `/ai` Tab 4 (Interactive SVG + neighbors), Mobile KG chips | Jest `v10` + Live AI eval (`16` entities, `25` relations), Live Playwright | **PASS** |
+| REQ-S2-11 | AI Module 5 — Scan Quality Assessment (CV) | Strict per-scan `aiConsent=true` gate (`403` when false); classical `HEURISTIC_IMAGE_PROCESSING` strictly separated from `ONNX_MODEL_INFERENCE: NOT_EVALUATED` | `ai` (`3011`) | `/ai` Tab 5 (linked from `/customer/archive`) | Jest `phase2` + `v11-six-flows` Flow 4, Vitest; ONNX Deep Learning: **NOT_EVALUATED** | **PARTIAL (`HEURISTIC` PASS / `ONNX` NOT_EVALUATED)** |
+| REQ-S2-12 | Event-Driven Notifications | RabbitMQ consumer inbox deduplication (`processed_events`), list, mark read, mark all read | `notification` (`3012`) | `/notifications`, Header bell icon, Mobile Account | Jest `phase2` + `v10` + `v11-six-flows` Flow 4 (`PASS`) | **PASS** |
+| REQ-S2-13 | Platform Operations & Governance | Disputes submission & Admin resolution, platform operational summary reports | `platform-operations` (`3013`) | `/admin` Overview & Disputes tabs | Jest `phase2` (`PASS`) | **PASS** |
+
+---
+
+## 3. Visual Experience, Localization, Security & Cross-Platform Requirements
+
+| Req ID | Requirement | Verification Evidence | Status |
+|---|---|---|---|
+| REQ-UX-01 | Premium photography-focused design with licensed, locally optimized WebP assets (`10` web assets = `0.678 MB` + `18.2 KB` mobile hero, provenance manifest) | `IMAGE_PROVENANCE.json`, Vite hashed bundle, Live Playwright (`10` verified images, `0` broken), before/after screenshots | **PASS** |
+| REQ-UX-02 | Bilingual **VI \| EN** across all `18/18` namespaces (`react-i18next`) + Flutter `AppStrings` | Vitest `i18n-parity` (`19/19`), `v9`, `v10` (`45/45` total), Flutter `4/4` | **PASS** |
+| REQ-UX-03 | **Light / Dark / System** themes (`DESIGN.md` WCAG 2.2 AA) with reload persistence & timeless branding (zero `2026` copyright year, zero academic/jargon leaks on public homepage) | Vitest + Live Playwright (`10/10`) + Flutter | **PASS** |
+| REQ-UX-04 | Exclusive active nav underline (V8 regression) & zero horizontal overflow (`360px`–`1920px`) | Vitest `navigation-active` (`12/12`), Live Playwright (`0px` overflow across 6 viewports) | **PASS** |
+| REQ-MOB-01 | Flutter Mobile customer parity (Hero banner, Labs + Detail/Quick Book + Compare, Orders Timeline/Cancel, Archive, Payments, Delivery, Marketplace Sandbox, Community, AI + Recommender + KG, `filmlab://auth-callback`) | `dart format` (`0`), `flutter analyze` (`0`), `flutter test` (`4/4`), `app-debug.apk` (`EXIT 0`); physical device & iOS `NOT_TESTED` / `BLOCKED_ON_WINDOWS` | **PASS (Host & APK)** |
+| REQ-SEC-01 | DevSecOps supply-chain & static checks (`npm audit --omit=dev`, Trivy, Gitleaks, Semgrep) | `npm audit` `0`, Trivy `0` High/Crit on rebuilt `frontend`/`ai`/`marketplace`, Gitleaks `0` leaks, Semgrep `131` rules / `168` files / `0` findings; Snyk Code Org toggle `BLOCKED` | **PASS (Local)** / **BLOCKED (Snyk Org)** |

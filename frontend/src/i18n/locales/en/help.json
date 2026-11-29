@@ -1,0 +1,97 @@
+{
+  "eyebrow": "CUSTOMER SUPPORT",
+  "title": "Help Center",
+  "intro": "How can we help you?",
+  "subtitle": "Browse practical guides on signing in, choosing a film lab, booking orders, and how FilmLab handles private scans.",
+  "searchPlaceholder": "Search FAQs (e.g., cancel order, scans, password...)",
+  "searchLabel": "Search help articles",
+  "allCategories": "All topics",
+  "noResults": "No help topics matched your search. Try another keyword or reset filters.",
+  "resetSearch": "Clear filters",
+  "selfServiceTitle": "Self-Service Guidance & Quick Links",
+  "selfServiceBody": "Live chat, support phone lines, and commercial 24/7 support desks are not currently configured. Please use your account portal and the documented policy guides below.",
+  "links": {
+    "login": "Sign in / Register",
+    "labs": "Find a Film Lab",
+    "orders": "My Orders",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "categories": {
+    "account": "Account and Sign-in",
+    "labs": "Finding a Film Lab",
+    "orders": "Orders and Services",
+    "payments": "Payments",
+    "scansPrivacy": "Film Scans and Privacy",
+    "delivery": "Delivery",
+    "technical": "Technical Support"
+  },
+  "faqs": [
+    {
+      "id": "acct-register",
+      "category": "account",
+      "question": "How do I create a FilmLab account?",
+      "answer": "Open the Register page, enter your email address, password, and full name. All newly created accounts default to Customer access. If email verification is enabled, open the confirmation link sent to your inbox."
+    },
+    {
+      "id": "acct-password",
+      "category": "account",
+      "question": "What should I know when signing in through an authentication link?",
+      "answer": "Verification callbacks are handled only by FilmLab's authorized web callback route or trusted Android app link. Never share sign-in links or active session tokens with others."
+    },
+    {
+      "id": "labs-search",
+      "category": "labs",
+      "question": "How do I filter labs that process my specific film type?",
+      "answer": "On Find a Film Lab, filter listings by city, film format (35mm or 120), developing process (C-41, B&W, ECN-2, or E-6), and courier pickup availability."
+    },
+    {
+      "id": "labs-compare",
+      "category": "labs",
+      "question": "How many film labs can I compare at once?",
+      "answer": "Select two or more labs on the directory page and open Compare Labs to review reference turnaround times, customer ratings, pickup support, and starting prices side by side."
+    },
+    {
+      "id": "orders-create",
+      "category": "orders",
+      "question": "Can I book multiple film stocks or packages in one order?",
+      "answer": "Yes. On the booking page, add multiple roll rows with individual service packages, film stock names, roll quantities, and darkroom instructions such as push/pull requests."
+    },
+    {
+      "id": "orders-cancel",
+      "category": "orders",
+      "question": "When can I cancel a film processing order?",
+      "answer": "You can cancel directly from My Orders while the order remains in Pending status. Once a film lab confirms receipt into darkroom processing, self-service cancellation is disabled."
+    },
+    {
+      "id": "orders-workflow",
+      "category": "orders",
+      "question": "How is each film roll tracked during processing?",
+      "answer": "After a lab confirms your booking, each roll displays an 8-stage timeline: Waiting for Film, Received, Film Developing, Washing, Drying, Film Scanning, Quality Control, and Completed."
+    },
+    {
+      "id": "payments-status",
+      "category": "payments",
+      "question": "How are pricing and online payments handled right now?",
+      "answer": "Booking totals are locked at published unit prices in Vietnamese Dong (VND) when your order is submitted. Live commercial card/e-wallet checkout is currently in sandbox configuration and is not enabled for live web transactions."
+    },
+    {
+      "id": "scans-privacy",
+      "category": "scansPrivacy",
+      "question": "Are my film scans made public or analyzed by AI automatically?",
+      "answer": "No. Scan storage is configured as non-public private storage accessed through temporary signed links that expire in 15 minutes and are restricted to the scan owner or authorized administrators. Automated scan analysis runs only when explicit per-scan consent is enabled."
+    },
+    {
+      "id": "delivery-options",
+      "category": "delivery",
+      "question": "What film hand-off options are supported?",
+      "answer": "Choose Drop off at Film Lab or request Courier Pickup (by entering your pickup address) whenever the selected lab offers pickup service."
+    },
+    {
+      "id": "tech-lang-theme",
+      "category": "technical",
+      "question": "Does switching VI/EN language or Light/Dark theme clear my form inputs?",
+      "answer": "No. Switching language or display theme updates the active screen immediately, preserves the current route and entered form inputs, and saves your preference in browser storage."
+    }
+  ]
+}

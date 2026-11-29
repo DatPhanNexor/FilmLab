@@ -1,0 +1,114 @@
+{
+    "mode":  "Container",
+    "timestamp":  "2026-11-28T22:08:38.7948125+07:00",
+    "results":  [
+                    {
+                        "check":  "trivy-iac-config",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL gate exit=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-config.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-ai",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-ai.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-api-gateway",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-api-gateway.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-community",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-community.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-frontend",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-frontend.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-lab",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-lab.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-logistics",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-logistics.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-marketplace",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-marketplace.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-media",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-media.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-notification",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-notification.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-order",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-order.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-payment",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-payment.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-platform-operations",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-platform-operations.json"
+                    },
+                    {
+                        "check":  "trivy-image-filmlab-postgres_pg16-patched",
+                        "status":  "WARN",
+                        "detail":  "HIGH/CRITICAL=113",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-postgres_pg16-patched.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-profile",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-profile.json"
+                    },
+                    {
+                        "check":  "trivy-image-filmlab-rabbitmq_3.13-alpine-patched",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-rabbitmq_3.13-alpine-patched.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-review",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-review.json"
+                    },
+                    {
+                        "check":  "trivy-image-film-lab-workflow",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-workflow.json"
+                    }
+                ]
+}

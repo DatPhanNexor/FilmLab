@@ -1,0 +1,32 @@
+{
+  "eyebrow": "ĐẶT DỊCH VỤ XỬ LÝ PHIM",
+  "createTitle": "Tạo đơn tráng & scan phim mới",
+  "myOrdersTitle": "Đơn dịch vụ của tôi",
+  "labOrdersTitle": "Quản lý đơn hàng Film Lab",
+  "selectLab": "Chọn Film Lab",
+  "selectService": "Chọn gói tráng / scan",
+  "filmStock": "Loại phim (Film Stock)",
+  "filmStockPlaceholder": "VD: Kodak Portra 400, Ilford HP5 Plus 400",
+  "quantity": "Số lượng cuộn",
+  "deliveryMethod": "Hình thức giao phim",
+  "dropOff": "Gửi trực tiếp tại Lab",
+  "pickup": "Yêu cầu lấy phim tận nơi",
+  "pickupAddress": "Địa chỉ lấy phim",
+  "notes": "Ghi chú kỹ thuật (Push/Pull, cắt phim...)",
+  "addRoll": "Thêm cuộn phim",
+  "removeRoll": "Xóa",
+  "estimatedTotal": "Tổng tạm tính (Khóa đơn giá lúc đặt)",
+  "submitOrder": "Xác nhận đặt đơn",
+  "orderCreatedSuccess": "Đặt đơn thành công! Mã đơn: {{code}}",
+  "confirmOrder": "Xác nhận đơn hàng",
+  "rejectOrder": "Từ chối đơn",
+  "cancelOrder": "Hủy đơn",
+  "priceSnapshotNote": "Đơn giá được khóa theo bảng giá công bố tại thời điểm tạo đơn.",
+  "statuses": {
+    "PENDING": "Chờ xác nhận",
+    "CONFIRMED": "Đã xác nhận",
+    "REJECTED": "Đã từ chối",
+    "CANCELLED": "Đã hủy",
+    "COMPLETED": "Hoàn tất"
+  }
+}

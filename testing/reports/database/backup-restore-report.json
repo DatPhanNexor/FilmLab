@@ -1,0 +1,89 @@
+{
+    "timestamp":  "2026-11-28T12:59:53.1244379+07:00",
+    "status":  "PASS",
+    "schemasVerified":  13,
+    "dumpBytes":  101692,
+    "dumpFile":  "testing/reports/database/backups/filmlab_backup_20261128-125949.dump",
+    "allSchemasMatched":  true,
+    "tempDbCleaned":  true,
+    "schemas":  [
+                    {
+                        "schema":  "ai",
+                        "sourceRows":  14,
+                        "restoredRows":  14,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "community",
+                        "sourceRows":  8,
+                        "restoredRows":  8,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "labs",
+                        "sourceRows":  11,
+                        "restoredRows":  11,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "logistics",
+                        "sourceRows":  8,
+                        "restoredRows":  8,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "marketplace",
+                        "sourceRows":  9,
+                        "restoredRows":  9,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "media",
+                        "sourceRows":  9,
+                        "restoredRows":  9,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "notifications",
+                        "sourceRows":  38,
+                        "restoredRows":  38,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "orders",
+                        "sourceRows":  108,
+                        "restoredRows":  108,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "payments",
+                        "sourceRows":  12,
+                        "restoredRows":  12,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "platform_operations",
+                        "sourceRows":  8,
+                        "restoredRows":  8,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "profiles",
+                        "sourceRows":  7,
+                        "restoredRows":  7,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "reviews",
+                        "sourceRows":  8,
+                        "restoredRows":  8,
+                        "match":  true
+                    },
+                    {
+                        "schema":  "workflows",
+                        "sourceRows":  195,
+                        "restoredRows":  195,
+                        "match":  true
+                    }
+                ]
+}

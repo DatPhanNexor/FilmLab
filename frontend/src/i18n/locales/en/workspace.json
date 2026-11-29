@@ -1,0 +1,165 @@
+{
+  "customer": {
+    "eyebrow": "CUSTOMER WORKSPACE",
+    "title": "Film Orders, Archive & Preferences",
+    "nav": {
+      "orders": "Orders & Tracking",
+      "newOrder": "Book Processing",
+      "archive": "Digital Archive",
+      "payments": "Payments (Sandbox)",
+      "delivery": "Pickup & Delivery",
+      "notifications": "Notifications",
+      "profile": "Profile & Settings"
+    }
+  },
+  "payments": {
+    "eyebrow": "SANDBOX PAYMENTS",
+    "title": "Payment History",
+    "sandboxNotice": "Sandbox Payment Mode: No real charges are processed and no payment card details are collected. VND totals are locked from authoritative lab service prices.",
+    "createFromOrder": "Create Sandbox Payment",
+    "selectOrder": "Select order to settle",
+    "initiateAction": "Initiate Sandbox Payment",
+    "refundAction": "Simulate Refund",
+    "platformFee": "Platform fee (5%)",
+    "providerRef": "Reference",
+    "empty": "No payment records yet.",
+    "statuses": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "FAILED": "Failed",
+      "REFUNDED": "Refunded"
+    }
+  },
+  "delivery": {
+    "eyebrow": "FILM PICKUP & DELIVERY",
+    "title": "Shipments & Logistics",
+    "sandboxNotice": "Sandbox Logistics Mode: Tracking codes and transit milestones are simulated through the FilmLab Delivery Partner workflow.",
+    "requestTitle": "Request Film Pickup",
+    "selectOrder": "Order",
+    "pickupAddress": "Pickup address",
+    "deliveryAddress": "Destination lab address",
+    "submitRequest": "Create Pickup Shipment",
+    "trackingCode": "Tracking code",
+    "empty": "No shipments created yet.",
+    "statuses": {
+      "REQUESTED": "Requested",
+      "ASSIGNED": "Assigned",
+      "PICKED_UP": "Picked Up",
+      "DELIVERED_TO_LAB": "Delivered to Lab",
+      "RETURNING_TO_CUSTOMER": "Returning to Customer",
+      "COMPLETED": "Completed"
+    }
+  },
+  "notifications": {
+    "eyebrow": "NOTIFICATION CENTER",
+    "title": "My Notifications",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark read",
+    "unreadCount": "{{count}} unread",
+    "empty": "You have no notifications yet."
+  },
+  "profile": {
+    "eyebrow": "ACCOUNT & PRIVACY",
+    "title": "Profile & Settings",
+    "fullName": "Full name",
+    "email": "Account email",
+    "role": "Assigned role",
+    "phone": "Phone number",
+    "city": "City",
+    "preferencesTitle": "Display preferences",
+    "privacyNote": "Your orders and film scans are strictly scoped to your account. You control per-scan AI analysis consent directly inside your Digital Archive.",
+    "saveAction": "Update Profile"
+  },
+  "labPortal": {
+    "tabs": {
+      "overview": "Overview",
+      "orders": "Orders",
+      "kanban": "Darkroom Kanban",
+      "scans": "Scan Upload Delivery",
+      "services": "Services & Pricing",
+      "staff": "Lab Staff",
+      "reviews": "Customer Reviews"
+    },
+    "ownerOnlyNote": "Service pricing packages and lab staff assignments are restricted strictly to LAB_OWNER or ADMIN accounts.",
+    "scanUpload": {
+      "title": "Deliver Film Scan to Customer Private Archive",
+      "description": "Creates an HMAC-signed upload session (up to 50 MB; JPEG, PNG, WebP, TIFF) and registers roll metadata into the customer's private archive.",
+      "selectJob": "Select Film Roll Job",
+      "fileName": "Scan file name",
+      "mimeType": "MIME type",
+      "filmStock": "Film stock",
+      "camera": "Camera (optional)",
+      "scanSpec": "Scan specification (e.g., Noritsu 6000x4000)",
+      "submit": "Register Scan Delivery",
+      "success": "Scan registered cleanly into the customer's private archive."
+    },
+    "services": {
+      "addTitle": "Add Service Package",
+      "name": "Package name",
+      "priceVnd": "Price (VND)",
+      "turnaround": "Turnaround (hours)",
+      "addAction": "Create Package",
+      "toggleActive": "Toggle Active"
+    },
+    "staff": {
+      "addTitle": "Assign Darkroom Staff",
+      "userId": "Staff user UUID",
+      "role": "Lab staff role",
+      "addAction": "Assign Staff",
+      "removeAction": "Remove",
+      "empty": "No additional staff members assigned yet."
+    },
+    "reviews": {
+      "replyPlaceholder": "Write an official lab response...",
+      "replyAction": "Send Reply",
+      "replied": "Lab response",
+      "empty": "No customer reviews yet for this lab."
+    }
+  },
+  "expert": {
+    "eyebrow": "ANALOG EXPERT HUB",
+    "title": "Expert Knowledge Studio",
+    "subtitle": "Publish darkroom guides, film stock reviews, and community workshops or photowalks on FilmLab.",
+    "publishTitle": "Publish Article or Event",
+    "articleTitle": "Title",
+    "category": "Category",
+    "tags": "Tags (comma-separated)",
+    "content": "Guide content or event details",
+    "publishAction": "Publish Post",
+    "publishedSuccess": "Article published successfully.",
+    "myArticlesTitle": "My Submissions & AI Knowledge Base Status",
+    "kbApproved": "Approved for AI KB",
+    "kbPending": "Awaiting Admin AI KB Approval",
+    "empty": "You have not published any articles yet."
+  },
+  "deliveryPortal": {
+    "eyebrow": "DELIVERY PARTNER CONSOLE",
+    "title": "Film Pickup & Return Queue",
+    "subtitle": "Coordinate roll pickups from photographers, drop-off at processing labs, and safe negative returns.",
+    "advanceAction": "Advance to: {{stage}}",
+    "completedLabel": "Delivery completed",
+    "empty": "No shipments currently in the delivery queue."
+  },
+  "admin": {
+    "tabs": {
+      "overview": "Overview & Summary",
+      "labs": "Lab Approvals",
+      "users": "Users & Roles",
+      "marketplace": "Marketplace Moderation",
+      "community": "Community & AI KB",
+      "reviews": "Review Moderation",
+      "payments": "Sandbox Payments",
+      "disputes": "Dispute Resolution"
+    },
+    "approveKb": "Approve for AI KB",
+    "approveArticle": "Publish",
+    "rejectArticle": "Reject",
+    "hideItem": "Hide",
+    "restoreItem": "Restore",
+    "resolveDispute": "Resolve Dispute",
+    "resolutionPlaceholder": "Enter dispute resolution summary...",
+    "openDisputes": "Open Disputes",
+    "resolvedDisputes": "Resolved Disputes",
+    "reportsCount": "Reports"
+  }
+}

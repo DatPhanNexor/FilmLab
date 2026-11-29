@@ -1,0 +1,75 @@
+rules:
+  - id: filmlab-sql-template-literal-query
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      PostgreSQL query uses template literal interpolation. Use static SQL strings
+      with parameterized $1..$N bind parameters to eliminate SQL injection risk.
+    metadata:
+      category: security
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      owasp: "A03:2021 - Injection"
+      asvs: "V1.2.4"
+    patterns:
+      - pattern: $POOL.query(`...${$VAR}...`, ...)
+
+  - id: filmlab-sql-raw-unsafe-prisma
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Unsafe Prisma raw query detected ($queryRawUnsafe / $executeRawUnsafe). Use typed
+      Prisma queries or parameterized tagged $queryRaw.
+    metadata:
+      category: security
+      cwe: "CWE-89: SQL Injection"
+      asvs: "V1.2.4"
+    pattern-either:
+      - pattern: $PRISMA.$queryRawUnsafe(...)
+      - pattern: $PRISMA.$executeRawUnsafe(...)
+
+  - id: filmlab-jwt-verify-missing-algorithms
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: >-
+      jose jwtVerify() called without explicit algorithms allowlist. Always pin allowed
+      signing algorithms (e.g. algorithms: ['HS256'] or ['RS256', 'ES256']).
+    metadata:
+      category: security
+      cwe: "CWE-347: Improper Verification of Cryptographic Signature"
+      asvs: "V9.1.2"
+    patterns:
+      - pattern-either:
+          - pattern: jwtVerify($TOKEN, $KEY)
+          - pattern: jwtVerify($TOKEN, $KEY, $OPTS)
+      - pattern-not: |
+          jwtVerify($TOKEN, $KEY, { ..., algorithms: ..., ... })
+
+  - id: filmlab-insecure-tls-verification-disabled
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      TLS certificate verification is explicitly disabled (rejectUnauthorized: false or
+      NODE_TLS_REJECT_UNAUTHORIZED='0').
+    metadata:
+      category: security
+      cwe: "CWE-295: Improper Certificate Validation"
+      asvs: "V12.1.1"
+    pattern-either:
+      - pattern: "{ rejectUnauthorized: false }"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+
+  - id: filmlab-gemini-apikey-in-url
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      API key passed via URL query string to Generative Language API. Send the key via
+      the x-goog-api-key HTTP header so credentials are never exposed in URLs or logs.
+    metadata:
+      category: security
+      cwe: "CWE-598: Use of GET Request Method With Sensitive Query Strings"
+      asvs: "V14.2.1"
+    patterns:
+      - pattern: $STR
+      - metavariable-regex:
+          metavariable: $STR
+          regex: ".*generativelanguage\\.googleapis\\.com.*\\?key=.*"

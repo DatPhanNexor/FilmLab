@@ -1,0 +1,12 @@
+{
+  "permissionDeniedTitle": "Không đủ quyền truy cập",
+  "permissionDeniedBody": "Tài khoản hiện tại không có quyền xem trang hoặc thực hiện thao tác này.",
+  "networkError": "Không thể kết nối tới dịch vụ FilmLab. Vui lòng kiểm tra kết nối mạng và thử lại.",
+  "genericError": "Đã xảy ra sự cố khi xử lý yêu cầu. Vui lòng thử lại sau.",
+  "validation": {
+    "required": "Trường này là bắt buộc.",
+    "invalidEmail": "Địa chỉ email không hợp lệ.",
+    "minRolls": "Vui lòng chọn ít nhất 1 cuộn phim.",
+    "pickupAddressRequired": "Vui lòng nhập địa chỉ lấy phim khi chọn lấy tận nơi."
+  }
+}

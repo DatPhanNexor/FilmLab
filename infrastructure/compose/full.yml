@@ -1,0 +1,292 @@
+# FilmLab Enterprise AI Platform — Mode 2: FULL Runtime Compose Extension (Services 05-13)
+# Merges cleanly on top of docker-compose.yml under the single Compose project `film-lab`:
+#   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml up -d --build --wait
+name: film-lab
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-hardening: &app-hardening
+  restart: unless-stopped
+  logging: *default-logging
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+  mem_limit: 160m
+  cpus: 0.30
+  pids_limit: 128
+
+services:
+  # ===========================================================================
+  # EXTENDED BUSINESS LAYER (Phase 2 — Services 05 to 10)
+  # ===========================================================================
+  media:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: media }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "05"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3005
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_media:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=media
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      MEDIA_SIGNING_SECRET: ${MEDIA_SIGNING_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      SUPABASE_STORAGE_BUCKET_SCANS: ${SUPABASE_STORAGE_BUCKET_SCANS:-film-scans-private}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  payment:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: payment }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "06"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3006
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_payments:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=payments
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  logistics:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: logistics }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "07"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3007
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_logistics:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=logistics
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  marketplace:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: marketplace }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "08"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3008
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_marketplace:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=marketplace
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  community:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: community }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "09"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3009
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_community:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=community
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  review:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: review }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "extended-business"
+      com.filmlab.service-id: "10"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3010
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_reviews:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=reviews
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  # ===========================================================================
+  # INTELLIGENCE AND PLATFORM LAYER (Phase 2 — Services 11 to 13)
+  # ===========================================================================
+  ai:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: ai }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "intelligence-platform"
+      com.filmlab.service-id: "11"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3011
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_ai:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=ai
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL_ID: ${GEMINI_MODEL_ID:-gemini-2.5-flash}
+      GEMINI_EMBEDDING_MODEL_ID: ${GEMINI_EMBEDDING_MODEL_ID:-text-embedding-004}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  notification:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: notification }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "intelligence-platform"
+      com.filmlab.service-id: "12"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3012
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_notifications:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=notifications
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks: [filmlab-net]
+
+  platform-operations:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args: { SERVICE_NAME: platform-operations }
+    <<: *app-hardening
+    labels:
+      com.filmlab.layer: "intelligence-platform"
+      com.filmlab.service-id: "13"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase2"
+    environment:
+      PORT: 3013
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_platform_operations:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=platform_operations
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [filmlab-net]

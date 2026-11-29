@@ -1,0 +1,80 @@
+{
+  "eyebrow": "DARKROOM DIRECTORY & MAP",
+  "title": "Find a trusted Film Lab for every roll",
+  "subtitle": "Explore Film Labs on the Ho Chi Minh City & Hanoi map, filter by 35mm / 120 formats and C-41, B&W, ECN-2, E-6 processes, and compare transparent VND pricing.",
+  "tabs": {
+    "directory": "Directory & Map",
+    "compare": "Compare Labs"
+  },
+  "searchPlaceholder": "Search Film Lab name, district, or city...",
+  "allCities": "All cities",
+  "allFormats": "All film formats",
+  "formatMedium": "120 Medium Format",
+  "allProcesses": "All process types",
+  "pickupSupported": "Doorstep pickup available",
+  "pickupBadge": "Pickup",
+  "pickupYes": "Available",
+  "pickupNo": "Drop-off only",
+  "sortLabel": "Sort by",
+  "sortOptions": {
+    "rating": "Highest rating",
+    "nearest": "Nearest first",
+    "turnaround": "Fastest turnaround",
+    "name": "Name A–Z"
+  },
+  "radiusLabel": "Search radius",
+  "allRadius": "Any distance",
+  "map": {
+    "focusHcmc": "Ho Chi Minh City",
+    "focusHanoi": "Hanoi",
+    "useMyLocation": "Find labs near me",
+    "locating": "Locating...",
+    "locationDenied": "Location permission unavailable. You can jump directly to Ho Chi Minh City or Hanoi instead.",
+    "locationActive": "Measuring straight-line distance from your current browser location.",
+    "straightLineNote": "Displayed distances (km) are straight-line Haversine distances, not driving route or ETA estimates.",
+    "distanceKm": "~{{km}} km straight-line",
+    "directions": "Directions in Google Maps",
+    "attribution": "Map tiles © OpenStreetMap contributors",
+    "partnerBadge": "FilmLab Partner",
+    "directoryOnlyBadge": "Directory Listing",
+    "directoryOnlyNote": "Directory-only listing — direct FilmLab booking is not enabled for this lab.",
+    "toggleMap": "Toggle Map",
+    "noCoordinates": "Map coordinates are not yet set for this lab."
+  },
+  "turnaround": "Turnaround Time",
+  "rating": "Rating",
+  "servicesTitle": "Film Developing & Film Scanning Pricing",
+  "filmFormat": "Film Format",
+  "processType": "Processing Method",
+  "scanResolution": "Scan Resolution",
+  "scanResolutions": {
+    "STANDARD": "Standard",
+    "HIGH_RES": "High Resolution",
+    "TIFF_PRO": "TIFF Pro",
+    "DEV_ONLY": "Develop Only"
+  },
+  "price": "Price",
+  "bookNow": "Book with this Lab",
+  "compareAction": "Compare",
+  "selectedForCompare": "Selected",
+  "compareTitle": "Compare Film Labs & Pricing",
+  "compareEmpty": "Select at least 2 Film Labs from Discovery to compare side by side.",
+  "reviews": {
+    "title": "Community Reviews",
+    "empty": "No reviews submitted for this lab yet.",
+    "writeTitle": "Write a review",
+    "ratingLabel": "Rating (1–5 stars)",
+    "commentPlaceholder": "Share your experience with developing consistency, scan color, and turnaround...",
+    "submit": "Submit Review",
+    "submitted": "Thank you — your review has been published!",
+    "signInToReview": "Sign in to submit a review for this Film Lab.",
+    "labReply": "Film Lab Reply",
+    "report": "Report"
+  },
+  "statuses": {
+    "APPROVED": "Approved",
+    "PENDING_APPROVAL": "Pending Approval",
+    "REJECTED": "Rejected",
+    "SUSPENDED": "Suspended"
+  }
+}

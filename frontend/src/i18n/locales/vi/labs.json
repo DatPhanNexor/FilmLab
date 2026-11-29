@@ -1,0 +1,80 @@
+{
+  "eyebrow": "KHÁM PHÁ PHÒNG TỐI & BẢN ĐỒ",
+  "title": "Tìm Film Lab uy tín cho từng cuộn phim",
+  "subtitle": "Khám phá phòng lab trên bản đồ TP.HCM & Hà Nội, lọc theo khổ phim 35mm / 120, quy trình C-41, B&W, ECN-2, E-6 và so sánh bảng giá minh bạch.",
+  "tabs": {
+    "directory": "Danh sách & Bản đồ",
+    "compare": "So sánh Lab"
+  },
+  "searchPlaceholder": "Tìm tên Film Lab, quận hoặc thành phố...",
+  "allCities": "Tất cả thành phố",
+  "allFormats": "Tất cả khổ phim",
+  "formatMedium": "120 (Phim khổ trung)",
+  "allProcesses": "Tất cả kỹ thuật tráng",
+  "pickupSupported": "Hỗ trợ lấy phim tận nơi",
+  "pickupBadge": "Nhận tận nơi",
+  "pickupYes": "Có hỗ trợ",
+  "pickupNo": "Gửi tại Lab",
+  "sortLabel": "Sắp xếp",
+  "sortOptions": {
+    "rating": "Đánh giá cao nhất",
+    "nearest": "Gần vị trí chọn nhất",
+    "turnaround": "Trả ảnh nhanh nhất",
+    "name": "Theo tên A–Z"
+  },
+  "radiusLabel": "Bán kính tìm kiếm",
+  "allRadius": "Mọi khoảng cách",
+  "map": {
+    "focusHcmc": "TP. Hồ Chí Minh",
+    "focusHanoi": "Hà Nội",
+    "useMyLocation": "Tìm lab gần tôi",
+    "locating": "Đang xác định vị trí...",
+    "locationDenied": "Không thể lấy vị trí trình duyệt. Bạn vẫn có thể chọn nhanh TP.HCM hoặc Hà Nội.",
+    "locationActive": "Đang đo khoảng cách từ vị trí hiện tại (đường chim bay).",
+    "straightLineNote": "Khoảng cách hiển thị (km) là khoảng cách đường chim bay (Haversine), không phải lộ trình lái xe thực tế.",
+    "distanceKm": "Cách ~{{km}} km (đường chim bay)",
+    "directions": "Chỉ đường Google Maps",
+    "attribution": "Dữ liệu bản đồ © OpenStreetMap contributors",
+    "partnerBadge": "Đối tác FilmLab",
+    "directoryOnlyBadge": "Danh bạ tham khảo",
+    "directoryOnlyNote": "Phòng lab tham khảo chưa mở đặt đơn trực tiếp trên FilmLab.",
+    "toggleMap": "Ẩn / Hiện bản đồ",
+    "noCoordinates": "Phòng lab chưa cập nhật tọa độ bản đồ."
+  },
+  "turnaround": "Thời gian xử lý",
+  "rating": "Đánh giá",
+  "servicesTitle": "Bảng giá Tráng phim & Scan phim",
+  "filmFormat": "Khổ phim",
+  "processType": "Kỹ thuật xử lý",
+  "scanResolution": "Độ phân giải scan",
+  "scanResolutions": {
+    "STANDARD": "Tiêu chuẩn",
+    "HIGH_RES": "Độ phân giải cao",
+    "TIFF_PRO": "TIFF chuyên nghiệp",
+    "DEV_ONLY": "Chỉ tráng (không scan)"
+  },
+  "price": "Đơn giá",
+  "bookNow": "Đặt tráng tại Lab này",
+  "compareAction": "So sánh",
+  "selectedForCompare": "Đã chọn so sánh",
+  "compareTitle": "So sánh Film Lab & Bảng giá",
+  "compareEmpty": "Chọn ít nhất 2 Film Lab ở trang Khám phá để so sánh song song.",
+  "reviews": {
+    "title": "Đánh giá từ cộng đồng",
+    "empty": "Chưa có đánh giá nào cho phòng lab này.",
+    "writeTitle": "Gửi đánh giá của bạn",
+    "ratingLabel": "Điểm đánh giá (1–5 sao)",
+    "commentPlaceholder": "Chia sẻ trải nghiệm về chất lượng tráng, màu scan và thời gian trả ảnh...",
+    "submit": "Gửi đánh giá",
+    "submitted": "Cảm ơn bạn đã gửi đánh giá!",
+    "signInToReview": "Đăng nhập để gửi đánh giá sau khi trải nghiệm phòng Lab.",
+    "labReply": "Phản hồi từ Film Lab",
+    "report": "Báo cáo"
+  },
+  "statuses": {
+    "APPROVED": "Đã phê duyệt",
+    "PENDING_APPROVAL": "Chờ phê duyệt",
+    "REJECTED": "Bị từ chối",
+    "SUSPENDED": "Tạm ngưng"
+  }
+}

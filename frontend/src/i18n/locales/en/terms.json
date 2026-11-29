@@ -1,0 +1,111 @@
+{
+  "eyebrow": "PLATFORM TERMS",
+  "title": "Terms of Service",
+  "subtitle": "Review-ready draft reflecting FilmLab's coordination role and currently implemented service workflows.",
+  "draftNoticeTitle": "Review-Ready Draft — Pending Commercial & Legal Approval",
+  "draftNoticeBody": "Commercial fee schedules, refund rules, physical film liability limits, and contracting entity details must be finalized by the platform operator and qualified legal counsel before commercial launch.",
+  "tocTitle": "Terms Contents",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "1. Introduction and Scope",
+      "paragraphs": [
+        "These Terms of Service outline how users access and use FilmLab to discover film labs, compare published packages, submit processing orders, and read photography guides."
+      ]
+    },
+    {
+      "id": "eligibility",
+      "title": "2. Eligibility and Use",
+      "paragraphs": [
+        "Users agree to provide accurate details needed for order fulfillment and comply with applicable local laws when using the platform."
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "3. User Accounts",
+      "paragraphs": [
+        "Self-registered accounts start with Customer permissions. You are responsible for safeguarding access to your account and must not attempt unauthorized access to other users' or labs' records."
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "title": "4. FilmLab and Lab Responsibilities",
+      "paragraphs": [
+        "FilmLab acts as the software coordination platform connecting customers with independent film processing labs for package discovery, order booking, and workflow tracking.",
+        "Independent film labs are directly responsible for chemical processing, physical handling of customer film rolls, scanning quality, and service fulfillment matching their published packages."
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "5. Services and Orders",
+      "paragraphs": [
+        "Orders may only be placed with labs currently listed in Approved status. A film lab may confirm an order to begin processing or reject a booking when unable to fulfill it."
+      ]
+    },
+    {
+      "id": "pricing-payments",
+      "title": "6. Pricing and Payments",
+      "paragraphs": [
+        "Package prices are expressed in Vietnamese Dong (VND) and locked at booking time based on each lab's published rate card.",
+        "Current capability notice: live commercial card or e-wallet payment gateways are not yet active on the web interface; settlement between customers and labs follows external arrangement until live billing is enabled."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "7. Cancellation and Refunds",
+      "paragraphs": [
+        "Customers may cancel an order online while it remains in Pending status before lab confirmation.",
+        "Automated refund rules, post-receipt cancellation terms, and compensation schedules are not yet implemented in software and await formal operator policy."
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "8. Delivery and Film Processing",
+      "paragraphs": [
+        "You may select lab drop-off or courier pickup where supported by the chosen lab. Turnaround times displayed on lab profiles represent lab estimates rather than guaranteed completion SLAs."
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "9. Image and Content Ownership",
+      "paragraphs": [
+        "Customers retain ownership rights over their photographic negatives and resulting scan files. Private scan storage is used solely to make results accessible to the owner."
+      ]
+    },
+    {
+      "id": "prohibited",
+      "title": "10. Prohibited Conduct",
+      "paragraphs": [
+        "Users must not upload disguised or oversized payloads, submit malicious instructions into forms or AI prompts, or attempt unauthorized access to restricted accounts or portals."
+      ]
+    },
+    {
+      "id": "ai-terms",
+      "title": "11. AI Services",
+      "paragraphs": [
+        "Photography AI responses are provided for general reference only and may depend on knowledge-base entries or third-party AI availability. Scan-level AI assessment runs only with explicit user consent."
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "12. Complaints and Dispute Resolution",
+      "paragraphs": [
+        "Questions regarding physical processing outcomes should be addressed with the fulfilling lab alongside recorded booking details. Formal operator-mediated dispute procedures remain pending legal finalization."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "13. Changes to These Terms",
+      "paragraphs": [
+        "The operator may update these terms as platform capabilities and commercial agreements are finalized."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "14. Contact Information",
+      "paragraphs": [
+        "Legal entity name, business address, and official notice channel: Pending configuration and approval by the platform owner."
+      ]
+    }
+  ]
+}

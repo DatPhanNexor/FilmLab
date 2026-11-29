@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["orders"]
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+  COMPLETED
+
+  @@schema("orders")
+}
+
+enum DeliveryMethod {
+  DROP_OFF
+  PICKUP
+
+  @@schema("orders")
+}
+
+model Order {
+  id              String         @id @default(uuid()) @db.Uuid
+  orderCode       String         @unique @map("order_code") @db.VarChar(32)
+  customerId      String         @map("customer_id") @db.Uuid
+  labId           String         @map("lab_id") @db.Uuid
+  labNameSnapshot String         @map("lab_name_snapshot") @db.VarChar(180)
+  status          OrderStatus    @default(PENDING)
+  deliveryMethod  DeliveryMethod @default(DROP_OFF) @map("delivery_method")
+  pickupAddress   String?        @map("pickup_address") @db.VarChar(300)
+  notes           String?        @db.Text
+  totalAmountVnd  Int            @map("total_amount_vnd")
+  currency        String         @default("VND") @db.VarChar(3)
+  idempotencyKey  String?        @unique @map("idempotency_key") @db.VarChar(128)
+  confirmedBy     String?        @map("confirmed_by") @db.Uuid
+  confirmedAt     DateTime?      @map("confirmed_at") @db.Timestamptz(6)
+  completedAt     DateTime?      @map("completed_at") @db.Timestamptz(6)
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  items           OrderItem[]
+  history         OrderHistory[]
+
+  @@index([customerId, createdAt(sort: Desc)])
+  @@index([labId, status, createdAt(sort: Desc)])
+  @@map("orders")
+  @@schema("orders")
+}
+
+model OrderItem {
+  id                  String   @id @default(uuid()) @db.Uuid
+  orderId             String   @map("order_id") @db.Uuid
+  labServiceId        String   @map("lab_service_id") @db.Uuid
+  serviceNameSnapshot String   @map("service_name_snapshot") @db.VarChar(180)
+  unitPriceVnd        Int      @map("unit_price_vnd")
+  filmStock           String   @map("film_stock") @db.VarChar(100)
+  filmFormat          String   @map("film_format") @db.VarChar(20)
+  processType         String   @map("process_type") @db.VarChar(30)
+  scanResolution      String   @map("scan_resolution") @db.VarChar(40)
+  printOption         String   @default("NONE") @map("print_option") @db.VarChar(40)
+  rollLabel           String?  @map("roll_label") @db.VarChar(100)
+  notes               String?  @db.VarChar(500)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_items")
+  @@schema("orders")
+}
+
+model OrderHistory {
+  id          String       @id @default(uuid()) @db.Uuid
+  orderId     String       @map("order_id") @db.Uuid
+  fromStatus  OrderStatus? @map("from_status")
+  toStatus    OrderStatus  @map("to_status")
+  actorId     String       @map("actor_id") @db.Uuid
+  actorRole   String       @map("actor_role") @db.VarChar(40)
+  reason      String?      @db.VarChar(500)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+  @@map("order_history")
+  @@schema("orders")
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid()) @db.Uuid
+  eventType     String    @map("event_type") @db.VarChar(100)
+  aggregateId   String    @map("aggregate_id") @db.Uuid
+  correlationId String    @map("correlation_id") @db.VarChar(100)
+  payload       Json
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(6)
+  retryCount    Int       @default(0) @map("retry_count")
+  lastError     String?   @map("last_error") @db.Text
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([publishedAt, createdAt])
+  @@map("outbox_events")
+  @@schema("orders")
+}
+
+model ProcessedEvent {
+  eventId     String   @id @map("event_id") @db.Uuid
+  eventType   String   @map("event_type") @db.VarChar(100)
+  processedAt DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+
+  @@map("processed_events")
+  @@schema("orders")
+}

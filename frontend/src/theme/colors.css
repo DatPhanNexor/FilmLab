@@ -1,0 +1,91 @@
+/* FilmLab Water & Metal (Kim - Thuy) Color Tokens — WCAG 2.2 AA Verified */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --fl-bg-canvas: #ffffff;
+  --fl-bg-ivory: #faf8f5;
+  --fl-bg-porcelain: #f7f8fa;
+  --fl-bg-nav: #ffffff;
+  --fl-bg-ice: #f0f8ff;
+  --fl-bg-sky-tint: #e0f2fe;
+  --fl-bg-elevated: #ffffff;
+
+  /* Brand & Accents */
+  --fl-brand-primary: #0052cc;
+  --fl-brand-cobalt: #2563eb;
+  --fl-brand-navy: #0f172a;
+  --fl-brand-on-primary: #ffffff;
+  --fl-accent-sky: #0ea5e9;
+  --fl-accent-cyan: #06b6d4;
+  --fl-accent-silver: #cbd5e1;
+  --fl-accent-bronze: #9a5b13;
+  --fl-accent-film-amber: #b45309;
+  --fl-accent-film-amber-bg: #fef3c7;
+
+  /* Borders & Hairlines */
+  --fl-border-hairline: #e2e8f0;
+  --fl-border-strong: #cbd5e1;
+
+  /* Typography */
+  --fl-text-primary: #0f172a;
+  --fl-text-secondary: #475569;
+  --fl-text-muted: #64748b; /* WCAG 2.2 AA 4.76:1 on #FFFFFF */
+  --fl-text-decorative: #94a3b8; /* Decorative/non-essential icons only */
+
+  /* Semantic Statuses (strictly functional) */
+  --fl-status-success: #15803d;
+  --fl-status-success-bg: #f0fdf4;
+  --fl-status-warning: #b45309;
+  --fl-status-warning-bg: #fffbeb;
+  --fl-status-danger: #dc2626;
+  --fl-status-danger-bg: #fef2f2;
+  --fl-status-info: #0369a1;
+  --fl-status-info-bg: #f0f9ff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --fl-bg-canvas: #0b1120;
+  --fl-bg-ivory: #111827;
+  --fl-bg-porcelain: #1e293b;
+  --fl-bg-nav: #0f172a;
+  --fl-bg-ice: #162235;
+  --fl-bg-sky-tint: #1e3a5f;
+  --fl-bg-elevated: #263449;
+
+  /* Brand & Accents */
+  --fl-brand-primary: #60a5fa;
+  --fl-brand-cobalt: #38bdf8;
+  --fl-brand-navy: #f8fafc;
+  --fl-brand-on-primary: #0b1120;
+  --fl-accent-sky: #38bdf8;
+  --fl-accent-cyan: #22d3ee;
+  --fl-accent-silver: #475569;
+  --fl-accent-bronze: #e0a458;
+  --fl-accent-film-amber: #fbbf24;
+  --fl-accent-film-amber-bg: rgba(251, 191, 36, 0.14);
+
+  /* Borders & Hairlines */
+  --fl-border-hairline: #334155;
+  --fl-border-strong: #475569;
+
+  /* Typography */
+  --fl-text-primary: #f8fafc;
+  --fl-text-secondary: #cbd5e1;
+  --fl-text-muted: #94a3b8; /* WCAG 2.2 AA 6.8:1 on #0B1120 */
+  --fl-text-decorative: #64748b;
+
+  /* Semantic Statuses */
+  --fl-status-success: #4ade80;
+  --fl-status-success-bg: rgba(74, 222, 128, 0.14);
+  --fl-status-warning: #fbbf24;
+  --fl-status-warning-bg: rgba(251, 191, 36, 0.14);
+  --fl-status-danger: #f87171;
+  --fl-status-danger-bg: rgba(248, 113, 113, 0.14);
+  --fl-status-info: #38bdf8;
+  --fl-status-info-bg: rgba(56, 189, 248, 0.14);
+}

@@ -1,0 +1,53 @@
+# FilmLab Pre-Commit Configuration (all remote hooks pinned to immutable commit SHAs)
+# Install locally: python -m pre_commit install --install-hooks
+default_install_hook_types: [pre-commit, commit-msg]
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b  # v5.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-json
+        exclude: '^backend/prisma/.*/generated/'
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-added-large-files
+        args: ['--maxkb=2048']
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: '^(testing/reports/|docs/06-project-management/PROJECT_TREE\.txt)'
+      - id: trailing-whitespace
+        exclude: '^(testing/reports/|docs/06-project-management/PROJECT_TREE\.txt)'
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # v8.30.1
+    hooks:
+      - id: gitleaks
+        args: ["--verbose", "--redact"]
+
+  - repo: local
+    hooks:
+      - id: semgrep-custom-rules
+        name: Semgrep Custom FilmLab Security Rules (Offline Container)
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File testing/scripts/precommit-semgrep.ps1
+        language: system
+        pass_filenames: false
+        files: '^(testing/security/semgrep/.*|backend/(apps|libs)/.*\.(ts|js)|frontend/src/.*\.(ts|tsx))$'
+      - id: ggshield-secret-precommit
+        name: GitGuardian ggshield Secret Scan (when GITGUARDIAN_API_KEY configured)
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File testing/scripts/precommit-ggshield.ps1
+        language: system
+        pass_filenames: false
+      - id: backend-typecheck
+        name: Backend TypeScript Check
+        entry: cmd /c "cd backend && npm.cmd run typecheck"
+        language: system
+        pass_filenames: false
+        files: '^backend/(apps|libs)/.*\.ts$'
+      - id: frontend-typecheck
+        name: Frontend TypeScript Check
+        entry: cmd /c "cd frontend && npm.cmd run typecheck"
+        language: system
+        pass_filenames: false
+        files: '^frontend/src/.*\.tsx?$'

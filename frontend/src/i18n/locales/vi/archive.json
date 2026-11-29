@@ -1,0 +1,40 @@
+{
+  "eyebrow": "KHO LƯU TRỮ PHIM SỐ RIÊNG TƯ",
+  "title": "Kho lưu trữ ảnh phim số",
+  "subtitle": "Quản lý toàn bộ ảnh scan theo từng cuộn phim và album riêng tư. Liên kết tải xuống được ký tạm thời 15 phút và chỉ cấp cho chủ sở hữu.",
+  "privacyNotice": "Mọi ảnh scan đều thuộc kho lưu trữ riêng tư (không công khai). Chức năng phân tích chất lượng AI mặc định TẮT cho tới khi bạn bật đồng ý theo từng ảnh.",
+  "albumsTitle": "Album của tôi",
+  "allScans": "Tất cả ảnh scan",
+  "createAlbumTitle": "Tạo album mới",
+  "albumTitlePlaceholder": "Ví dụ: Đà Lạt Tháng 11 — Portra 400",
+  "albumDescPlaceholder": "Ghi chú máy ảnh, ống kính hoặc chuyến đi...",
+  "createAlbumAction": "Tạo album",
+  "deleteAlbum": "Xóa album",
+  "filterStockPlaceholder": "Lọc theo loại phim (Portra, HP5)...",
+  "filterCameraPlaceholder": "Lọc theo máy ảnh (Nikon FM2)...",
+  "scanCount": "{{count}} ảnh scan",
+  "emptyScans": "Chưa có ảnh scan nào trong kho lưu trữ của bạn. Sau khi phòng lab tải ảnh scan cho đơn hoàn tất, ảnh sẽ xuất hiện tại đây.",
+  "emptyIllustrationAlt": "Các cuộn phim đen trắng 35mm minh họa cho kho lưu trữ phim số",
+  "metadata": {
+    "filmStock": "Loại phim",
+    "camera": "Máy ảnh",
+    "lens": "Ống kính",
+    "processType": "Quy trình",
+    "scanSpec": "Chuẩn scan",
+    "fileSize": "Dung lượng",
+    "album": "Album",
+    "unassigned": "Chưa gắn album"
+  },
+  "actions": {
+    "view": "Xem chi tiết",
+    "signedDownload": "Lấy liên kết tải (15 phút)",
+    "signedReady": "Liên kết ký tạm thời sẵn sàng (hết hạn: {{time}})",
+    "analyzeQuality": "Kiểm tra chất lượng AI",
+    "aiConsentOn": "AI Consent: Đã cho phép",
+    "aiConsentOff": "AI Consent: Đang tắt",
+    "toggleConsent": "Đổi quyền AI",
+    "deleteScan": "Xóa ảnh scan"
+  },
+  "viewerTitle": "Chi tiết ảnh phim scan",
+  "viewerPrivateNote": "Tệp gốc được bảo vệ tại kho riêng tư ({{provider}}). Sử dụng liên kết ký tạm thời để tải ảnh gốc đầy đủ độ phân giải."
+}

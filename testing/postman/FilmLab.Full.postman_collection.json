@@ -1,0 +1,701 @@
+{
+  "info": {
+    "name": "FilmLab Full Platform API (13 Business Microservices + Gateway + Security)",
+    "description": "Comprehensive contract & security test suite covering API Gateway (:3000), Phase 1 Core (Profile, Lab, Order, Workflow), Phase 2 Extended (Media, Payment HMAC, Logistics, Marketplace, Community, Review, AI 5 modules, Notification, Platform Operations), plus OWASP API Top 10 negative checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00. Gateway Health & OpenAPI",
+      "item": [
+        {
+          "name": "GET Gateway Aggregated Health",
+          "request": { "method": "GET", "url": "{{base_url}}/health" },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+          ] } }]
+        },
+        {
+          "name": "GET Gateway Swagger Docs HTML",
+          "request": { "method": "GET", "url": "{{base_url}}/docs" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "GET Gateway OpenAPI Spec JSON",
+          "request": { "method": "GET", "url": "{{base_url}}/docs-json" },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('>= 25 documented paths', () => pm.expect(Object.keys(pm.response.json().paths).length).to.be.at.least(25));"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "01. Profile Service (Auth, RBAC, Self-Elevation Guard)",
+      "item": [
+        {
+          "name": "NEG: Unauthenticated /profiles/me Blocked (401)",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/profiles/me" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "POST Issue Dev Token (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"customer@filmlab.demo\" }" },
+            "url": "{{base_url}}/api/v1/auth/dev-token"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('customer_token', pm.response.json().accessToken);",
+            "pm.environment.set('customer_id', pm.response.json().user.id);"
+          ] } }]
+        },
+        {
+          "name": "POST Issue Dev Token (Lab Owner Saigon)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"owner.saigon@filmlab.demo\" }" },
+            "url": "{{base_url}}/api/v1/auth/dev-token"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('lab_owner_token', pm.response.json().accessToken);"
+          ] } }]
+        },
+        {
+          "name": "POST Issue Dev Token (Lab Owner Hanoi — Cross-Tenant)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"owner.hanoi@filmlab.demo\" }" },
+            "url": "{{base_url}}/api/v1/auth/dev-token"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('hanoi_owner_token', pm.response.json().accessToken);"
+          ] } }]
+        },
+        {
+          "name": "POST Issue Dev Token (Staff Saigon)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"staff.saigon@filmlab.demo\" }" },
+            "url": "{{base_url}}/api/v1/auth/dev-token"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('staff_token', pm.response.json().accessToken);"
+          ] } }]
+        },
+        {
+          "name": "POST Issue Dev Token (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"admin@filmlab.demo\" }" },
+            "url": "{{base_url}}/api/v1/auth/dev-token"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('admin_token', pm.response.json().accessToken);"
+          ] } }]
+        },
+        {
+          "name": "GET My Profile (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/profiles/me"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('role is CUSTOMER', () => pm.expect(pm.response.json().role).to.eql('CUSTOMER'));"
+          ] } }]
+        },
+        {
+          "name": "NEG: Customer Role Self-Elevation Blocked (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"fullName\": \"Attacker\", \"role\": \"ADMIN\" }" },
+            "url": "{{base_url}}/api/v1/profiles/me"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400 Bad Request', () => pm.response.to.have.status(400));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "02. Lab Service (Discovery, Services, Admin Gate)",
+      "item": [
+        {
+          "name": "GET Approved Labs (Public — No PENDING Leakage)",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/labs" },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "const labs = pm.response.json().data;",
+            "pm.test('>= 2 approved labs', () => pm.expect(labs.length).to.be.at.least(2));",
+            "pm.test('all APPROVED', () => pm.expect(labs.every(l => l.status === 'APPROVED')).to.be.true);",
+            "const saigon = labs.find(l => l.slug === 'saigon-silver-darkroom') || labs[0];",
+            "pm.environment.set('lab_id', saigon.id);"
+          ] } }]
+        },
+        {
+          "name": "GET Lab Services",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/labs/{{lab_id}}/services" },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "const svcs = pm.response.json();",
+            "pm.test('has services', () => pm.expect(svcs.length).to.be.above(0));",
+            "pm.environment.set('service_id', svcs[0].id);"
+          ] } }]
+        },
+        {
+          "name": "NEG: Customer Calls Admin Approve Lab Blocked (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"APPROVED\" }" },
+            "url": "{{base_url}}/api/v1/admin/labs/{{lab_id}}/approve"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "03. Order Service (Pricing, Idempotency, Cross-Tenant, RabbitMQ)",
+      "item": [
+        {
+          "name": "NEG: Client Price Tampering Blocked (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"labId\": \"{{lab_id}}\", \"deliveryMethod\": \"DROP_OFF\", \"totalAmountVnd\": 1, \"items\": [{ \"labServiceId\": \"{{service_id}}\", \"filmStock\": \"Gold 200\" }] }" },
+            "url": "{{base_url}}/api/v1/orders"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400 Bad Request', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "POST Create 2-Roll Order (Authoritative Lab Price Snapshot)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"labId\": \"{{lab_id}}\", \"deliveryMethod\": \"DROP_OFF\", \"items\": [{ \"labServiceId\": \"{{service_id}}\", \"filmStock\": \"Kodak Portra 400\", \"quantity\": 2 }] }" },
+            "url": "{{base_url}}/api/v1/orders"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('2 film roll items expanded', () => pm.expect(pm.response.json().items.length).to.eql(2));",
+            "pm.test('authoritative total > 0', () => pm.expect(pm.response.json().totalAmountVnd).to.be.above(0));",
+            "pm.environment.set('order_id', pm.response.json().id);"
+          ] } }]
+        },
+        {
+          "name": "NEG: Cross-Tenant Hanoi Owner Cannot Confirm Saigon Order (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{hanoi_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"reason\": \"Cross-tenant attack attempt\" }" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "PATCH Confirm Order (Publishes order.confirmed.v1)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"reason\": \"Confirmed via Newman contract suite\" }" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('status CONFIRMED', () => pm.expect(pm.response.json().status).to.eql('CONFIRMED'));"
+          ] } }]
+        },
+        {
+          "name": "NEG: Duplicate Order Confirm Blocked (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('409 Conflict', () => pm.response.to.have.status(409));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "04. Workflow Service (RabbitMQ Event Consumer & Stage Machine)",
+      "item": [
+        {
+          "name": "GET Workflow Jobs Created by RabbitMQ",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/workflows/orders/{{order_id}}"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": ["setTimeout(() => {}, 1200);"] } },
+            { "listen": "test", "script": { "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const jobs = pm.response.json();",
+              "pm.test('2 jobs created asynchronously', () => pm.expect(jobs.length).to.eql(2));",
+              "pm.environment.set('job_id', jobs[0].id);"
+            ] } }
+          ]
+        },
+        {
+          "name": "NEG: Illegal Stage Skip QUEUED -> COMPLETED Blocked (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"stage\": \"COMPLETED\", \"note\": \"Illegal skip\" }" },
+            "url": "{{base_url}}/api/v1/workflows/jobs/{{job_id}}/stage"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('409 Conflict', () => pm.response.to.have.status(409));"] } }]
+        },
+        {
+          "name": "PATCH Valid Stage Transition QUEUED -> RECEIVED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"stage\": \"RECEIVED\", \"note\": \"Roll received at darkroom\" }" },
+            "url": "{{base_url}}/api/v1/workflows/jobs/{{job_id}}/stage"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('stage RECEIVED', () => pm.expect(pm.response.json().stage).to.eql('RECEIVED'));"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "05. Media Service (Private Scans & Signed URL ACL)",
+      "item": [
+        {
+          "name": "POST Create Signed Direct Scan Upload Session (24MB Master TIFF)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"orderId\": \"{{order_id}}\", \"jobId\": \"{{job_id}}\", \"customerId\": \"{{customer_id}}\", \"labId\": \"{{lab_id}}\", \"fileName\": \"portra400_master.tif\", \"mimeType\": \"image/tiff\", \"fileSizeBytes\": 25165824, \"headerSample\": \"49492a00\", \"widthPx\": 6000, \"heightPx\": 4000 }" },
+            "url": "{{base_url}}/api/v1/media/scans/upload-session"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('direct upload authorized', () => pm.expect(pm.response.json().isDirectUpload).to.be.true);",
+            "pm.environment.set('upload_session_id', pm.response.json().uploadSessionId);"
+          ] } }]
+        },
+        {
+          "name": "POST Register Private Scan Asset (Lab Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"orderId\": \"{{order_id}}\", \"jobId\": \"{{job_id}}\", \"customerId\": \"{{customer_id}}\", \"labId\": \"{{lab_id}}\", \"fileName\": \"portra400_frame01.jpg\", \"mimeType\": \"image/jpeg\", \"fileSizeBytes\": 3400000, \"filmStock\": \"Kodak Portra 400\", \"camera\": \"Nikon FM2\", \"aiConsent\": true }" },
+            "url": "{{base_url}}/api/v1/media/scans"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('scan_id', pm.response.json().id);"
+          ] } }]
+        },
+        {
+          "name": "GET Private Scan Signed URL (Owner Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/media/scans/{{scan_id}}/signed-url"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('isPrivate true', () => pm.expect(pm.response.json().isPrivate).to.be.true);"
+          ] } }]
+        },
+        {
+          "name": "NEG: Unrelated User Signed URL Blocked (403)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{hanoi_owner_token}}" }],
+            "url": "{{base_url}}/api/v1/media/scans/{{scan_id}}/signed-url"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "06. Payment Service (Intent + HMAC-SHA256 Webhook Security)",
+      "item": [
+        {
+          "name": "POST Create Payment Intent (Sandbox)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"orderId\": \"{{order_id}}\", \"labId\": \"{{lab_id}}\", \"amountVnd\": 150000 }" },
+            "url": "{{base_url}}/api/v1/payments/intents"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('payment_provider_ref', pm.response.json().providerRef);"
+          ] } }]
+        },
+        {
+          "name": "NEG: Forged Payment Webhook Signature Blocked (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-filmlab-timestamp", "value": "{{webhook_ts}}" },
+              { "key": "x-filmlab-signature", "value": "forged-invalid-signature" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"providerRef\": \"{{payment_provider_ref}}\", \"outcome\": \"SUCCEEDED\" }" },
+            "url": "{{base_url}}/api/v1/payments/webhooks/sandbox"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": [
+              "pm.environment.set('webhook_ts', String(Math.floor(Date.now() / 1000)));"
+            ] } },
+            { "listen": "test", "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] } }
+          ]
+        },
+        {
+          "name": "NEG: Missing Payment Webhook Timestamp Blocked (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-filmlab-signature", "value": "{{untimestamped_sig}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"providerRef\": \"{{payment_provider_ref}}\", \"outcome\": \"SUCCEEDED\" }" },
+            "url": "{{base_url}}/api/v1/payments/webhooks/sandbox"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": [
+              "const secret = pm.environment.get('internal_secret') || 'filmlab-local-internal-secret-32chars';",
+              "const ref = pm.environment.get('payment_provider_ref');",
+              "pm.environment.set('untimestamped_sig', CryptoJS.HmacSHA256(ref + ':SUCCEEDED', secret).toString(CryptoJS.enc.Hex));"
+            ] } },
+            { "listen": "test", "script": { "exec": ["pm.test('401 Missing Timestamp', () => pm.response.to.have.status(401));"] } }
+          ]
+        },
+        {
+          "name": "POST Valid HMAC-SHA256 Signed Payment Webhook (PAID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-filmlab-timestamp", "value": "{{valid_webhook_ts}}" },
+              { "key": "x-filmlab-event-id", "value": "{{valid_webhook_evt}}" },
+              { "key": "x-filmlab-signature", "value": "{{valid_webhook_sig}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"providerRef\": \"{{payment_provider_ref}}\", \"outcome\": \"SUCCEEDED\" }" },
+            "url": "{{base_url}}/api/v1/payments/webhooks/sandbox"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": [
+              "const secret = pm.environment.get('internal_secret') || 'filmlab-local-internal-secret-32chars';",
+              "const ref = pm.environment.get('payment_provider_ref');",
+              "const ts = String(Math.floor(Date.now() / 1000));",
+              "const sig = CryptoJS.HmacSHA256(ts + '.' + ref + ':SUCCEEDED', secret).toString(CryptoJS.enc.Hex);",
+              "pm.environment.set('valid_webhook_ts', ts);",
+              "pm.environment.set('valid_webhook_evt', 'pm-' + ref + '-' + ts);",
+              "pm.environment.set('valid_webhook_sig', sig);"
+            ] } },
+            { "listen": "test", "script": { "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('payment PAID', () => pm.expect(pm.response.json().payment.status).to.eql('PAID'));"
+            ] } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07-10. Logistics, Marketplace, Community & Review Services",
+      "item": [
+        {
+          "name": "07. POST Create Logistics Shipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"orderId\": \"{{order_id}}\", \"labId\": \"{{lab_id}}\", \"pickupAddress\": \"123 Le Loi, Q1\", \"deliveryAddress\": \"42 Nguyen Thi Minh Khai, Q1\" }" },
+            "url": "{{base_url}}/api/v1/logistics/shipments"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "07. GET Logistics Shipments (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/logistics/shipments"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('has shipments', () => pm.expect(pm.response.json().length).to.be.above(0));"
+          ] } }]
+        },
+        {
+          "name": "08. POST Create Marketplace Listing",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"title\": \"Nikon FM2 Chrome + 50mm f/1.4\", \"category\": \"CAMERA\", \"listingType\": \"SALE\", \"priceVnd\": 6500000, \"condition\": \"MINT\" }" },
+            "url": "{{base_url}}/api/v1/marketplace/listings"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "08. GET Marketplace Listings (Public)",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/marketplace/listings" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "09. POST Create Community Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"title\": \"Push Processing HP5 Plus\", \"category\": \"TUTORIAL\", \"content\": \"Develop HP5 at ISO 1600 in XTOL for balanced shadow detail.\" }" },
+            "url": "{{base_url}}/api/v1/community/articles"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('article_id', pm.response.json().id);"
+          ] } }]
+        },
+        {
+          "name": "09. NEG: Customer Cannot Approve KB Article (403)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/community/articles/{{article_id}}/approve-kb"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "09. PATCH Admin Approves Article for RAG KB",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/community/articles/{{article_id}}/approve-kb"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('kbApproved true', () => pm.expect(pm.response.json().kbApproved).to.be.true);"
+          ] } }]
+        },
+        {
+          "name": "10. POST Create Verified Lab Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"targetType\": \"LAB\", \"targetId\": \"{{lab_id}}\", \"orderId\": \"{{order_id}}\", \"rating\": 5, \"comment\": \"Excellent color balance and fast turnaround.\" }" },
+            "url": "{{base_url}}/api/v1/reviews"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "10. GET Lab Reviews Summary",
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/reviews?targetId={{lab_id}}" },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('count >= 1', () => pm.expect(pm.response.json().count).to.be.at.least(1));"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "11-13. AI (5 Modules), Notification & Platform Operations",
+      "item": [
+        {
+          "name": "11a. POST AI Assistant RAG Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"question\": \"What temperature is C-41 processing for Kodak Portra 400?\" }" },
+            "url": "{{base_url}}/api/v1/ai/assistant/ask"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('has RAG sources', () => pm.expect(pm.response.json().sources.length).to.be.above(0));"
+          ] } }]
+        },
+        {
+          "name": "11b. POST AI Semantic Search (PostgreSQL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"query\": \"Kodak Portra 400 C-41\" }" },
+            "url": "{{base_url}}/api/v1/ai/semantic-search"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('has search results', () => pm.expect(pm.response.json().results.length).to.be.above(0));"
+          ] } }]
+        },
+        {
+          "name": "11c. GET AI Knowledge Graph Neighbors (PostgreSQL)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/ai/knowledge-graph/neighbors?entity=Portra"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('PostgreSQL KG', () => pm.expect(pm.response.json().persistence).to.eql('postgresql'));"
+          ] } }]
+        },
+        {
+          "name": "11d. POST AI Lab Recommendations (Hybrid)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"filmFormat\": \"35mm\", \"processType\": \"C-41\", \"preferredCity\": \"Ho Chi Minh City\", \"strategy\": \"hybrid\", \"candidates\": [{ \"labId\": \"{{lab_id}}\", \"name\": \"Saigon Silver\", \"city\": \"Ho Chi Minh City\", \"supportedFormats\": [\"35mm\",\"120\"], \"supportedProcesses\": [\"C-41\",\"B&W\"], \"minPriceVnd\": 75000, \"ratingAvg\": 4.9, \"reviewCount\": 128, \"avgTurnaroundHours\": 24 }] }" },
+            "url": "{{base_url}}/api/v1/ai/recommendations/labs"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('has ranked labs', () => pm.expect(pm.response.json().results.length).to.be.above(0));"
+          ] } }]
+        },
+        {
+          "name": "11e. NEG: AI CV Scan Quality Without Consent Blocked (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"assetId\": \"{{scan_id}}\", \"aiConsent\": false, \"sampleLuminanceValues\": [110, 125, 140] }" },
+            "url": "{{base_url}}/api/v1/ai/cv/scan-quality"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "11f. POST AI CV Scan Quality With Explicit Consent (Heuristic)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"assetId\": \"{{scan_id}}\", \"aiConsent\": true, \"sampleLuminanceValues\": [110, 125, 140] }" },
+            "url": "{{base_url}}/api/v1/ai/cv/scan-quality"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "12. GET Notifications (Event-Driven)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/notifications"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "13a. POST Create Platform Dispute (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"orderId\": \"{{order_id}}\", \"reason\": \"Newman contract dispute test\" }" },
+            "url": "{{base_url}}/api/v1/platform/disputes"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.environment.set('dispute_id', pm.response.json().id);"
+          ] } }]
+        },
+        {
+          "name": "13b. PATCH Resolve Platform Dispute (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"resolution\": \"Verified and closed by admin\" }" },
+            "url": "{{base_url}}/api/v1/platform/disputes/{{dispute_id}}/resolve"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('RESOLVED', () => pm.expect(pm.response.json().status).to.eql('RESOLVED'));"
+          ] } }]
+        },
+        {
+          "name": "13c. GET Platform Operations Summary (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/platform/reports/summary"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    }
+  ]
+}

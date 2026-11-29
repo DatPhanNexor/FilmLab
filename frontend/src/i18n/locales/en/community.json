@@ -1,0 +1,33 @@
+{
+  "eyebrow": "KNOWLEDGE & COMMUNITY",
+  "title": "Film Photography Community",
+  "subtitle": "Moderated darkroom tutorials, film stock reviews, and local photowalks or workshops published for analog photographers.",
+  "searchPlaceholder": "Search articles, push processing, events...",
+  "allCategories": "All topics",
+  "loading": "Loading community guides...",
+  "empty": "No published community articles match your filter.",
+  "loadError": "Unable to load community guides right now. Please try again later.",
+  "retry": "Try again",
+  "approvedBadge": "AI Knowledge Verified",
+  "publishedOn": "Published {{date}}",
+  "registerEvent": "Register for Event",
+  "registeredEvent": "Registered ({{count}})",
+  "attendees": "{{count}} registered",
+  "expertCta": "Expert Hub",
+  "editorialPhotoAlt": "Classic vintage mechanical film camera representing the analog photography community",
+  "askCta": "Ask / Start Discussion",
+  "askFormTitle": "Ask a technical question or start a community discussion",
+  "askTitleLabel": "Question or discussion title",
+  "askCategoryLabel": "Category",
+  "askContentLabel": "Details (film stock, camera, developing recipe, or question)",
+  "askSubmit": "Submit to Community",
+  "askSubmittedPending": "Submitted cleanly. Your post will appear once approved by moderators.",
+  "askSubmittedPublished": "Published live to the community feed.",
+  "categories": {
+    "TUTORIAL": "Tutorial",
+    "REVIEW": "Review",
+    "QA": "Q&A",
+    "WORKSHOP": "Workshop",
+    "PHOTOWALK": "Photowalk"
+  }
+}

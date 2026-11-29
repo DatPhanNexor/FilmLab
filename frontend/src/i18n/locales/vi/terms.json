@@ -1,0 +1,111 @@
+{
+  "eyebrow": "ĐIỀU KHOẢN SỬ DỤNG",
+  "title": "Điều khoản dịch vụ",
+  "subtitle": "Bản dự thảo điều khoản phản ánh vai trò nền tảng kết nối và phạm vi chức năng thực tế của FilmLab.",
+  "draftNoticeTitle": "Bản dự thảo chờ phê duyệt thương mại & pháp lý",
+  "draftNoticeBody": "Các quy định về hoàn tiền, bồi thường rủi ro vật lý, biểu phí thương mại và thông tin pháp nhân ký kết cần được đơn vị vận hành và cố vấn pháp lý hoàn thiện trước khi phát hành chính thức.",
+  "tocTitle": "Mục lục điều khoản",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "1. Giới thiệu và phạm vi",
+      "paragraphs": [
+        "Điều khoản dịch vụ này điều chỉnh việc bạn truy cập và sử dụng nền tảng FilmLab để tìm kiếm phòng lab, so sánh gói dịch vụ, gửi yêu cầu tráng/scan phim và đọc nội dung hướng dẫn nhiếp ảnh."
+      ]
+    },
+    {
+      "id": "eligibility",
+      "title": "2. Điều kiện sử dụng",
+      "paragraphs": [
+        "Người dùng cam kết cung cấp thông tin chính xác cần thiết cho việc xử lý đơn hàng và tuân thủ pháp luật hiện hành tại nơi cư trú khi sử dụng dịch vụ."
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "3. Tài khoản người dùng",
+      "paragraphs": [
+        "Mọi tài khoản tự đăng ký khởi đầu với quyền Khách hàng. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập và không tự ý can thiệp hay truy cập trái phép tài khoản hoặc dữ liệu đơn hàng của người dùng hay phòng lab khác."
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "title": "4. Vai trò của FilmLab và phòng lab",
+      "paragraphs": [
+        "FilmLab đóng vai trò nền tảng phần mềm trung gian giúp kết nối khách hàng với các phòng lab độc lập, cung cấp công cụ tra cứu bảng giá, tạo đơn và theo dõi tiến độ xử lý.",
+        "Phòng lab độc lập chịu trách nhiệm trực tiếp đối với quy trình hóa chất, bảo quản cuộn phim vật lý trong quá trình tráng, chất lượng quét ảnh (scan) và thực hiện dịch vụ theo mô tả gói đã công bố."
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "5. Dịch vụ và đơn hàng",
+      "paragraphs": [
+        "Khi bạn đặt đơn, hệ thống chỉ cho phép chọn các phòng lab đang ở trạng thái được phê duyệt trên hệ thống. Phòng lab có quyền xác nhận tiếp nhận hoặc từ chối đơn kèm lý do nếu vượt quá năng lực phục vụ tại thời điểm đó."
+      ]
+    },
+    {
+      "id": "pricing-payments",
+      "title": "6. Giá và thanh toán",
+      "paragraphs": [
+        "Đơn giá từng gói dịch vụ được tính bằng VND theo mức giá niêm yết của phòng lab và được cố định vào bản ghi đơn hàng tại thời điểm tạo đơn.",
+        "Lưu ý hiện trạng: các cổng thanh toán trực tuyến thương mại chưa được tích hợp vận hành thực tế trên phiên bản hiện tại; hình thức thanh toán trực tiếp giữa khách hàng và phòng lab thực hiện theo thỏa thuận thực tế cho đến khi chính sách thanh toán chính thức được công bố."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "7. Hủy đơn và hoàn tiền",
+      "paragraphs": [
+        "Khách hàng có thể hủy đơn trực tuyến khi đơn hàng vẫn đang ở trạng thái Chờ xác nhận trước khi phòng lab xác nhận xử lý.",
+        "Chính sách hoàn tiền, điều kiện hủy sau khi phòng lab đã nhận phim vật lý và hạn mức bồi thường chưa được quy định tự động trên nền tảng và chờ đơn vị vận hành ban hành."
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "8. Giao nhận và xử lý phim",
+      "paragraphs": [
+        "Khách hàng lựa chọn gửi phim trực tiếp tại phòng lab hoặc sử dụng thông tin lấy phim tận nơi nếu phòng lab hỗ trợ. Thời gian hoàn tất hiển thị trên hồ sơ phòng lab là mức tham khảo do phòng lab công bố, không phải cam kết tuyệt đối cho mọi loại phim đặc biệt."
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "9. Quyền sở hữu hình ảnh và nội dung",
+      "paragraphs": [
+        "Khách hàng giữ toàn quyền sở hữu đối với hình ảnh chụp trên phim và tệp ảnh scan phát sinh từ đơn hàng của mình. Việc lưu trữ tệp scan trên hệ thống chỉ nhằm mục đích bàn giao lại cho chính chủ sở hữu."
+      ]
+    },
+    {
+      "id": "prohibited",
+      "title": "10. Hành vi bị hạn chế",
+      "paragraphs": [
+        "Nghiêm cấm tải lên tệp giả mạo định dạng hoặc vượt quá giới hạn kỹ thuật, chèn mã độc hoặc nội dung thao túng câu lệnh vào biểu mẫu cộng đồng/AI, truy cập trái phép dữ liệu của phòng lab hoặc người dùng khác."
+      ]
+    },
+    {
+      "id": "ai-terms",
+      "title": "11. Dịch vụ AI",
+      "paragraphs": [
+        "Trợ lý AI nhiếp ảnh chỉ cung cấp thông tin tham khảo về quy trình tráng/scan film; kết quả trả lời có thể phụ thuộc vào nguồn kiến thức sẵn có hoặc dịch vụ bên thứ ba. Việc phân tích ảnh scan bằng AI chỉ thực hiện khi người dùng bật xác nhận đồng ý."
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "12. Khiếu nại và giải quyết tranh chấp",
+      "paragraphs": [
+        "Trường hợp phát sinh vấn đề về chất lượng xử lý phim hoặc đơn hàng, khách hàng và phòng lab trao đổi trực tiếp dựa trên thông tin đơn hàng ghi nhận trên hệ thống. Quy trình tiếp nhận khiếu nại chính thức qua đơn vị chủ quản đang chờ hoàn thiện trước khi phát hành thương mại."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "13. Thay đổi điều khoản",
+      "paragraphs": [
+        "Đơn vị vận hành có quyền điều chỉnh điều khoản này nhằm phù hợp với phạm vi dịch vụ thực tế và quy định pháp luật trước khi áp dụng chính thức."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "14. Thông tin liên hệ",
+      "paragraphs": [
+        "Thông tin pháp nhân vận hành, địa chỉ đăng ký kinh doanh và đầu mối tiếp nhận phản hồi pháp lý: Đang chờ đơn vị chủ quản cập nhật và phê duyệt."
+      ]
+    }
+  ]
+}

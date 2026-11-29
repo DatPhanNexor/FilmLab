@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "FilmLab Core API (Phase 1)",
+    "description": "Postman-First End-to-End API collection for API Gateway (:3000) + Profile, Lab, Order, and Workflow Microservices.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00. Health & Gateway",
+      "item": [
+        {
+          "name": "GET Gateway Health",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Gateway healthy', () => pm.expect(pm.response.json().service).to.eql('api-gateway'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01. Profiles & RBAC",
+      "item": [
+        {
+          "name": "GET My Profile (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/profiles/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Default role CUSTOMER', () => pm.expect(pm.response.json().role).to.eql('CUSTOMER'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nguyen Minh Anh\",\n  \"city\": \"Ho Chi Minh City\",\n  \"locale\": \"vi\",\n  \"themePref\": \"dark\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/profiles/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Labs & Services",
+      "item": [
+        {
+          "name": "POST Register Film Lab (Lab Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Saigon Silver Darkroom\",\n  \"city\": \"Ho Chi Minh City\",\n  \"address\": \"42 Nguyen Thi Minh Khai, District 1\",\n  \"supportedFormats\": [\"35mm\", \"120\"],\n  \"supportedProcesses\": [\"C-41\", \"B&W\"],\n  \"avgTurnaroundHours\": 24,\n  \"supportsPickup\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/labs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Created 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('lab_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Approve Film Lab (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"APPROVED\"\n}" },
+            "url": "{{base_url}}/api/v1/admin/labs/{{lab_id}}/approve"
+          }
+        },
+        {
+          "name": "POST Create Lab Service Package",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"35mm C-41 Dev + Frontier Standard Scan\",\n  \"filmFormat\": \"35mm\",\n  \"processType\": \"C-41\",\n  \"scanResolution\": \"STANDARD\",\n  \"priceVnd\": 75000,\n  \"turnaroundHours\": 24\n}"
+            },
+            "url": "{{base_url}}/api/v1/labs/{{lab_id}}/services"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Created 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('service_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Discover Approved Labs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/labs?filmFormat=35mm&processType=C-41"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Orders & Workflow",
+      "item": [
+        {
+          "name": "POST Create 2-Roll Order (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customer_token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"labId\": \"{{lab_id}}\",\n  \"deliveryMethod\": \"DROP_OFF\",\n  \"items\": [\n    { \"labServiceId\": \"{{service_id}}\", \"filmStock\": \"Kodak Portra 400\", \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/api/v1/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Created 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.environment.set('order_id', body.id);",
+                  "pm.test('2 rolls created', () => pm.expect(body.items.length).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Confirm Order (Lab Owner)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{lab_owner_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"reason\": \"Rolls ready for queue\" }" },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/confirm"
+          }
+        },
+        {
+          "name": "GET Workflow Jobs for Order",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],
+            "url": "{{base_url}}/api/v1/workflows/orders/{{order_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const jobs = pm.response.json();",
+                  "if (jobs.length > 0) pm.environment.set('job_id', jobs[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Advance Job Stage to RECEIVED (Staff)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{staff_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"stage\": \"RECEIVED\", \"note\": \"Logged at darkroom desk\" }" },
+            "url": "{{base_url}}/api/v1/workflows/jobs/{{job_id}}/stage"
+          }
+        }
+      ]
+    }
+  ]
+}

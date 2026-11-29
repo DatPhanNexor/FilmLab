@@ -1,0 +1,165 @@
+{
+  "customer": {
+    "eyebrow": "KHÔNG GIAN KHÁCH HÀNG",
+    "title": "Quản lý đơn tráng phim & hồ sơ",
+    "nav": {
+      "orders": "Đơn hàng & Tiến độ",
+      "newOrder": "Đặt tráng phim mới",
+      "archive": "Kho lưu trữ ảnh scan",
+      "payments": "Thanh toán (Sandbox)",
+      "delivery": "Giao nhận cuộn phim",
+      "notifications": "Thông báo",
+      "profile": "Hồ sơ & Cài đặt"
+    }
+  },
+  "payments": {
+    "eyebrow": "THANH TOÁN MÔ PHỎNG",
+    "title": "Lịch sử thanh toán",
+    "sandboxNotice": "Chế độ thanh toán mô phỏng (Sandbox): Không thu tiền thật và không yêu cầu nhập thông tin thẻ tín dụng. Đơn giá VND luôn lấy theo bản chụp từ bảng giá phòng lab.",
+    "createFromOrder": "Tạo yêu cầu thanh toán Sandbox",
+    "selectOrder": "Chọn đơn hàng cần thanh toán",
+    "initiateAction": "Khởi tạo thanh toán Sandbox",
+    "refundAction": "Hoàn tiền Sandbox",
+    "platformFee": "Phí nền tảng (5%)",
+    "providerRef": "Mã tham chiếu",
+    "empty": "Chưa có giao dịch thanh toán nào.",
+    "statuses": {
+      "PENDING": "Chờ xác nhận",
+      "PAID": "Đã thanh toán",
+      "FAILED": "Thất bại",
+      "REFUNDED": "Đã hoàn tiền"
+    }
+  },
+  "delivery": {
+    "eyebrow": "GIAO NHẬN CUỘN PHIM",
+    "title": "Lấy & Trả cuộn phim",
+    "sandboxNotice": "Chế độ vận chuyển mô phỏng (Sandbox): Mã vận đơn và trạng thái giao nhận được cập nhật qua quy trình Đối tác Giao nhận FilmLab.",
+    "requestTitle": "Tạo yêu cầu lấy phim tận nơi",
+    "selectOrder": "Đơn hàng áp dụng",
+    "pickupAddress": "Địa chỉ lấy cuộn phim",
+    "deliveryAddress": "Địa chỉ nhận của phòng Lab",
+    "submitRequest": "Tạo vận đơn lấy phim",
+    "trackingCode": "Mã vận đơn",
+    "empty": "Chưa có vận đơn giao nhận nào.",
+    "statuses": {
+      "REQUESTED": "Đã tạo yêu cầu",
+      "ASSIGNED": "Đã gán đối tác",
+      "PICKED_UP": "Đã lấy phim",
+      "DELIVERED_TO_LAB": "Đã giao tới Lab",
+      "RETURNING_TO_CUSTOMER": "Đang hoàn trả phim",
+      "COMPLETED": "Hoàn tất giao nhận"
+    }
+  },
+  "notifications": {
+    "eyebrow": "TRUNG TÂM THÔNG BÁO",
+    "title": "Thông báo của tôi",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "markRead": "Đã đọc",
+    "unreadCount": "{{count}} chưa đọc",
+    "empty": "Bạn chưa có thông báo mới nào."
+  },
+  "profile": {
+    "eyebrow": "TÀI KHOẢN & QUYỀN RIÊNG TƯ",
+    "title": "Hồ sơ cá nhân & Cài đặt",
+    "fullName": "Họ và tên",
+    "email": "Email tài khoản",
+    "role": "Vai trò hiện tại",
+    "phone": "Số điện thoại",
+    "city": "Thành phố",
+    "preferencesTitle": "Tùy chọn hiển thị",
+    "privacyNote": "Ảnh scan và lịch sử đơn hàng của bạn luôn tách biệt theo tài khoản. Bạn có thể kiểm soát quyền AI riêng cho từng ảnh trong Kho lưu trữ.",
+    "saveAction": "Cập nhật hồ sơ"
+  },
+  "labPortal": {
+    "tabs": {
+      "overview": "Tổng quan",
+      "orders": "Đơn hàng",
+      "kanban": "Tiến độ phòng tối",
+      "scans": "Tải ảnh scan trả khách",
+      "services": "Dịch vụ & Bảng giá",
+      "staff": "Nhân sự phòng Lab",
+      "reviews": "Đánh giá khách hàng"
+    },
+    "ownerOnlyNote": "Quản lý bảng giá dịch vụ và phân quyền nhân sự chỉ dành cho Chủ phòng Lab (LAB_OWNER) hoặc Quản trị viên.",
+    "scanUpload": {
+      "title": "Tải ảnh scan vào Kho lưu trữ riêng của khách hàng",
+      "description": "Khởi tạo phiên tải trực tiếp có chữ ký HMAC (giới hạn 50 MB; định dạng JPEG, PNG, WebP, TIFF) và đăng ký thông số cuộn phim cho khách hàng.",
+      "selectJob": "Chọn cuộn phim (Job)",
+      "fileName": "Tên tệp ảnh scan",
+      "mimeType": "Định dạng ảnh",
+      "filmStock": "Loại phim",
+      "camera": "Máy ảnh (tùy chọn)",
+      "scanSpec": "Chuẩn scan (VD: Noritsu 6000x4000)",
+      "submit": "Đăng ký giao ảnh scan",
+      "success": "Đã giao ảnh scan vào kho lưu trữ riêng tư của khách hàng."
+    },
+    "services": {
+      "addTitle": "Thêm gói dịch vụ mới",
+      "name": "Tên gói dịch vụ",
+      "priceVnd": "Đơn giá (VND)",
+      "turnaround": "Thời gian trả (giờ)",
+      "addAction": "Thêm gói dịch vụ",
+      "toggleActive": "Bật / Tắt gói"
+    },
+    "staff": {
+      "addTitle": "Gán nhân sự phòng tối",
+      "userId": "UUID tài khoản nhân viên",
+      "role": "Vai trò tại Lab",
+      "addAction": "Thêm nhân viên",
+      "removeAction": "Gỡ khỏi Lab",
+      "empty": "Chưa có danh sách nhân sự bổ sung."
+    },
+    "reviews": {
+      "replyPlaceholder": "Nhập phản hồi từ phòng Lab...",
+      "replyAction": "Gửi phản hồi",
+      "replied": "Phản hồi của phòng Lab",
+      "empty": "Phòng lab chưa có đánh giá nào."
+    }
+  },
+  "expert": {
+    "eyebrow": "CỔNG CHUYÊN GIA NHIẾP ẢNH PHIM",
+    "title": "Trung tâm Tri thức Chuyên gia",
+    "subtitle": "Xuất bản bài hướng dẫn phòng tối, đánh giá dòng phim và tổ chức workshop / photowalk cho cộng đồng FilmLab.",
+    "publishTitle": "Xuất bản bài viết hoặc sự kiện mới",
+    "articleTitle": "Tiêu đề",
+    "category": "Chuyên mục",
+    "tags": "Thẻ từ khóa (phân cách bằng dấu phẩy)",
+    "content": "Nội dung hướng dẫn / thông tin sự kiện",
+    "publishAction": "Xuất bản bài viết",
+    "publishedSuccess": "Đã xuất bản bài viết thành công.",
+    "myArticlesTitle": "Bài viết của tôi & Trạng thái kho tri thức AI",
+    "kbApproved": "Đã duyệt vào Kho tri thức AI",
+    "kbPending": "Chờ Admin duyệt vào AI KB",
+    "empty": "Bạn chưa xuất bản bài viết nào."
+  },
+  "deliveryPortal": {
+    "eyebrow": "CỔNG ĐỐI TÁC GIAO NHẬN",
+    "title": "Điều phối lấy & trả cuộn phim",
+    "subtitle": "Tiếp nhận vận đơn lấy phim từ khách hàng, bàn giao tới phòng Lab và cập nhật hành trình hoàn trả cuộn phim.",
+    "advanceAction": "Chuyển sang: {{stage}}",
+    "completedLabel": "Đã hoàn tất giao nhận",
+    "empty": "Hiện chưa có vận đơn nào trong hàng đợi."
+  },
+  "admin": {
+    "tabs": {
+      "overview": "Tổng quan & Báo cáo",
+      "labs": "Phê duyệt Film Lab",
+      "users": "Người dùng & Phân quyền",
+      "marketplace": "Kiểm duyệt Chợ thiết bị",
+      "community": "Kiểm duyệt Cộng đồng & AI KB",
+      "reviews": "Kiểm duyệt Đánh giá",
+      "payments": "Thanh toán Sandbox",
+      "disputes": "Xử lý Khiếu nại"
+    },
+    "approveKb": "Duyệt vào AI KB",
+    "approveArticle": "Duyệt xuất bản",
+    "rejectArticle": "Từ chối",
+    "hideItem": "Ẩn nội dung",
+    "restoreItem": "Khôi phục hiển thị",
+    "resolveDispute": "Đánh dấu đã xử lý",
+    "resolutionPlaceholder": "Nhập phương án xử lý khiếu nại...",
+    "openDisputes": "Khiếu nại đang mở",
+    "resolvedDisputes": "Khiếu nại đã xử lý",
+    "reportsCount": "Số lượt báo cáo"
+  }
+}

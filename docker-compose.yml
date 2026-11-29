@@ -1,0 +1,362 @@
+# FilmLab Enterprise AI Platform — Consolidated Docker Compose (Mode 1: CORE)
+# Single Docker Desktop Compose Project: film-lab
+#
+# Operating Modes:
+#   Mode 1 (CORE - 8 containers):   docker compose --project-directory . -p film-lab up -d --wait
+#   Mode 2 (FULL - 17 containers):  docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml up -d --wait
+#   Mode 3 (DEBUG - host DB/RMQ):   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/debug.yml up -d --wait
+#   Mode 4 (CLOUD HYBRID):          docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml up -d --no-deps ...
+name: film-lab
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-hardening: &app-hardening
+  restart: unless-stopped
+  logging: *default-logging
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+
+services:
+  # ===========================================================================
+  # APPLICATION LAYER (Web Portal & API Gateway)
+  # ===========================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infrastructure/docker/web.Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:${GATEWAY_HOST_PORT:-3000}/api/v1
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-false}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+      - /var/cache/nginx:rw,noexec,nosuid,uid=101,gid=101,size=32m
+    mem_limit: 96m
+    cpus: 0.25
+    pids_limit: 64
+    labels:
+      com.filmlab.layer: "application"
+      com.filmlab.component: "web-frontend"
+      com.filmlab.phase: "phase1"
+    ports:
+      - "${FRONTEND_HOST_PORT:-5173}:8080"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  api-gateway:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args:
+        SERVICE_NAME: api-gateway
+    <<: *app-hardening
+    mem_limit: 192m
+    cpus: 0.50
+    pids_limit: 128
+    labels:
+      com.filmlab.layer: "application"
+      com.filmlab.component: "api-gateway"
+      com.filmlab.phase: "phase1"
+    environment:
+      PORT: 3000
+      NODE_ENV: ${NODE_ENV:-development}
+      PROFILE_SERVICE_URL: http://profile:3001
+      LAB_SERVICE_URL: http://lab:3002
+      ORDER_SERVICE_URL: http://order:3003
+      WORKFLOW_SERVICE_URL: http://workflow:3004
+      MEDIA_SERVICE_URL: http://media:3005
+      PAYMENT_SERVICE_URL: http://payment:3006
+      LOGISTICS_SERVICE_URL: http://logistics:3007
+      MARKETPLACE_SERVICE_URL: http://marketplace:3008
+      COMMUNITY_SERVICE_URL: http://community:3009
+      REVIEW_SERVICE_URL: http://review:3010
+      AI_SERVICE_URL: http://ai:3011
+      NOTIFICATION_SERVICE_URL: http://notification:3012
+      PLATFORM_OPS_SERVICE_URL: http://platform-operations:3013
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      CORS_ALLOWED_ORIGINS: http://localhost:${FRONTEND_HOST_PORT:-5173},http://127.0.0.1:${FRONTEND_HOST_PORT:-5173},http://localhost:${GATEWAY_HOST_PORT:-3000},http://127.0.0.1:${GATEWAY_HOST_PORT:-3000}
+    ports:
+      - "${GATEWAY_HOST_PORT:-3000}:3000"
+    depends_on:
+      profile:
+        condition: service_healthy
+      lab:
+        condition: service_healthy
+      order:
+        condition: service_healthy
+      workflow:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  # ===========================================================================
+  # CORE BUSINESS LAYER (Phase 1 — Services 01 to 04)
+  # ===========================================================================
+  profile:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args:
+        SERVICE_NAME: profile
+    <<: *app-hardening
+    mem_limit: 192m
+    cpus: 0.35
+    pids_limit: 128
+    labels:
+      com.filmlab.layer: "core-business"
+      com.filmlab.service-id: "01"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase1"
+    environment:
+      PORT: 3001
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_profiles:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=profiles
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  lab:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args:
+        SERVICE_NAME: lab
+    <<: *app-hardening
+    mem_limit: 192m
+    cpus: 0.35
+    pids_limit: 128
+    labels:
+      com.filmlab.layer: "core-business"
+      com.filmlab.service-id: "02"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase1"
+    environment:
+      PORT: 3002
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_labs:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=labs
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  order:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args:
+        SERVICE_NAME: order
+    <<: *app-hardening
+    mem_limit: 224m
+    cpus: 0.40
+    pids_limit: 128
+    labels:
+      com.filmlab.layer: "core-business"
+      com.filmlab.service-id: "03"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase1"
+    environment:
+      PORT: 3003
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_orders:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=orders
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      LAB_SERVICE_URL: http://lab:3002
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      lab:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  workflow:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      args:
+        SERVICE_NAME: workflow
+    <<: *app-hardening
+    mem_limit: 192m
+    cpus: 0.35
+    pids_limit: 128
+    labels:
+      com.filmlab.layer: "core-business"
+      com.filmlab.service-id: "04"
+      com.filmlab.component: "business-service"
+      com.filmlab.phase: "phase1"
+    environment:
+      PORT: 3004
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://svc_workflows:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=workflows
+      PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      LAB_SERVICE_URL: http://lab:3002
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_AUDIENCE: ${SUPABASE_AUDIENCE:-authenticated}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
+      PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: rabbitmq
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      lab:
+        condition: service_healthy
+    networks:
+      - filmlab-net
+
+  # ===========================================================================
+  # INFRASTRUCTURE LAYER (Internal-Only by Default; use infrastructure/compose/debug.yml for 127.0.0.1 host ports)
+  # ===========================================================================
+  postgres:
+    build:
+      context: ./infrastructure/docker
+      dockerfile: postgres.Dockerfile
+    image: filmlab-postgres:pg16-patched
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    mem_limit: 512m
+    cpus: 1.00
+    pids_limit: 256
+    labels:
+      com.filmlab.layer: "infrastructure"
+      com.filmlab.component: "database"
+      com.filmlab.phase: "phase1"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-filmlab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-filmlab_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-filmlab}
+    volumes:
+      - filmlab_pgdata:/var/lib/postgresql/data
+      - ./backend/database/migrations/001_init_core_schemas.sql:/docker-entrypoint-initdb.d/001_init_core_schemas.sql:ro
+      - ./backend/database/migrations/002_init_phase2_schemas.sql:/docker-entrypoint-initdb.d/002_init_phase2_schemas.sql:ro
+      - ./backend/database/migrations/003_align_prisma_enums.sql:/docker-entrypoint-initdb.d/003_align_prisma_enums.sql:ro
+      - ./backend/database/migrations/004_security_least_privilege.sql:/docker-entrypoint-initdb.d/004_security_least_privilege.sql:ro
+      - ./backend/database/migrations/005_service_runtime_users.sql:/docker-entrypoint-initdb.d/005_service_runtime_users.sql:ro
+      - ./backend/database/migrations/006_supabase_cloud_least_privilege.sql:/docker-entrypoint-initdb.d/006_supabase_cloud_least_privilege.sql:ro
+      - ./backend/database/migrations/007_v10_geo_and_product_extensions.sql:/docker-entrypoint-initdb.d/007_v10_geo_and_product_extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-filmlab} -d ${POSTGRES_DB:-filmlab}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - filmlab-net
+
+  rabbitmq:
+    build:
+      context: ./infrastructure/docker
+      dockerfile: rabbitmq.Dockerfile
+    image: filmlab-rabbitmq:3.13-alpine-patched
+    restart: unless-stopped
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    mem_limit: 384m
+    cpus: 1.00
+    pids_limit: 512
+    labels:
+      com.filmlab.layer: "infrastructure"
+      com.filmlab.component: "message-broker"
+      com.filmlab.phase: "phase1"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-filmlab}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-filmlab_local_dev}
+    volumes:
+      - filmlab_rmqdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - filmlab-net
+
+volumes:
+  filmlab_pgdata:
+  filmlab_rmqdata:
+
+networks:
+  filmlab-net:
+    driver: bridge

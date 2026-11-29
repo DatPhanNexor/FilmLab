@@ -1,0 +1,18 @@
+{
+  "eyebrow": "DARKROOM WORKFLOW",
+  "timelineTitle": "Per-roll film processing timeline",
+  "kanbanTitle": "Darkroom Kanban Board (8 stages)",
+  "advanceStage": "Advance to next stage",
+  "completedAll": "All 8 stages completed",
+  "noJobsYet": "No film jobs in workflow yet. The order must be confirmed by the Film Lab first.",
+  "stages": {
+    "WAITING_FOR_FILM": "Waiting for Film",
+    "RECEIVED": "Received",
+    "DEVELOPING": "Film Developing",
+    "WASHING": "Washing",
+    "DRYING": "Drying",
+    "SCANNING": "Film Scanning",
+    "QC": "Quality Control",
+    "COMPLETED": "Completed"
+  }
+}

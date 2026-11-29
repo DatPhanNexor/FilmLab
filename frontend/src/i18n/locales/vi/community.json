@@ -1,0 +1,33 @@
+{
+  "eyebrow": "KIẾN THỨC & CỘNG ĐỒNG",
+  "title": "Cộng đồng Nhiếp ảnh Film",
+  "subtitle": "Tổng hợp bài viết hướng dẫn kỹ thuật tráng phim, đánh giá dòng phim và sự kiện workshop / photowalk được kiểm duyệt.",
+  "searchPlaceholder": "Tìm bài viết, kỹ thuật push phim, sự kiện...",
+  "allCategories": "Tất cả chuyên mục",
+  "loading": "Đang tải bài viết cộng đồng...",
+  "empty": "Chưa có bài viết cộng đồng nào phù hợp.",
+  "loadError": "Không thể tải danh sách bài viết lúc này. Vui lòng thử lại sau.",
+  "retry": "Thử lại",
+  "approvedBadge": "Kiến thức chuẩn hóa AI",
+  "publishedOn": "Đăng ngày {{date}}",
+  "registerEvent": "Đăng ký tham gia",
+  "registeredEvent": "Đã đăng ký ({{count}})",
+  "attendees": "{{count}} người tham gia",
+  "expertCta": "Cổng Chuyên gia",
+  "editorialPhotoAlt": "Máy ảnh phim cơ cổ điển đại diện cộng đồng nhiếp ảnh analog",
+  "askCta": "Đặt câu hỏi / Thảo luận",
+  "askFormTitle": "Gửi câu hỏi kỹ thuật hoặc chia sẻ thảo luận",
+  "askTitleLabel": "Tiêu đề câu hỏi / chủ đề",
+  "askCategoryLabel": "Chuyên mục",
+  "askContentLabel": "Nội dung chi tiết (loại phim, máy ảnh, quy trình tráng...)",
+  "askSubmit": "Gửi lên cộng đồng",
+  "askSubmittedPending": "Đã gửi câu hỏi thành công. Bài viết sẽ hiển thị sau khi quản trị viên duyệt.",
+  "askSubmittedPublished": "Đã đăng bài viết trực tiếp lên cộng đồng.",
+  "categories": {
+    "TUTORIAL": "Hướng dẫn kỹ thuật",
+    "REVIEW": "Đánh giá",
+    "QA": "Hỏi đáp",
+    "WORKSHOP": "Workshop",
+    "PHOTOWALK": "Photowalk"
+  }
+}

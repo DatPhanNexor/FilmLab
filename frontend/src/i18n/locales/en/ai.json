@@ -1,0 +1,117 @@
+{
+  "eyebrow": "FILMLAB AI STUDIO",
+  "title": "Film Photography Assistant & AI Tools",
+  "subtitle": "Five analog photography AI modules built with cited knowledge retrieval, strict darkroom compatibility constraints, and explicit privacy consent.",
+  "tabs": {
+    "assistant": "Photography Assistant (RAG)",
+    "recommender": "Lab Recommender",
+    "semantic": "Semantic Search",
+    "graph": "Knowledge Graph",
+    "scanQuality": "Scan Quality (CV)"
+  },
+  "badges": {
+    "live": "Live",
+    "degraded": "Offline Fallback",
+    "blocked": "Security Guard Blocked",
+    "notEvaluated": "REAL-WORLD ACCURACY NOT EVALUATED",
+    "heuristic": "HEURISTIC IMAGE PROCESSING",
+    "onnxNotEvaluated": "ONNX DEEP LEARNING: NOT EVALUATED"
+  },
+  "assistant": {
+    "title": "Cited Analog Photography Q&A",
+    "description": "Answers are grounded strictly in approved FilmLab knowledge sources. The AI assistant never executes orders or role changes.",
+    "placeholder": "Ask about C-41 processing temperature, pushing Ilford HP5 Plus 400, or scan formats...",
+    "askButton": "Ask Assistant",
+    "asking": "Searching knowledge base...",
+    "suggestedTitle": "Suggested Prompts",
+    "suggested": [
+      "What is the standard processing temperature for C-41 color negative film?",
+      "How does Ilford HP5 Plus 400 handle push processing and which developers work well?",
+      "Which scan resolution should I pick for large archival prints?"
+    ],
+    "sourcesTitle": "Approved Knowledge Citations",
+    "noSources": "No matching approved source chunks were retrieved for this query.",
+    "providerLabel": "Provider",
+    "privacyWarning": "Do not enter personally identifiable information (phone numbers, home addresses, or passwords) into AI prompts.",
+    "signInPrompt": "Sign in to your FilmLab account to chat live with the AI Photography Assistant.",
+    "injectionBlockedNote": "The prompt-injection guard blocked disallowed control instructions to protect accounts and knowledge integrity."
+  },
+  "recommender": {
+    "title": "Hard-Constraint Film Lab Recommender",
+    "description": "Incompatible labs are always excluded first by film format and chemical process before ranking by city, price, turnaround, and ratings.",
+    "filmFormat": "Film format",
+    "processType": "Chemical process",
+    "preferredCity": "Preferred city",
+    "allCities": "All cities",
+    "maxPriceVnd": "Max budget (VND)",
+    "strategy": "Ranking strategy",
+    "strategies": {
+      "hybrid": "Hybrid (cold-start safe)",
+      "rule": "Rule-based (city & price)",
+      "content": "Content specification match",
+      "popularity": "Popularity baseline"
+    },
+    "runButton": "Find Eligible Labs",
+    "eligibleSummary": "Found {{eligible}} compatible labs (excluded {{excluded}} incompatible labs before ranking).",
+    "scoreLabel": "Match score",
+    "bookThisLab": "Book this Lab",
+    "noMatch": "No labs match both the selected film format and chemical process."
+  },
+  "semantic": {
+    "title": "Semantic Knowledge Search",
+    "description": "Hybrid vector cosine and lexical search across approved analog photography guides.",
+    "placeholder": "Example: black and white push processing shadow contrast...",
+    "category": "Category",
+    "allCategories": "All categories",
+    "searchButton": "Search Knowledge",
+    "embeddingMode": "Embedding mode",
+    "hybridScore": "Hybrid score",
+    "signInPrompt": "Sign in to your FilmLab account to run vector semantic search.",
+    "noResults": "No approved knowledge chunks matched your query."
+  },
+  "graph": {
+    "title": "Film Photography Knowledge Graph",
+    "description": "Explore verified relationships between film stocks, processing chemistries (C-41, B&W), and film formats (35mm, 120) stored in FilmLab.",
+    "searchPlaceholder": "Inspect entity (e.g., Portra, HP5, C-41)...",
+    "inspectButton": "Inspect Neighbors",
+    "allNodesTitle": "Entities & Relations",
+    "neighborsTitle": "Connections for: {{name}}",
+    "entityTypes": {
+      "FILM_STOCK": "Film Stock",
+      "PROCESSING_METHOD": "Process",
+      "FILM_FORMAT": "Format"
+    },
+    "relationTypes": {
+      "PROCESSED_BY": "Processed by",
+      "AVAILABLE_IN": "Available in"
+    },
+    "selectNodeHint": "Select any node in the graph or table to inspect compatible formats and chemical processes."
+  },
+  "scanQuality": {
+    "title": "Scan Quality Analysis (Consent-Gated)",
+    "description": "Computes classical heuristic luminance, RMS contrast, and edge-gradient sharpness proxies. Strictly blocked unless the owner grants explicit consent.",
+    "honestyBanner": "Scientific honesty: Metrics below are classical heuristic image processing proxies (mean luminance, RMS contrast, edge gradient), NOT deep learning inference. Trained ONNX dust/scratch defect weights are NOT_EVALUATED.",
+    "consentCheckbox": "I explicitly consent to analyze luminance samples of this private film scan (aiConsent = true).",
+    "consentRequiredError": "Private film scans cannot be analyzed without explicit owner consent (aiConsent).",
+    "assetIdLabel": "Scan asset ID (from Archive or test sample)",
+    "samplePresetLabel": "Sample luminance profile",
+    "presets": {
+      "balanced": "Balanced exposure (110–145)",
+      "underexposed": "Underexposed (18–36)",
+      "overexposed": "Overexposed (222–245)"
+    },
+    "runButton": "Analyze Scan Quality",
+    "signInPrompt": "Sign in to your FilmLab account to run consent-gated scan quality analysis.",
+    "metrics": {
+      "meanLuminance": "Mean luminance (0–255)",
+      "rmsContrast": "RMS contrast",
+      "sharpness": "Gradient sharpness proxy (Heuristic)",
+      "exposure": "Exposure assessment"
+    },
+    "exposureLabels": {
+      "BALANCED": "Balanced exposure",
+      "UNDEREXPOSED": "Underexposed",
+      "OVEREXPOSED": "Overexposed"
+    }
+  }
+}

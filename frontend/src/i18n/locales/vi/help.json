@@ -1,0 +1,97 @@
+{
+  "eyebrow": "HỖ TRỢ KHÁCH HÀNG",
+  "title": "Trung tâm hỗ trợ",
+  "intro": "Chúng tôi có thể giúp gì cho bạn?",
+  "subtitle": "Tìm hướng dẫn sử dụng tài khoản, chọn phòng lab, đặt đơn tráng scan và cách nền tảng bảo vệ ảnh riêng tư của bạn.",
+  "searchPlaceholder": "Tìm câu hỏi thường gặp (ví dụ: hủy đơn, scan, mật khẩu...)",
+  "searchLabel": "Tìm kiếm câu hỏi hỗ trợ",
+  "allCategories": "Tất cả chủ đề",
+  "noResults": "Không tìm thấy câu hỏi phù hợp với từ khóa của bạn. Hãy thử từ khóa khác hoặc chọn tất cả chủ đề.",
+  "resetSearch": "Xóa bộ lọc",
+  "selfServiceTitle": "Hướng dẫn tự phục vụ & Điều hướng nhanh",
+  "selfServiceBody": "Nền tảng hiện chưa bật kênh chat trực tuyến, tổng đài điện thoại hoặc email hỗ trợ 24/7 riêng cho vận hành thương mại. Bạn có thể tự quản lý đơn hàng trong cổng tài khoản hoặc xem các tài liệu chính sách dưới đây.",
+  "links": {
+    "login": "Đăng nhập / Đăng ký",
+    "labs": "Tìm Film Lab",
+    "orders": "Đơn của tôi",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ"
+  },
+  "categories": {
+    "account": "Tài khoản và đăng nhập",
+    "labs": "Tìm kiếm phòng lab",
+    "orders": "Đơn hàng và dịch vụ",
+    "payments": "Thanh toán",
+    "scansPrivacy": "Ảnh scan và quyền riêng tư",
+    "delivery": "Vận chuyển",
+    "technical": "Hỗ trợ kỹ thuật"
+  },
+  "faqs": [
+    {
+      "id": "acct-register",
+      "category": "account",
+      "question": "Làm thế nào để đăng ký tài khoản FilmLab?",
+      "answer": "Truy cập trang Đăng ký, nhập email, mật khẩu và họ tên. Mọi tài khoản mới được khởi tạo mặc định ở vai trò Khách hàng. Nếu hệ thống yêu cầu xác nhận email, hãy mở liên kết xác nhận trong hộp thư để hoàn tất."
+    },
+    {
+      "id": "acct-password",
+      "category": "account",
+      "question": "Tôi cần lưu ý gì khi đăng nhập từ liên kết xác thực?",
+      "answer": "Liên kết xác thực chỉ được xử lý qua trang hồi đáp hợp lệ của FilmLab trên web hoặc liên kết ứng dụng hợp lệ trên Android. Không chia sẻ liên kết đăng nhập hoặc mã phiên làm việc của bạn cho người khác."
+    },
+    {
+      "id": "labs-search",
+      "category": "labs",
+      "question": "Làm sao lọc đúng phòng lab tráng loại phim tôi đang chụp?",
+      "answer": "Tại trang Tìm Film Lab, bạn có thể lọc theo thành phố, khổ phim (35mm hoặc 120), kỹ thuật tráng (C-41, B&W, ECN-2, E-6) và tùy chọn hỗ trợ nhận phim tận nơi."
+    },
+    {
+      "id": "labs-compare",
+      "category": "labs",
+      "question": "Tôi có thể so sánh bao nhiêu phòng lab cùng lúc?",
+      "answer": "Bạn có thể chọn từ hai phòng lab trở lên ở trang Khám phá để mở bảng So sánh Lab và đối chiếu thời gian xử lý tham khảo, đánh giá, hỗ trợ giao nhận và mức giá khởi điểm."
+    },
+    {
+      "id": "orders-create",
+      "category": "orders",
+      "question": "Tôi có thể gửi nhiều loại phim khác nhau trong một đơn hàng không?",
+      "answer": "Có. Khi đặt tráng phim, bạn có thể thêm nhiều dòng cuộn phim với từng gói tráng/scan, tên loại phim và số lượng tương ứng, kèm ghi chú kỹ thuật (như Push/Pull hoặc cách cắt phim)."
+    },
+    {
+      "id": "orders-cancel",
+      "category": "orders",
+      "question": "Khi nào tôi có thể tự hủy đơn tráng phim?",
+      "answer": "Bạn có thể hủy đơn trực tiếp trong mục Đơn của tôi khi đơn hàng vẫn đang ở trạng thái Chờ xác nhận. Sau khi phòng lab đã xác nhận tiếp nhận vào quy trình xử lý, việc hủy tự động không còn khả dụng."
+    },
+    {
+      "id": "orders-workflow",
+      "category": "orders",
+      "question": "Theo dõi tiến độ xử lý từng cuộn phim như thế nào?",
+      "answer": "Khi phòng lab xác nhận đơn, mỗi cuộn phim hiển thị lộ trình 8 bước gồm: Chờ nhận phim, Đã tiếp nhận, Đang tráng phim, Đang rửa hóa chất, Đang sấy phim, Đang scan phim, Kiểm tra chất lượng và Hoàn tất."
+    },
+    {
+      "id": "payments-status",
+      "category": "payments",
+      "question": "FilmLab hiện hỗ trợ thanh toán trực tuyến như thế nào?",
+      "answer": "Khi tạo đơn, đơn giá từng gói dịch vụ được khóa theo bảng giá công bố tại thời điểm đặt đơn bằng tiền Đồng Việt Nam (VND). Chức năng thanh toán trực tuyến thương mại trên giao diện web hiện ở trạng thái cấu hình thử nghiệm và chưa kích hoạt cổng thanh toán thẻ/ví trực tiếp."
+    },
+    {
+      "id": "scans-privacy",
+      "category": "scansPrivacy",
+      "question": "Ảnh scan của tôi có bị công khai hoặc đưa vào AI tự động không?",
+      "answer": "Không. Lưu trữ ảnh scan sử dụng vùng lưu trữ riêng tư với đường dẫn truy cập tạm thời hết hạn sau 15 phút, chỉ cấp cho chủ sở hữu ảnh hoặc quản trị viên hệ thống có thẩm quyền. Phân tích ảnh bằng công cụ hỗ trợ chỉ chạy khi có xác nhận đồng ý rõ ràng trên ảnh."
+    },
+    {
+      "id": "delivery-options",
+      "category": "delivery",
+      "question": "Có những hình thức giao phim nào khi đặt đơn?",
+      "answer": "Bạn có thể chọn Gửi trực tiếp tại phòng lab hoặc Yêu cầu lấy phim tận nơi (nhập địa chỉ nhận/lấy phim) tùy theo phòng lab có hỗ trợ dịch vụ giao nhận hay không."
+    },
+    {
+      "id": "tech-lang-theme",
+      "category": "technical",
+      "question": "Thay đổi ngôn ngữ VI/EN hoặc giao diện Sáng/Tối có làm mất dữ liệu đang nhập không?",
+      "answer": "Không. Bộ chuyển đổi ngôn ngữ VI | EN và giao diện Sáng | Tối | Theo hệ thống cập nhật trực tiếp tại trang hiện tại, giữ nguyên đường dẫn cùng biểu mẫu đang nhập và lưu lựa chọn trong trình duyệt."
+    }
+  ]
+}

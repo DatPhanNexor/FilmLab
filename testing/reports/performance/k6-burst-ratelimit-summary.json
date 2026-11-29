@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-26T14:31:29.457Z",
+  "testType": "BURST_30VU_RATE_LIMIT_RESILIENCE",
+  "targetBaseUrl": "http://api-gateway:3000",
+  "vusMax": 30,
+  "totalRequests": 4714,
+  "throughputRps": 117.77,
+  "status200Count": 166,
+  "status429Count": 4548,
+  "status5xxCount": 0,
+  "latencyMs": {
+    "avg": 1.56,
+    "p50": 1.13,
+    "p90": 2.57,
+    "p95": 4.02,
+    "p99": 8.9,
+    "max": 52.27
+  },
+  "thresholdsPassed": true
+}
