@@ -28,6 +28,7 @@ npm-debug.log*
 # Testing & reports (keep structure, ignore heavy generated traces)
 playwright-report/
 test-results/
+.ci-reports/
 
 # Flutter / Dart / Android
 mobile/.dart_tool/

@@ -207,7 +207,7 @@ function Invoke-TrivyContainers {
     $scanExit = Invoke-Native {
       if ($hasTrivy) {
         & trivy image $img --scanners vuln --severity HIGH,CRITICAL --format json --output $outJson 2>&1 | Out-Null
-        if ($safeName -in @('film-lab-api-gateway', 'film-lab-frontend', 'filmlab-postgres_pg16-patched', 'filmlab-rabbitmq_3.13-alpine-patched', 'pgvector_pgvector_pg16', 'rabbitmq_3.13-management-alpine')) {
+        if ($safeName -in @('film-lab-api-gateway', 'film-lab-frontend', 'filmlab-postgres_pg16-patched', 'filmlab-kafka_4.4.0-patched', 'pgvector_pgvector_pg16', 'apache_kafka_4.4.0')) {
           & trivy image $img --scanners vuln --format cyclonedx --output $sbomImg 2>&1 | Out-Null
         }
       } else {
