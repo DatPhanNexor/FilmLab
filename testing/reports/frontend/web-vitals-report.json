@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-02T04:23:07.603Z",
+  "lighthouseCliStatus": "NOT_RUN_CHROMIUM_WEB_VITALS_EXECUTED",
+  "desktop1440": {
+    "ttfbMs": 7,
+    "fcpMs": 600,
+    "lcpMs": 621,
+    "lcpElement": "IMG:fl-editorial-img fl-hero-img-reveal",
+    "cls": 0.0016,
+    "domContentLoadedMs": 331,
+    "loadMs": 331,
+    "resourceCount": 18,
+    "totalDecodedBytes": 1778962
+  },
+  "mobile390": {
+    "ttfbMs": 4,
+    "fcpMs": 619,
+    "lcpMs": 647,
+    "lcpElement": "IMG:fl-editorial-img fl-hero-img-reveal",
+    "cls": 0.0001,
+    "domContentLoadedMs": 331,
+    "loadMs": 332,
+    "resourceCount": 16,
+    "totalDecodedBytes": 1532176
+  }
+}

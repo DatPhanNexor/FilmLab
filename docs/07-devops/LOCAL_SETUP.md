@@ -4,12 +4,12 @@
 **Workspace Root:** `D:\Project\FilmLab`
 
 ## Prerequisites
-- **Node.js 24 LTS** (`v24.18.0`)
-- **Docker Desktop** (`29.6.2` / Compose `v5.3.1`)
+- **Node.js 24 LTS** (`v24.18.0+`)
+- **Docker Desktop** (`29.6+` / Compose `v5.x`)
 - **Git** (`2.55+`)
 - **Flutter 3.38.5** + **Android SDK 36.1.0** + **JDK 21** (for `mobile/`)
 
-> **Windows ExecutionPolicy Note:** Invoke scripts via `powershell -ExecutionPolicy Bypass -File .\scripts\<script>.ps1`, and run `npm.cmd` / `npx.cmd` in automated scripts.
+> **Windows ExecutionPolicy Note:** Invoke scripts via `powershell -ExecutionPolicy Bypass -File .\scripts\<script>.ps1`, and run `npm.cmd` / `npx.cmd` in automated PowerShell commands.
 
 ## Step-by-Step Setup & 4 Docker Operating Modes
 1. **Check workstation health & port availability:**
@@ -21,17 +21,18 @@
    powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
    ```
 3. **Choose an operating mode (`name: film-lab`):**
-   - **Mode 1 — CORE (8 containers):**
+   - **Mode 1 — CORE (8 containers: Frontend, Gateway, Postgres, Apache Kafka KRaft, Profile, Lab, Order, Workflow):**
      ```powershell
      powershell -ExecutionPolicy Bypass -File .\scripts\start-core.ps1
      ```
-   - **Mode 2 — FULL (17 containers — all 13 Business Microservices + Gateway + Web + Postgres + RabbitMQ):**
+   - **Mode 2 — FULL (17 containers — all 13 Business Microservices + Gateway + Web + Postgres + Apache Kafka KRaft):**
      ```powershell
      powershell -ExecutionPolicy Bypass -File .\scripts\start-full.ps1
+     powershell -ExecutionPolicy Bypass -File .\scripts\migrate.ps1
      powershell -ExecutionPolicy Bypass -File .\scripts\seed.ps1
      powershell -ExecutionPolicy Bypass -File .\scripts\status.ps1
      ```
-   - **Mode 3 — DEBUG (exposes `5432`, `5672`, `15672` strictly on `127.0.0.1` for DBeaver / RabbitMQ UI):**
+   - **Mode 3 — DEBUG (exposes `5432` Postgres & `9092` Kafka strictly on `127.0.0.1` loopback):**
      ```powershell
      docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/debug.yml up -d --wait
      ```
@@ -46,6 +47,8 @@
 5. **Run all quality gates, inspect logs, or stop safely (volumes & other Docker projects preserved):**
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\scripts\verify-all.ps1
+   node testing\scripts\audit-image-assets.mjs
+   node testing\scripts\verify-kafka-resilience.mjs
    powershell -ExecutionPolicy Bypass -File .\scripts\logs.ps1 api-gateway
    powershell -ExecutionPolicy Bypass -File .\scripts\stop.ps1
    ```

@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-12-02T04:37:26.196Z",
+  "broker": "apache/kafka:4.4.0 (KRaft single-node dev topology)",
+  "checks": [
+    {
+      "name": "All 7 domain topics (3 partitions) + 7 DLQ topics provisioned on Kafka KRaft",
+      "status": "PASS",
+      "domainTopicCount": 7,
+      "dlqTopicCount": 7
+    },
+    {
+      "name": "All 4 subscribing service Consumer Groups active and assigned partitions",
+      "status": "PASS",
+      "groups": {
+        "filmlab.order.cg": {
+          "present": true,
+          "partitionRows": 3
+        },
+        "filmlab.workflow.cg": {
+          "present": true,
+          "partitionRows": 3
+        },
+        "filmlab.notification.cg": {
+          "present": true,
+          "partitionRows": 12
+        },
+        "filmlab.ai.cg": {
+          "present": true,
+          "partitionRows": 3
+        }
+      }
+    },
+    {
+      "name": "Real-broker ordering, retries, sanitized DLQ, malformed payload, and idempotency",
+      "status": "PASS",
+      "detail": {
+        "orderedPartitionCount": 1,
+        "receivedOrder": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "transientAttempts": 3,
+        "dlqPublished": 2,
+        "dlqReadBackCount": 2,
+        "dlqScrubbedSecrets": true,
+        "dupSideEffects": 1
+      }
+    },
+    {
+      "name": "Kafka KRaft broker restart & automatic consumer group rebalance recovery",
+      "status": "PASS",
+      "recoveryMs": 63382
+    },
+    {
+      "name": "Post-restart Kafka broker produce/consume round-trip",
+      "status": "PASS",
+      "detail": {
+        "postRestartRoundTrip": true
+      }
+    }
+  ],
+  "topics": [
+    {
+      "name": "filmlab.review.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.resilience.probe.mx5mszuk",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.payment.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.order.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.logistics.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.ai.knowledge.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.media.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "filmlab.logistics.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.payment.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.workflow.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.review.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.ai.knowledge.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.resilience.probe.mx5mszuk.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.media.events.v1.dlq",
+      "partitions": 1
+    },
+    {
+      "name": "filmlab.order.events.v1",
+      "partitions": 3
+    },
+    {
+      "name": "__consumer_offsets",
+      "partitions": 50
+    },
+    {
+      "name": "filmlab.workflow.events.v1",
+      "partitions": 3
+    }
+  ],
+  "consumerGroupsBeforeRestart": {
+    "filmlab.order.cg": {
+      "present": true,
+      "partitionRows": 3
+    },
+    "filmlab.workflow.cg": {
+      "present": true,
+      "partitionRows": 3
+    },
+    "filmlab.notification.cg": {
+      "present": true,
+      "partitionRows": 12
+    },
+    "filmlab.ai.cg": {
+      "present": true,
+      "partitionRows": 3
+    }
+  },
+  "consumerGroupsAfterRestart": {
+    "filmlab.order.cg": {
+      "present": true,
+      "partitionRows": 3
+    },
+    "filmlab.workflow.cg": {
+      "present": true,
+      "partitionRows": 3
+    },
+    "filmlab.notification.cg": {
+      "present": true,
+      "partitionRows": 12
+    },
+    "filmlab.ai.cg": {
+      "present": true,
+      "partitionRows": 3
+    }
+  },
+  "brokerRestartRecovery": {
+    "recoveryMs": 63382,
+    "allGroupsRebalanced": true
+  }
+}

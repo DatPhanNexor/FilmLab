@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T19:53:15.464Z",
+  "timestamp": "2026-12-02T04:44:06.416Z",
   "frontendUrl": "http://127.0.0.1:5173",
   "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "status": "PASS",
@@ -13,18 +13,25 @@
     {
       "name": "01. Homepage renders V11 editorial hero photography, 4 service cards, 5-link header, and zero broken images",
       "status": "PASS",
-      "durationMs": 1473,
+      "durationMs": 2620,
       "detail": {
         "title": "FilmLab — Kết nối Nhiếp ảnh Film & Phòng Lab Tráng Scan",
         "timelessFooter": true,
-        "verifiedImages": 10,
-        "brokenImages": 0
+        "verifiedImages": 8,
+        "brokenImages": 0,
+        "carouselSlidesVerified": 5,
+        "uniqueHeroImages": 5,
+        "cwvMetrics": {
+          "domContentLoadedMs": 279,
+          "loadEventMs": 279,
+          "firstContentfulPaintMs": 545
+        }
       }
     },
     {
       "name": "02. Language switcher [VI | EN] instant switch + reload persistence",
       "status": "PASS",
-      "durationMs": 1344,
+      "durationMs": 1747,
       "detail": {
         "viEnPersisted": true
       }
@@ -32,7 +39,7 @@
     {
       "name": "03. Theme switcher [Light | Dark | System] + reload persistence",
       "status": "PASS",
-      "durationMs": 855,
+      "durationMs": 1569,
       "detail": {
         "darkPersisted": true
       }
@@ -40,7 +47,7 @@
     {
       "name": "04. Lab Map Discovery, HCMC/Hanoi focus, Compare sub-nav exclusivity, and Lab Detail reviews",
       "status": "PASS",
-      "durationMs": 1058,
+      "durationMs": 1691,
       "detail": {
         "mapRendered": true,
         "compareExclusive": true
@@ -49,7 +56,7 @@
     {
       "name": "05. FilmLab AI Workspace renders all 5 modules cleanly with live Recommender & Knowledge Graph",
       "status": "PASS",
-      "durationMs": 982,
+      "durationMs": 1480,
       "detail": {
         "fiveTabsVerified": true
       }
@@ -57,7 +64,7 @@
     {
       "name": "06. Marketplace & Community pages render live backend state cleanly",
       "status": "PASS",
-      "durationMs": 862,
+      "durationMs": 1286,
       "detail": {
         "marketplaceAndCommunityOk": true
       }
@@ -65,7 +72,7 @@
     {
       "name": "07. About, Help FAQ accordion, Privacy (geo disclosure), and Terms work in VI & EN",
       "status": "PASS",
-      "durationMs": 829,
+      "durationMs": 1410,
       "detail": {
         "fourInfoPagesOk": true
       }
@@ -73,7 +80,7 @@
     {
       "name": "08. Auth page & RBAC route guards protect Customer, Lab, Expert, Delivery, and Admin portals",
       "status": "PASS",
-      "durationMs": 2704,
+      "durationMs": 3177,
       "detail": {
         "devTokenStatus": 403,
         "rbacGuardsVerified": 5
@@ -82,9 +89,13 @@
     {
       "name": "09. Zero horizontal overflow across Desktop, Laptop, Tablet, and Mobile viewports",
       "status": "PASS",
-      "durationMs": 4685,
+      "durationMs": 7962,
       "detail": {
         "desktop-xl": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "desktop-1280": {
           "homeOv": 0,
           "labsOv": 0
         },
@@ -93,6 +104,10 @@
           "labsOv": 0
         },
         "tablet": {
+          "homeOv": 0,
+          "labsOv": 0
+        },
+        "mobile-430": {
           "homeOv": 0,
           "labsOv": 0
         },

@@ -1344,7 +1344,280 @@
      ]
     }
    },
-   "results": []
+   "results": [
+    {
+     "message": {
+      "text": "snyk-api-token has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "snyk-api-token",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 89,
+         "startColumn": 2,
+         "endLine": 89,
+         "endColumn": 49,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 11,
+         "startColumn": 2,
+         "endLine": 11,
+         "endColumn": 63,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 21,
+         "startColumn": 2,
+         "endLine": 21,
+         "endColumn": 73,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 22,
+         "startColumn": 2,
+         "endLine": 22,
+         "endColumn": 63,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 30,
+         "startColumn": 2,
+         "endLine": 30,
+         "endColumn": 69,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 31,
+         "startColumn": 2,
+         "endLine": 31,
+         "endColumn": 66,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 69,
+         "startColumn": 2,
+         "endLine": 69,
+         "endColumn": 70,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "generic-api-key",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 86,
+         "startColumn": 2,
+         "endLine": 86,
+         "endColumn": 78,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    }
+   ]
   }
  ]
 }

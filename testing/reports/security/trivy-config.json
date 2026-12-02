@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a222b0-213b-720f-b3ca-3a7f3da890ca",
-  "CreatedAt": "2026-11-28T22:04:57.915135+07:00",
+  "ReportID": "01a23504-1633-7800-9a79-63f6a3ad4c6d",
+  "CreatedAt": "2026-12-02T11:29:50.0035245+07:00",
   "ArtifactName": "D:/Project/FilmLab/infrastructure",
   "ArtifactType": "filesystem",
   "Results": [
@@ -18,7 +18,7 @@
       }
     },
     {
-      "Target": "docker/postgres.Dockerfile",
+      "Target": "docker/kafka.Dockerfile",
       "Class": "config",
       "Type": "dockerfile",
       "MisconfSummary": {
@@ -27,7 +27,7 @@
       }
     },
     {
-      "Target": "docker/rabbitmq.Dockerfile",
+      "Target": "docker/postgres.Dockerfile",
       "Class": "config",
       "Type": "dockerfile",
       "MisconfSummary": {

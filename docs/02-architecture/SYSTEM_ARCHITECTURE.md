@@ -1,8 +1,8 @@
 # SYSTEM ARCHITECTURE — FILMLAB ENTERPRISE AI PLATFORM
 
-**Version:** 1.0
-**Status:** Active Blueprint (Phase 1 Implementation + Phase 2 Planned Expansion clearly separated)
-**Architecture Style:** Domain-Driven Design (DDD), Microservices (13 Business Services + 1 API Gateway), Schema-per-Service PostgreSQL, Event-Driven Outbox/Inbox via RabbitMQ.
+**Version:** 2.0
+**Status:** Active Blueprint (All 13 Microservices + API Gateway + Apache Kafka 4.4.0 KRaft Verified Live)
+**Architecture Style:** Domain-Driven Design (DDD), Microservices (13 Business Services + 1 API Gateway), Schema-per-Service PostgreSQL, Event-Driven Outbox/Inbox via Apache Kafka KRaft.
 
 ---
 
@@ -25,9 +25,9 @@ flowchart LR
 
     SupabaseAuth["Supabase Auth (JWT / OAuth2)"]
     SupabaseStorage["Supabase Storage (Private Scans)"]
-    Postgres["Supabase PostgreSQL + pgvector (13 Schemas)"]
-    RabbitMQ["RabbitMQ Topic Exchange + DLQ"]
-    AIProvider["Gemini API (Default) / OpenAI (Fallback)"]
+    Postgres["Supabase / Local PostgreSQL + pgvector (13 Schemas)"]
+    Kafka["Apache Kafka 4.4.0 KRaft (7 Domain Topics + .dlq)"]
+    AIProvider["Gemini API (Default) / Extractive Fallback"]
 
     Customer --> Web
     LabUser --> Web
@@ -42,7 +42,7 @@ flowchart LR
     Gateway --> SupabaseAuth
     Gateway --> Services
     Services --> Postgres
-    Services --> RabbitMQ
+    Services --> Kafka
     Services --> SupabaseStorage
     Services --> AIProvider
 ```
@@ -87,13 +87,13 @@ sequenceDiagram
     participant GW as API Gateway (:3000)
     participant O as Order Service (:3003)
     participant L as Lab Service (:3002)
-    participant RMQ as RabbitMQ (filmlab.events)
+    participant K as Apache Kafka KRaft (:29092)
     participant W as Workflow Service (:3004)
     participant S as Lab Staff / Owner
 
     C->>GW: POST /api/v1/orders (JWT + items[])
     GW->>O: Forward with verified identity + x-correlation-id
-    O->>L: Sync REST GET /internal/labs/:labId/services/validate
+    O->>L: Sync REST POST /internal/labs/:labId/services/validate
     L-->>O: Approved lab + authoritative prices & service names
     O->>O: Compute total (integer VND), save order + items + snapshot + outbox(order.created.v1)
     O-->>C: 201 Created (status: PENDING)
@@ -102,11 +102,11 @@ sequenceDiagram
     GW->>O: Forward + tenant verify
     O->>O: Tx: status PENDING->CONFIRMED + order_history + outbox(order.confirmed.v1)
     O-->>S: 200 OK
-    O->>RMQ: Outbox Relay publishes order.confirmed.v1 (confirm + persistent)
+    O->>K: Outbox Relay publishes order.confirmed.v1 (key=orderId, acks=-1)
 
-    RMQ->>W: Deliver to queue workflow.order-events
+    K->>W: Deliver to consumer group filmlab.workflow.cg
     W->>W: Inbox dedup (eventId) + create 1 film_job per order_item (WAITING_FOR_FILM)
-    W->>RMQ: Manual ACK after DB commit
+    W->>K: Manual offset commit after DB commit
 
     loop For each film roll (8 stages)
         S->>GW: PATCH /api/v1/workflows/jobs/:jobId/stage
@@ -115,10 +115,10 @@ sequenceDiagram
     end
 
     W->>W: All jobs for orderId == COMPLETED -> outbox(workflow.completed.v1)
-    W->>RMQ: Publish workflow.completed.v1
-    RMQ->>O: Deliver to queue order.workflow-events
+    W->>K: Publish workflow.completed.v1 (key=orderId)
+    K->>O: Deliver to consumer group filmlab.order.cg
     O->>O: Inbox dedup + Tx: CONFIRMED->COMPLETED + order_history
-    O->>RMQ: Manual ACK after DB commit
+    O->>K: Manual offset commit after DB commit
 ```
 
 ---
@@ -174,15 +174,15 @@ flowchart TB
         S5["Phase 2 Services (:3005-:3013)"]
     end
 
-    subgraph DataTier["Restricted Data & Messaging Tier (Not Publicly Exposed)"]
+    subgraph DataTier["Restricted Data & Streaming Tier (Not Publicly Exposed)"]
         DB["PostgreSQL (Schema Isolation + Least Privilege Roles)"]
-        MQ["RabbitMQ (Internal AMQP Only)"]
+        MQ["Apache Kafka KRaft (Internal Listener kafka:29092 Only)"]
     end
 
     Client -- "HTTPS / Bearer JWT" --> GW
     GW -- "Verified Identity + Internal HMAC Token + Correlation ID" --> InternalNet
-    InternalNet -- "Parameterized Prisma Queries" --> DB
-    InternalNet -- "Durable Queues + Publisher Confirms" --> MQ
+    InternalNet -- "Parameterized Prisma / pg Queries" --> DB
+    InternalNet -- "Partitioned Topics + Idempotent Producer (acks=-1)" --> MQ
 ```
 
 ---
@@ -192,7 +192,7 @@ flowchart TB
 Every business service under `backend/apps/<service>/src/` follows a lightweight layered structure:
 - `domain/`: Entities, value objects, state machines, domain rules, repository ports (zero NestJS/Prisma coupling where practical).
 - `application/`: Use-case services orchestrating domain logic, authorization checks, and outbox recording.
-- `infrastructure/`: Prisma client adapter, PostgreSQL repositories, HTTP clients to peer services, RabbitMQ adapters.
+- `infrastructure/`: Prisma / `pg.Pool` adapters, PostgreSQL repositories, HMAC HTTP clients to peer services, Kafka adapters.
 - `presentation/`: NestJS controllers, validated DTOs (`class-validator`), Swagger decorators, RBAC guards.
-- `events/`: Outbox relay & RabbitMQ consumers with Inbox idempotency.
+- `events/`: Outbox relay & `@filmlab/messaging` Apache Kafka consumers with Inbox idempotency (`processed_events`) & `.dlq` fallback.
 - `configuration/`: Service-specific Zod env schema.
