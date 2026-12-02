@@ -1347,40 +1347,6 @@
    "results": [
     {
      "message": {
-      "text": "snyk-api-token has detected secret for file D:/Project/FilmLab/.env."
-     },
-     "ruleId": "snyk-api-token",
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "D:/Project/FilmLab/.env"
-        },
-        "region": {
-         "startLine": 89,
-         "startColumn": 2,
-         "endLine": 89,
-         "endColumn": 49,
-         "snippet": {
-          "text": "REDACTED"
-         }
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "commitSha": "",
-      "email": "",
-      "author": "",
-      "date": "",
-      "commitMessage": ""
-     },
-     "properties": {
-      "tags": []
-     }
-    },
-    {
-     "message": {
       "text": "generic-api-key has detected secret for file D:/Project/FilmLab/.env."
      },
      "ruleId": "generic-api-key",
@@ -1599,6 +1565,40 @@
          "startColumn": 2,
          "endLine": 86,
          "endColumn": 78,
+         "snippet": {
+          "text": "REDACTED"
+         }
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "commitSha": "",
+      "email": "",
+      "author": "",
+      "date": "",
+      "commitMessage": ""
+     },
+     "properties": {
+      "tags": []
+     }
+    },
+    {
+     "message": {
+      "text": "snyk-api-token has detected secret for file D:/Project/FilmLab/.env."
+     },
+     "ruleId": "snyk-api-token",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "D:/Project/FilmLab/.env"
+        },
+        "region": {
+         "startLine": 89,
+         "startColumn": 2,
+         "endLine": 89,
+         "endColumn": 49,
          "snippet": {
           "text": "REDACTED"
          }

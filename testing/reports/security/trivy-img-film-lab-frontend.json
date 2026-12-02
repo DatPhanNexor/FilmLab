@@ -3,23 +3,23 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a23504-dbbe-79e6-a5c3-2cf7bc2d3b5d",
-  "CreatedAt": "2026-12-02T11:30:40.5746489+07:00",
-  "ArtifactID": "sha256:c2c5021d9bc2bd5c4d834912ffe2f2243098533dea30c4537bd2630633145973",
+  "ReportID": "01a2358c-ab94-7150-9a8e-d302c1cbec1f",
+  "CreatedAt": "2026-12-02T13:59:01.1400862+07:00",
+  "ArtifactID": "sha256:07f9b0fd59316a0b2d5b3f4d647ce0986077fc6fa077b88dc6829e66b0e2bfa7",
   "ArtifactName": "film-lab-frontend",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 21401088,
+    "Size": 22755840,
     "OS": {
       "Family": "alpine",
       "Name": "3.23.8"
     },
-    "ImageID": "sha256:6447d2d0a9e9d1d4995a96ee5f7356760a6a8502f76c5b9fb1bff540bae2b2f4",
+    "ImageID": "sha256:b501fef8c6e095351c507ffe92034eac2ff9dd7fc155f1afa32eb3b63f9b79bd",
     "DiffIDs": [
       "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
-      "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87",
-      "sha256:6dffb7710660f0a054a9c0e660911e3158ed28d826331fc7df45f21fc9bbe5a4",
-      "sha256:bbed1ff7d08f368bde46d55a6cbee0a561e32cb44f66a4da82be024340c1ea9c"
+      "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3",
+      "sha256:1adba48c26019a590e38334e5cf391b7f9ec6e5ef3ced2cd24e99a3c21c05176",
+      "sha256:1d281983341ada87757cc4fa9f1162d9706c07013cb3fe88070b0c764a618c81"
     ],
     "RepoTags": [
       "film-lab-frontend:latest"
@@ -27,7 +27,7 @@
     "Reference": "film-lab-frontend:latest",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-02T04:10:07.657104312Z",
+      "created": "2026-12-02T06:48:13.80523089Z",
       "history": [
         {
           "created": "2026-11-05T18:00:51Z",
@@ -41,40 +41,40 @@
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T02:34:19Z",
-          "created_by": "RUN /bin/sh -c set -eu;     apk upgrade --no-cache;     apk add --no-cache nginx;     id -u nginx \u003e/dev/null 2\u003e\u00261;     mkdir -p /var/cache/nginx /run/nginx /usr/share/nginx/html;     chown -R nginx:nginx /var/cache/nginx /run/nginx /usr/share/nginx/html /etc/nginx /var/log/nginx /var/lib/nginx # buildkit",
+          "created": "2026-12-02T06:47:33Z",
+          "created_by": "RUN /bin/sh -c set -eu;     apk upgrade --no-cache;     apk add --no-cache nginx;     id -u nginx \u003e/dev/null 2\u003e\u00261;     mkdir -p /var/cache/nginx /run/nginx /usr/share/nginx/html /usr/share/nginx/html/maps;     chown -R nginx:nginx /var/cache/nginx /run/nginx /usr/share/nginx/html /etc/nginx /var/log/nginx /var/lib/nginx # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "COPY --chown=nginx:nginx /app/dist /usr/share/nginx/html # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "COPY --chown=nginx:nginx \u003c\u003cEOF /etc/nginx/nginx.conf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "USER nginx",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "EXPOSE [8080/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "HEALTHCHECK {Test:[CMD-SHELL wget -qO- http://127.0.0.1:8080/healthz || exit 1] Interval:10s Timeout:3s StartPeriod:5s StartInterval:0s Retries:5}",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-02T04:10:07Z",
+          "created": "2026-12-02T06:48:13Z",
           "created_by": "CMD [\"nginx\" \"-g\" \"daemon off;\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -85,9 +85,9 @@
         "type": "layers",
         "diff_ids": [
           "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
-          "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87",
-          "sha256:6dffb7710660f0a054a9c0e660911e3158ed28d826331fc7df45f21fc9bbe5a4",
-          "sha256:bbed1ff7d08f368bde46d55a6cbee0a561e32cb44f66a4da82be024340c1ea9c"
+          "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3",
+          "sha256:1adba48c26019a590e38334e5cf391b7f9ec6e5ef3ced2cd24e99a3c21c05176",
+          "sha256:1d281983341ada87757cc4fa9f1162d9706c07013cb3fe88070b0c764a618c81"
         ]
       },
       "config": {
@@ -128,16 +128,16 @@
         "DiffID": "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62"
       },
       {
-        "Size": 9493504,
-        "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+        "Size": 9494016,
+        "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
       },
       {
-        "Size": 3191808,
-        "DiffID": "sha256:6dffb7710660f0a054a9c0e660911e3158ed28d826331fc7df45f21fc9bbe5a4"
+        "Size": 4545536,
+        "DiffID": "sha256:1adba48c26019a590e38334e5cf391b7f9ec6e5ef3ced2cd24e99a3c21c05176"
       },
       {
-        "Size": 6144,
-        "DiffID": "sha256:bbed1ff7d08f368bde46d55a6cbee0a561e32cb44f66a4da82be024340c1ea9c"
+        "Size": 6656,
+        "DiffID": "sha256:1d281983341ada87757cc4fa9f1162d9706c07013cb3fe88070b0c764a618c81"
       }
     ]
   },
@@ -343,7 +343,7 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:adf2e8292dec44d620e3c1cf44c36418b553f9c3",
           "InstalledFiles": [
@@ -370,7 +370,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:519d3d2f9968e78649c16da247f364f13edd7c23",
           "InstalledFiles": [
@@ -403,7 +403,7 @@
             "busybox@1.37.0-r31"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:7fbf843109c76a5fc5be1887b1d408b28edb01dd",
           "InstalledFiles": [
@@ -461,7 +461,7 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:52538c8cbccdcf3f2d54be20f6049e7e33c51ae1",
           "InstalledFiles": [
@@ -488,7 +488,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:c429ef6a3dc0d577ff3a6d093399f1c7f319a001",
           "InstalledFiles": [
@@ -525,7 +525,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:f31973b86640f5df302082e4ce52c33cec25bfa0",
           "InstalledFiles": [
@@ -616,7 +616,7 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:e6dd8f63d86815ddf92c46ac6036545dfc0c8846",
           "InstalledFiles": [
@@ -656,7 +656,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:8f2e5628f5932f8228dccfd23f7ff64ce0ed9057",
           "InstalledFiles": [
@@ -715,7 +715,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:57f6d0de6ea869125aef7d152f2ad4dce3e59fce",
           "InstalledFiles": [
@@ -742,7 +742,7 @@
             "musl@1.2.5-r24"
           ],
           "Layer": {
-            "DiffID": "sha256:b17e9eb940c16ca70e5cb44300a15b7f91424f70044c531f4abd768b33632d87"
+            "DiffID": "sha256:e4fc131142c792cfe4f14ac29896036ec20f086a7af9c1f8fe89a68d6e7e0ea3"
           },
           "Digest": "sha1:c3cc30fcebfa47ed09ecee2d81e31e0ec7ffbe9d",
           "InstalledFiles": [

@@ -54,16 +54,10 @@ async function main() {
   const consoleErrors = [];
   const pageErrors = [];
   const failedRequests = [];
+  const externalMapBlockedRequests = [];
   const results = [];
-  let offlineMapTileFallback = false;
-
-  const OFFLINE_MAP_TILE_SVG = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-      <rect width="256" height="256" fill="#edf2f7"/>
-      <path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256" stroke="#d5dee8" stroke-width="1"/>
-      <path d="M0 128H256M128 0V256" stroke="#c3d0de" stroke-width="1.2" stroke-dasharray="4 4"/>
-    </svg>`,
-  );
+  let pmtilesRange206Count = 0;
+  let glyphResponses200Count = 0;
 
   async function step(name, fn) {
     const t0 = Date.now();
@@ -82,20 +76,20 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
 
-    // If the host lacks external DNS/internet access to OpenStreetMap tile servers, serve a crisp local SVG grid tile
-    // and record `offlineMapTileFallback: true` transparently in playwright-report.json.
-    await page.route('https://tile.openstreetmap.org/**', async (route) => {
-      try {
-        const res = await route.fetch({ timeout: 2500 });
-        await route.fulfill({ response: res });
-      } catch {
-        offlineMapTileFallback = true;
-        await route.fulfill({
-          status: 200,
-          contentType: 'image/svg+xml',
-          body: OFFLINE_MAP_TILE_SVG,
-        });
+    // Enforce true offline/self-hosted operation: block all external network requests during UI & Map tests.
+    await page.route('**/*', async (route) => {
+      const reqUrl = route.request().url();
+      if (!reqUrl.startsWith('http://') && !reqUrl.startsWith('https://')) {
+        await route.continue();
+        return;
       }
+      const parsed = new URL(reqUrl);
+      if (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost') {
+        await route.continue();
+        return;
+      }
+      externalMapBlockedRequests.push(reqUrl);
+      await route.abort('blockedbyclient');
     });
 
     page.on('console', (msg) => {
@@ -103,7 +97,14 @@ async function main() {
     });
     page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('response', (res) => {
-      if (res.status() >= 500) failedRequests.push(`${res.status()} ${res.url()}`);
+      const resUrl = res.url();
+      if (res.status() >= 500) failedRequests.push(`${res.status()} ${resUrl}`);
+      if (resUrl.includes('/maps/data/') && resUrl.endsWith('.pmtiles') && res.status() === 206) {
+        pmtilesRange206Count += 1;
+      }
+      if (resUrl.includes('/maps/fonts/') && resUrl.endsWith('.pbf') && res.status() === 200) {
+        glyphResponses200Count += 1;
+      }
     });
 
     const getDesktopActiveHrefs = () =>
@@ -113,9 +114,10 @@ async function main() {
           .map((a) => a.getAttribute('href')),
       );
 
-    // 1. V11 Homepage Render + Editorial Photography + Timeless Branding + Clean 5-Link Header
-    await step('01. Homepage renders V11 editorial hero photography, 4 service cards, 5-link header, and zero broken images', async () => {
+    // 1. Autoplay 5-Slide Editorial Hero + Timeless Branding + Clean 5-Link Header + Zero External CDNs
+    await step('01. Homepage renders cinematic 5-slide autoplay Hero, clean controls, 5-link header, and zero broken images', async () => {
       await page.goto(FRONTEND_URL, { waitUntil: 'load', timeout: 30000 });
+      await page.mouse.move(10, 10);
       await page.getByText('Mỗi cuộn phim, một câu chuyện.').waitFor({ state: 'visible', timeout: 10000 });
       // Scroll briefly so lazy images below the fold load for image integrity audit, then return to top
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -129,7 +131,7 @@ async function main() {
           broken: imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
         };
       });
-      assert(imgAudit.total >= 8, `Expected >= 8 editorial images on V11 homepage, found ${imgAudit.total}`);
+      assert(imgAudit.total >= 12, `Expected >= 12 images (5 pre-mounted hero layers + 7 cards) on homepage, found ${imgAudit.total}`);
       assert(imgAudit.broken.length === 0, `Broken homepage images: ${imgAudit.broken.join(', ')}`);
       const headerText = await page.locator('header').innerText();
       assert(!/Quản trị hệ thống|Admin Portal|Cổng Film Lab/i.test(headerText), `Guest header leaked internal portal link: ${headerText}`);
@@ -139,6 +141,14 @@ async function main() {
       assert(footerText.includes('FilmLab. Bảo lưu mọi quyền.'), 'Missing timeless Vietnamese footer notice');
       assert(!/\b202\d\b/.test(footerText), `Copyright year leaked into footer: ${footerText}`);
       assert(!ACADEMIC_LEAK_RE.test(await page.locator('body').innerText()), 'Academic or internal technical jargon leaked onto homepage');
+
+      const heroEl = page.locator('.fl-hero-carousel');
+      const heroText = await heroEl.innerText();
+      assert(!/Slide\s*0?1|\b1\s*\/\s*5\b/i.test(heroText), `Visible slide counter/technical label leaked into Hero: ${heroText}`);
+      assert((await page.getByTestId('hero-carousel-counter').count()) === 0, 'Deprecated visible hero counter should be absent');
+      assert((await heroEl.getAttribute('data-autoplay-active')) === 'true', 'Hero autoplay should be active on initial load');
+      assert((await heroEl.getAttribute('data-slide-key')) === 'analog', 'Expected initial slide key analog');
+
       const cwvMetrics = await page.evaluate(() => {
         const nav = performance.getEntriesByType('navigation')[0];
         const paints = performance.getEntriesByType('paint');
@@ -149,36 +159,66 @@ async function main() {
           firstContentfulPaintMs: fcp !== null ? Math.round(fcp) : null,
         };
       });
-      await page.screenshot({ path: join(SCREENSHOT_DIR, '01a-hero-slide1.png'), fullPage: false });
-      await page.getByTestId('hero-carousel-counter').waitFor({ state: 'visible', timeout: 5000 });
-      assert((await page.getByTestId('hero-carousel-counter').innerText()).trim() === '1 / 5', 'Expected initial carousel slide 1 / 5');
 
-      const expectedSlideTitles = [
-        'Mỗi cuộn phim, một câu chuyện.',
-        'Tìm Film Lab dành riêng cho bạn.',
-        'Theo dõi từng khoảnh khắc phim được hồi sinh.',
-        'Lưu giữ những điều không thể chụp lại.',
-        'Khám phá nhiếp ảnh cùng trí tuệ nhân tạo.',
+      // Verify automatic slide transition after ~5.5s without interaction
+      await page.mouse.move(10, 10);
+      await page.waitForFunction(
+        () => document.querySelector('.fl-hero-carousel')?.getAttribute('data-slide-key') === 'discovery',
+        null,
+        { timeout: 8500 },
+      );
+
+      // Verify discreet pause / play toggle
+      const toggleBtn = page.locator('.fl-carousel-icon-btn');
+      await toggleBtn.click();
+      assert((await toggleBtn.getAttribute('aria-pressed')) === 'true', 'Pause button did not set aria-pressed=true');
+      assert((await heroEl.getAttribute('data-autoplay-active')) === 'false', 'Hero did not pause when pause clicked');
+      await toggleBtn.click();
+      assert((await toggleBtn.getAttribute('aria-pressed')) === 'false', 'Play button did not resume autoplay');
+
+      const expectedSlides = [
+        { key: 'analog', title: 'Mỗi cuộn phim, một câu chuyện.' },
+        { key: 'discovery', title: 'Tìm Film Lab dành riêng cho bạn.' },
+        { key: 'processing', title: 'Theo dõi hành trình từng cuộn phim.' },
+        { key: 'archive', title: 'Lưu giữ những khoảnh khắc vô giá.' },
+        { key: 'ai', title: 'Khám phá nhiếp ảnh cùng trí tuệ nhân tạo.' },
       ];
       const slideImageSrcs = new Set();
-      for (let i = 0; i < expectedSlideTitles.length; i++) {
-        if (i > 0) {
-          await page.locator('.fl-carousel-dot-hit').nth(i).click();
-        }
-        await page.getByText(expectedSlideTitles[i]).waitFor({ state: 'visible', timeout: 5000 });
+      for (let i = 0; i < expectedSlides.length; i++) {
+        await page.locator('.fl-carousel-dot-hit').nth(i).click();
+        await page.waitForTimeout(350);
         assert(
-          (await page.getByTestId('hero-carousel-counter').innerText()).trim() === `${i + 1} / 5`,
-          `Expected carousel counter ${i + 1} / 5`,
+          (await heroEl.getAttribute('data-slide-key')) === expectedSlides[i].key,
+          `Expected slide key ${expectedSlides[i].key}`,
         );
-        const src = await page.locator('.fl-hero-carousel figure img').getAttribute('src');
+        await page.getByText(expectedSlides[i].title).waitFor({ state: 'visible', timeout: 5000 });
+        const src = await page.locator('.fl-hero-stage-media .fl-hero-slide-layer--active img').getAttribute('src');
         assert(Boolean(src) && !slideImageSrcs.has(src), `Duplicate or missing Hero slide image on slide ${i + 1}: ${src}`);
         slideImageSrcs.add(src);
         await page.screenshot({ path: join(SCREENSHOT_DIR, `01-slide-${i + 1}.png`), fullPage: false });
       }
       await page.locator('.fl-carousel-dot-hit').nth(0).click();
-      await page.getByText(expectedSlideTitles[0]).waitFor({ state: 'visible', timeout: 5000 });
+      await page.waitForTimeout(300);
+      await page.getByText(expectedSlides[0].title).waitFor({ state: 'visible', timeout: 5000 });
       await page.screenshot({ path: join(SCREENSHOT_DIR, '01-home-desktop.png'), fullPage: false });
-      return { title: await page.title(), timelessFooter: true, verifiedImages: imgAudit.total, brokenImages: 0, carouselSlidesVerified: 5, uniqueHeroImages: slideImageSrcs.size, cwvMetrics };
+
+      // Verify prefers-reduced-motion disables automatic rotation
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForTimeout(150);
+      assert((await heroEl.getAttribute('data-autoplay-active')) === 'false', 'Hero autoplay stayed active under prefers-reduced-motion: reduce');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+      return {
+        title: await page.title(),
+        timelessFooter: true,
+        verifiedImages: imgAudit.total,
+        brokenImages: 0,
+        carouselSlidesVerified: 5,
+        autoAdvanceVerified: true,
+        reducedMotionPaused: true,
+        uniqueHeroImages: slideImageSrcs.size,
+        cwvMetrics,
+      };
     });
 
     // 2. Language Switcher VI <-> EN + Reload Persistence
@@ -215,16 +255,68 @@ async function main() {
       return { darkPersisted: true };
     });
 
-    // 4. Lab Map Discovery (Leaflet + HCMC/Hanoi + Straight-line Haversine) & Lab Compare Sub-Nav
-    await step('04. Lab Map Discovery, HCMC/Hanoi focus, Compare sub-nav exclusivity, and Lab Detail reviews', async () => {
+    // 4. Real MapLibre + PMTiles Offline Basemap, Range 206, Denied Geolocation, Honest Routing & Lab Compare
+    await step('04. Real MapLibre + self-hosted PMTiles (HTTP 206), Light/Dark map, denied geo, honest routing & Compare sub-nav', async () => {
+      // Direct HTTP Range 206 probe on local Nginx PMTiles archive
+      const rangeRes = await fetch(`${FRONTEND_URL}/maps/data/filmlab-vn-metro.pmtiles`, {
+        headers: { Range: 'bytes=0-16383' },
+      });
+      assert(rangeRes.status === 206, `Expected HTTP 206 Range response on PMTiles, got ${rangeRes.status}`);
+      assert((rangeRes.headers.get('accept-ranges') || '').includes('bytes'), 'Missing Accept-Ranges: bytes header on /maps/');
+      assert((rangeRes.headers.get('content-type') || '').includes('pmtiles'), `Unexpected PMTiles Content-Type: ${rangeRes.headers.get('content-type')}`);
+
       await page.goto(`${FRONTEND_URL}/labs`, { waitUntil: 'load' });
       await page.getByText('Saigon Silver Darkroom').first().waitFor({ state: 'visible', timeout: 10000 });
-      await page.getByTestId('filmlab-map-canvas').waitFor({ state: 'visible', timeout: 10000 });
+      await page.waitForFunction(
+        () => document.querySelector('[data-testid="filmlab-map-canvas"]')?.getAttribute('data-map-status') === 'ready',
+        null,
+        { timeout: 15000 },
+      );
+      await page.waitForTimeout(800);
+      assert(pmtilesRange206Count > 0, 'Expected MapLibre to read PMTiles via HTTP 206 Range requests');
+      assert(glyphResponses200Count > 0, 'Expected local Noto Sans .pbf glyph blocks to load with HTTP 200');
+      assert(externalMapBlockedRequests.length === 0, `Map requested external URLs while local-first: ${externalMapBlockedRequests.join(', ')}`);
       assert(JSON.stringify(await getDesktopActiveHrefs()) === '["/labs"]', 'Expected active /labs');
-      assert((await page.locator('main').innerText()).includes('đường chim bay'), 'Missing straight-line distance notice');
+      const mainText = await page.locator('main').innerText();
+      assert(mainText.includes('Haversine'), 'Missing validated Haversine disclaimer');
+      assert(!/~0\.0 km/.test(mainText), 'Misleading 0.0 km shown without explicit origin calculation');
+
+      // Select Saigon Silver Darkroom card -> verify honest routing unavailable state + synced map popup
+      await page.getByText('Saigon Silver Darkroom').first().click();
+      await page.getByTestId('lab-routing-status').waitFor({ state: 'visible', timeout: 5000 });
+      await page.waitForTimeout(500);
       await page.screenshot({ path: join(SCREENSHOT_DIR, '04-labs-map-discovery.png'), fullPage: false });
 
-      // Select 2 labs for compare and switch to Compare sub-nav tab
+      // Test denied geolocation cleanly (no crash, warning rendered)
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'geolocation', {
+          configurable: true,
+          value: {
+            getCurrentPosition: (_ok, err) => err({ code: 1, message: 'User denied Geolocation' }),
+          },
+        });
+      });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForFunction(
+        () => document.querySelector('[data-testid="filmlab-map-canvas"]')?.getAttribute('data-map-status') === 'ready',
+        null,
+        { timeout: 15000 },
+      );
+      await page.getByRole('button', { name: /Vị trí của tôi|Use my location/i }).click();
+      await page.getByTestId('geo-denied-notice').waitFor({ state: 'visible', timeout: 5000 });
+
+      // Verify Hanoi preset & dark mode map style
+      await page.getByRole('button', { name: 'Hà Nội' }).click();
+      await page.waitForTimeout(600);
+      const themeBtns = page.locator('header [role="group"]').nth(1).locator('button');
+      await themeBtns.nth(1).click();
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: join(SCREENSHOT_DIR, '04b-labs-map-dark.png'), fullPage: false });
+      await themeBtns.nth(0).click();
+      await page.waitForTimeout(300);
+
+      // Reset city filter -> Select 2 labs for compare and switch to Compare sub-nav tab
+      await page.getByRole('button', { name: /Tất cả thành phố|All cities/i }).click();
       const compareBtns = page.locator('article button');
       assert((await compareBtns.count()) >= 2, 'Missing lab compare buttons');
       await compareBtns.nth(0).click();
@@ -246,7 +338,20 @@ async function main() {
       await page.goto(`${FRONTEND_URL}/labs/22222222-2222-4222-8222-222222222201`, { waitUntil: 'load' });
       await page.getByText('Đánh giá từ cộng đồng').waitFor({ state: 'visible', timeout: 8000 });
       await page.screenshot({ path: join(SCREENSHOT_DIR, '06-lab-detail.png'), fullPage: false });
-      return { mapRendered: true, compareExclusive: true };
+
+      // Isolated context verifying honest fallback when PMTiles archive is unavailable (offline/missing archive)
+      const offlineCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      let unavailableFallbackVerified = false;
+      try {
+        const offlinePage = await offlineCtx.newPage();
+        await offlinePage.route('**/maps/data/**', (route) => route.abort('failed'));
+        await offlinePage.goto(`${FRONTEND_URL}/labs`, { waitUntil: 'load' });
+        await offlinePage.getByTestId('filmlab-map-unavailable').waitFor({ state: 'visible', timeout: 10000 });
+        unavailableFallbackVerified = true;
+      } finally {
+        await offlineCtx.close();
+      }
+      return { mapRendered: true, pmtilesRange206Count, glyphResponses200Count, offlineExternalRequests: 0, geoDeniedHandled: true, unavailableFallbackVerified, compareExclusive: true };
     });
 
     // 5. FilmLab AI 5-Module Workspace (Live Recommender + Live Knowledge Graph + Honest Consent Gate)
@@ -387,7 +492,9 @@ async function main() {
       frontendUrl: FRONTEND_URL,
       browserExecutable: executablePath || 'bundled-chromium',
       status: 'PASS',
-      offlineMapTileFallback,
+      selfHostedPmtilesOfflineVerified: pmtilesRange206Count > 0 && externalMapBlockedRequests.length === 0,
+      pmtilesRange206Count,
+      glyphResponses200Count,
       totalChecks: results.length,
       passedChecks: results.filter((r) => r.status === 'PASS').length,
       consoleErrors,

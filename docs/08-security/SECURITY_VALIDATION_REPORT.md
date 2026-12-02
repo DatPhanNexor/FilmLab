@@ -16,14 +16,14 @@ All local and CI DevSecOps gates operate **without suppression or gate-bypass fl
 
 ## 2. Container & Infrastructure Vulnerability Closure (`Trivy` Image + IaC)
 
-Latest live container audit in [security-scan-summary.json](../../testing/reports/security/security-scan-summary.json) (`2026-12-02T11:33:50+07:00`):
+Latest live container & CI security sweep in [security-scan-summary.json](../../testing/reports/security/security-scan-summary.json) (`2026-12-02T14:01:37+07:00`) and rebuilt `film-lab-frontend` image scan ([trivy-img-film-lab-frontend.json](../../testing/reports/security/trivy-img-film-lab-frontend.json), `2026-12-02T13:59:01+07:00`):
 
 | Image / Target | Status | `HIGH/CRITICAL` | Hardening Applied & Evidence |
-|---|---|---:|---|
-| **`trivy-iac-config`** (`infrastructure/`) | **PASS** | **`0`** (`exit=0`) | Read-only rootfs (`frontend` + services), `cap_drop: ALL`, `no-new-privileges:true`, loopbacks only |
-| **`film-lab-api-gateway` + `13` Business Services (`14` images)** | **PASS** | **`0`** | `node:24.18.0-alpine`, `apk update && apk upgrade --no-cache` (`libcrypto3`/`libssl3 3.5.10-r0`), pruned devDeps, stripped `npm`/`corepack`/`yarn`, non-root `USER filmlab` |
-| **`film-lab-frontend`** (`nginx` on `alpine:3.23`) | **PASS** | **`0`** | Minimal `alpine:3.23` Nginx, non-root `USER nginx`, `read_only: true`, strict CSP (`script-src 'self'`, `object-src 'none'`), `COOP`/`CORP`/`COEP` |
-| **`filmlab-kafka:4.4.0-patched`** (`apache/kafka:4.4.0`) | **PASS** | **`0`** | `apk update && apk upgrade --no-cache`, replaced upstream `lz4-java-1.11.2.jar` -> `1.11.4.jar` and `snappy-java-1.11.10.7.jar` -> `1.11.10.9.jar` with SHA-256 verification, non-root `USER appuser` |
+|---|---|---|---|
+| **`trivy-iac-config`** (`infrastructure/`) | **PASS** | **`0`** (`exit=0`) | Read-only rootfs (`frontend` + services + read-only `/maps:ro` bind), `cap_drop: ALL`, `no-new-privileges:true`, loopbacks only |
+| **`film-lab-api-gateway` + `13` Business Services (`14` images)** | **PASS** | **`0`** | `node:24.18.0-alpine` (`backend.Dockerfile` LF normalized via `.gitattributes`), `apk update && apk upgrade --no-cache`, pruned devDeps, stripped `npm`/`corepack`/`yarn`, non-root `USER filmlab` |
+| **`film-lab-frontend`** (`nginx` on `alpine:3.23`) | **PASS** | **`0`** | Minimal `alpine:3.23.8` Nginx, non-root `USER nginx`, `read_only: true`, hardened CSP (`script-src 'self'`, `worker-src 'self' blob:`, `child-src 'self' blob:`, `font-src 'self' data:`, removed external Google Fonts & `tile.openstreetmap.org`), `COOP`/`CORP`/`COEP` |
+| **`filmlab-kafka:4.4.0-patched`** (`apache/kafka:4.4.0`) | **PASS** | **`0`** | `apk update && apk upgrade --no-cache`, replaced upstream `lz4-java-1.11.2.jar` -> `1.11.4.jar` and `snappy-java-1.11.10.7.jar` -> `1.11.10.9.jar` with SHA-256 verification, non-root `USER appuser` (LF normalized via `.gitattributes`) |
 | **`filmlab-postgres:pg16-patched`** (`pgvector/pgvector:pg16`) | **WARN** (`0` fixable) | **`113`** | Rebuilt `gosu` (`26` CVEs eliminated) + upgraded Debian pkgs (`145 -> 113`); `113` upstream unfixed Debian `12.15` OS CVEs (`FixedVersion = NONE`), non-root `USER postgres`, zero exposed host port in Core/Full modes |
 
 **Total Clean Container Ratio:** **`16/17` containers (`100%` of Node microservices, API Gateway, Web Frontend, and Apache Kafka KRaft) have `0` `HIGH/CRITICAL` CVEs.**
@@ -35,12 +35,12 @@ Latest live container audit in [security-scan-summary.json](../../testing/report
 | Gate | Command / Tool | Result | Notes & Scope |
 |---|---|---|---|
 | **Backend SCA** | `npm audit --omit=dev` | **PASS (`0` CVEs)** | Includes `kafkajs@2.2.4`; legacy `amqplib` + `@types/amqplib` removed |
-| **Frontend SCA** | `npm audit --omit=dev` | **PASS (`0` CVEs)** | Clean production graph |
-| **SAST Rules & Scan** | `semgrep --test` & Semgrep SAST | **PASS (`5/5`, `0` findings)** | Custom FilmLab rules + TypeScript / OWASP Top 10 / Security Audit |
+| **Frontend SCA** | `npm audit --omit=dev` | **PASS (`0` CVEs)** | Replaced `leaflet` with `maplibre-gl` + `pmtiles` + `@protomaps/basemaps`; clean production graph |
+| **SAST Rules & Scan** | `semgrep --test` & Semgrep SAST | **PASS (`5/5`, `0` findings)** | Custom FilmLab rules (`5/5`) + `131` SAST rules across `946` targets (`findings=0` after `.gitattributes` LF Dockerfile normalization) |
 | **Filesystem Scan** | `trivy fs .` | **PASS (`exit=0`)** | Zero unignored CRITICAL/HIGH vulns or misconfigs |
 | **CycloneDX SBOM** | Trivy CycloneDX export | **PASS** | Software Bill of Materials generated under `testing/reports/security/sbom/` |
-| **GitHub Actions Lint** | `actionlint` | **PASS (`0` errors/warnings)** | Verified `.github/workflows/ci.yml` and `.github/workflows/devsecops-2026.yml` |
-| **Secret Scanning (Git)** | `gitleaks git` | **PASS (`0` leaks)** | Zero committed secrets across git history |
+| **GitHub Actions Lint** | `actionlint` | **PASS (`0` errors/warnings)** | Verified `.github/workflows/ci.yml` and `.github/workflows/devsecops-2026.yml` on PR `#19` |
+| **Secret Scanning (Git)** | `gitleaks git` | **PASS (`0` leaks)** | `27` commits scanned; zero committed secrets across git history |
 | **Secret Scanning (Dir)** | `gitleaks dir` | **LOCAL `.env` ONLY (`8` keys)** | All `8` detections reside strictly inside gitignored local `.env` (`0` in tracked repository files; `.env` is absent in CI runners) |
 
 ---

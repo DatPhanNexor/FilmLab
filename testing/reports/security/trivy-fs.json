@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a234fc-0457-7271-8aae-01e53906e648",
-  "CreatedAt": "2026-12-02T11:21:01.1431602+07:00",
-  "ArtifactID": "sha256:34f5bfafd6d4853fad1c103ca0288336f7833c8bbdf404b058f1bbf9d65c5abc",
+  "ReportID": "01a2358e-fabc-7ef6-ae21-8d366894c38c",
+  "CreatedAt": "2026-12-02T14:01:32.4769806+07:00",
+  "ArtifactID": "sha256:b7836e21a79a0cc6dfc1767f5650569e8a6a5097286a099a5c70e5844ee9ac6a",
   "ArtifactName": "D:/Project/FilmLab",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "https://github.com/DatPhanNexor/FilmLab.git",
-    "Branch": "main",
-    "Commit": "06ba4146e366e3a17373656d9ef2f68e7811d409",
-    "CommitMsg": "fix(ci): resolve Snyk and GitGuardian execution errors",
+    "Branch": "rewrite/filmlab-history",
+    "Commit": "a0e7065524b19143e1a5d367d5a51d367ad3a17a",
+    "CommitMsg": "docs(release): document architecture changes and release validation",
     "Author": "pythonapex \u003cpythonapex01@gmail.com\u003e",
     "Committer": "pythonapex \u003cpythonapex01@gmail.com\u003e"
   },
@@ -6280,7 +6280,7 @@
           "Name": "@hookform/resolvers",
           "Identifier": {
             "PURL": "pkg:npm/%40hookform/resolvers@5.2.2",
-            "UID": "28a50a72041cc4b6"
+            "UID": "80c4b0f1e9cc3b4f"
           },
           "Version": "5.2.2",
           "Licenses": [
@@ -6293,8 +6293,28 @@
           ],
           "Locations": [
             {
-              "StartLine": 626,
-              "EndLine": 637
+              "StartLine": 627,
+              "EndLine": 638
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protomaps/basemaps@5.7.2",
+          "Name": "@protomaps/basemaps",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protomaps/basemaps@5.7.2",
+            "UID": "b4b9c56f455c9272"
+          },
+          "Version": "5.7.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 931,
+              "EndLine": 939
             }
           ],
           "AnalyzedBy": "npm"
@@ -6304,7 +6324,7 @@
           "Name": "@tanstack/react-query",
           "Identifier": {
             "PURL": "pkg:npm/%40tanstack/react-query@5.108.4",
-            "UID": "917947d17bdd5d29"
+            "UID": "ba38ba408d6cc8e6"
           },
           "Version": "5.108.4",
           "Licenses": [
@@ -6318,31 +6338,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1518,
-              "EndLine": 1539
-            }
-          ],
-          "AnalyzedBy": "npm"
-        },
-        {
-          "ID": "@types/leaflet@1.9.23",
-          "Name": "@types/leaflet",
-          "Identifier": {
-            "PURL": "pkg:npm/%40types/leaflet@1.9.23",
-            "UID": "f02589d5076a8f11"
-          },
-          "Version": "1.9.23",
-          "Licenses": [
-            "MIT"
-          ],
-          "Relationship": "direct",
-          "DependsOn": [
-            "@types/geojson@7946.0.16"
-          ],
-          "Locations": [
-            {
-              "StartLine": 1758,
-              "EndLine": 1766
+              "StartLine": 1641,
+              "EndLine": 1662
             }
           ],
           "AnalyzedBy": "npm"
@@ -6352,7 +6349,7 @@
           "Name": "@types/react",
           "Identifier": {
             "PURL": "pkg:npm/%40types/react@19.2.2",
-            "UID": "6ec56002f2b103ce"
+            "UID": "9fc7cbd83eb39121"
           },
           "Version": "19.2.2",
           "Licenses": [
@@ -6364,8 +6361,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1767,
-              "EndLine": 1776
+              "StartLine": 1881,
+              "EndLine": 1890
             }
           ],
           "AnalyzedBy": "npm"
@@ -6375,7 +6372,7 @@
           "Name": "i18next",
           "Identifier": {
             "PURL": "pkg:npm/i18next@27.2.9",
-            "UID": "3ef581b0a9742fef"
+            "UID": "aba5c81bea969628"
           },
           "Version": "27.2.9",
           "Licenses": [
@@ -6387,28 +6384,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 3228,
-              "EndLine": 3258
-            }
-          ],
-          "AnalyzedBy": "npm"
-        },
-        {
-          "ID": "leaflet@1.9.4",
-          "Name": "leaflet",
-          "Identifier": {
-            "PURL": "pkg:npm/leaflet@1.9.4",
-            "UID": "39144907cf1eb8d2"
-          },
-          "Version": "1.9.4",
-          "Licenses": [
-            "BSD-2-Clause"
-          ],
-          "Relationship": "direct",
-          "Locations": [
-            {
-              "StartLine": 3465,
-              "EndLine": 3470
+              "StartLine": 3360,
+              "EndLine": 3390
             }
           ],
           "AnalyzedBy": "npm"
@@ -6418,7 +6395,7 @@
           "Name": "lucide-react",
           "Identifier": {
             "PURL": "pkg:npm/lucide-react@1.81.0",
-            "UID": "3c2405fecffaed4a"
+            "UID": "394c8607031e4e9e"
           },
           "Version": "1.81.0",
           "Licenses": [
@@ -6431,8 +6408,72 @@
           ],
           "Locations": [
             {
-              "StartLine": 3788,
-              "EndLine": 3802
+              "StartLine": 3926,
+              "EndLine": 3940
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "maplibre-gl@5.24.1",
+          "Name": "maplibre-gl",
+          "Identifier": {
+            "PURL": "pkg:npm/maplibre-gl@5.24.1",
+            "UID": "da9634c3fd89d76c"
+          },
+          "Version": "5.24.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/point-geometry@1.1.0",
+            "@mapbox/tiny-sdf@2.3.0",
+            "@mapbox/unitbezier@0.0.1",
+            "@mapbox/vector-tile@2.0.5",
+            "@mapbox/whoots-js@3.1.0",
+            "@maplibre/geojson-vt@6.3.3",
+            "@maplibre/maplibre-gl-style-spec@24.10.0",
+            "@maplibre/mlt@1.4.0",
+            "@maplibre/vt-pbf@4.3.3",
+            "@types/geojson@7946.0.16",
+            "earcut@3.2.4",
+            "gl-matrix@3.4.4",
+            "kdbush@4.1.0",
+            "murmurhash-js@1.0.0",
+            "pbf@4.0.2",
+            "potpack@2.1.0",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3962,
+              "EndLine": 3995
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pmtiles@4.5.0",
+          "Name": "pmtiles",
+          "Identifier": {
+            "PURL": "pkg:npm/pmtiles@4.5.0",
+            "UID": "6ab07d9860fbb2fd"
+          },
+          "Version": "4.5.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "fflate@0.8.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4242,
+              "EndLine": 4250
             }
           ],
           "AnalyzedBy": "npm"
@@ -6442,7 +6483,7 @@
           "Name": "react",
           "Identifier": {
             "PURL": "pkg:npm/react@19.3.1",
-            "UID": "357fe3beb2625669"
+            "UID": "e8a2b4d6c262b035"
           },
           "Version": "19.3.1",
           "Licenses": [
@@ -6451,8 +6492,8 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 4150,
-              "EndLine": 4158
+              "StartLine": 4376,
+              "EndLine": 4384
             }
           ],
           "AnalyzedBy": "npm"
@@ -6462,7 +6503,7 @@
           "Name": "react-dom",
           "Identifier": {
             "PURL": "pkg:npm/react-dom@19.3.1",
-            "UID": "b51552b7f69e59a0"
+            "UID": "72487921d7718d82"
           },
           "Version": "19.3.1",
           "Licenses": [
@@ -6475,8 +6516,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4159,
-              "EndLine": 4170
+              "StartLine": 4385,
+              "EndLine": 4396
             }
           ],
           "AnalyzedBy": "npm"
@@ -6486,7 +6527,7 @@
           "Name": "react-hook-form",
           "Identifier": {
             "PURL": "pkg:npm/react-hook-form@7.92.0",
-            "UID": "b514f5c514cd111a"
+            "UID": "4f5d999516e9049b"
           },
           "Version": "7.92.0",
           "Licenses": [
@@ -6499,8 +6540,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4171,
-              "EndLine": 4192
+              "StartLine": 4397,
+              "EndLine": 4418
             }
           ],
           "AnalyzedBy": "npm"
@@ -6510,7 +6551,7 @@
           "Name": "react-i18next",
           "Identifier": {
             "PURL": "pkg:npm/react-i18next@18.0.3",
-            "UID": "c6ec31365e9b0dc7"
+            "UID": "6da0f956ca8d5ce9"
           },
           "Version": "18.0.3",
           "Licenses": [
@@ -6526,8 +6567,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4193,
-              "EndLine": 4218
+              "StartLine": 4419,
+              "EndLine": 4444
             }
           ],
           "AnalyzedBy": "npm"
@@ -6537,7 +6578,7 @@
           "Name": "react-router-dom",
           "Identifier": {
             "PURL": "pkg:npm/react-router-dom@7.18.7",
-            "UID": "6c7f9d3cfce85fc1"
+            "UID": "35af9a71d0b4b77e"
           },
           "Version": "7.18.7",
           "Licenses": [
@@ -6551,8 +6592,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4275,
-              "EndLine": 4290
+              "StartLine": 4501,
+              "EndLine": 4516
             }
           ],
           "AnalyzedBy": "npm"
@@ -6562,7 +6603,7 @@
           "Name": "recharts",
           "Identifier": {
             "PURL": "pkg:npm/recharts@3.11.1",
-            "UID": "f3bbfb619a0b4a36"
+            "UID": "6f6dc2ce6e266a8"
           },
           "Version": "3.11.1",
           "Licenses": [
@@ -6588,8 +6629,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4291,
-              "EndLine": 4326
+              "StartLine": 4517,
+              "EndLine": 4552
             }
           ],
           "AnalyzedBy": "npm"
@@ -6599,7 +6640,7 @@
           "Name": "typescript",
           "Identifier": {
             "PURL": "pkg:npm/typescript@5.9.3",
-            "UID": "986344dc66338e1f"
+            "UID": "fc83df28d6c99e0e"
           },
           "Version": "5.9.3",
           "Licenses": [
@@ -6608,8 +6649,8 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 4684,
-              "EndLine": 4697
+              "StartLine": 4925,
+              "EndLine": 4938
             }
           ],
           "AnalyzedBy": "npm"
@@ -6619,7 +6660,7 @@
           "Name": "zod",
           "Identifier": {
             "PURL": "pkg:npm/zod@4.6.7",
-            "UID": "b0a53ab4ea9f5669"
+            "UID": "8c94e00a0bb523fa"
           },
           "Version": "4.6.7",
           "Licenses": [
@@ -6628,8 +6669,263 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 5128,
-              "EndLine": 5136
+              "StartLine": 5369,
+              "EndLine": 5377
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/jsonlint-lines-primitives@2.0.3",
+          "Name": "@mapbox/jsonlint-lines-primitives",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/jsonlint-lines-primitives@2.0.3",
+            "UID": "d1dadc4558f7c396"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 786,
+              "EndLine": 794
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/point-geometry@1.1.0",
+          "Name": "@mapbox/point-geometry",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/point-geometry@1.1.0",
+            "UID": "9125d1a6e06151b5"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 795,
+              "EndLine": 800
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/tiny-sdf@2.3.0",
+          "Name": "@mapbox/tiny-sdf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/tiny-sdf@2.3.0",
+            "UID": "78f5834712d8f870"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 801,
+              "EndLine": 806
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@0.0.1",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@0.0.1",
+            "UID": "491a25acc5b15cc6"
+          },
+          "Version": "0.0.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 807,
+              "EndLine": 812
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@1.0.0",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@1.0.0",
+            "UID": "707a07c07eec6ab5"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 861,
+              "EndLine": 866
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/vector-tile@2.0.5",
+          "Name": "@mapbox/vector-tile",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/vector-tile@2.0.5",
+            "UID": "e2ce93eaf6b850c0"
+          },
+          "Version": "2.0.5",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@4.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 813,
+              "EndLine": 823
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/whoots-js@3.1.0",
+          "Name": "@mapbox/whoots-js",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/whoots-js@3.1.0",
+            "UID": "15011776d4369480"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 824,
+              "EndLine": 832
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/geojson-vt@6.3.3",
+          "Name": "@maplibre/geojson-vt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/geojson-vt@6.3.3",
+            "UID": "8c60d4d0d961c65f"
+          },
+          "Version": "6.3.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "kdbush@4.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 833,
+              "EndLine": 841
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/maplibre-gl-style-spec@24.10.0",
+          "Name": "@maplibre/maplibre-gl-style-spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/maplibre-gl-style-spec@24.10.0",
+            "UID": "1a283d33ff7449bf"
+          },
+          "Version": "24.10.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/unitbezier@1.0.0",
+            "json-stringify-pretty-compact@4.0.0",
+            "minimist@1.2.8",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 842,
+              "EndLine": 860
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/mlt@1.4.0",
+          "Name": "@maplibre/mlt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/mlt@1.4.0",
+            "UID": "6403038af0dda119"
+          },
+          "Version": "1.4.0",
+          "Licenses": [
+            "(MIT OR Apache-2.0)"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 867,
+              "EndLine": 875
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/vt-pbf@4.3.3",
+          "Name": "@maplibre/vt-pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/vt-pbf@4.3.3",
+            "UID": "724b2609549af987"
+          },
+          "Version": "4.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@5.2.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 876,
+              "EndLine": 886
             }
           ],
           "AnalyzedBy": "npm"
@@ -6639,7 +6935,7 @@
           "Name": "@reduxjs/toolkit",
           "Identifier": {
             "PURL": "pkg:npm/%40reduxjs/toolkit@2.15.0",
-            "UID": "b15b77acd012fd44"
+            "UID": "f7f373207583d873"
           },
           "Version": "2.15.0",
           "Licenses": [
@@ -6660,8 +6956,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 817,
-              "EndLine": 846
+              "StartLine": 940,
+              "EndLine": 969
             }
           ],
           "AnalyzedBy": "npm"
@@ -6671,7 +6967,7 @@
           "Name": "@standard-schema/spec",
           "Identifier": {
             "PURL": "pkg:npm/%40standard-schema/spec@1.1.0",
-            "UID": "242154a46e51b7ea"
+            "UID": "3dedfe7d92958a7c"
           },
           "Version": "1.1.0",
           "Licenses": [
@@ -6681,8 +6977,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1146,
-              "EndLine": 1151
+              "StartLine": 1269,
+              "EndLine": 1274
             }
           ],
           "AnalyzedBy": "npm"
@@ -6692,7 +6988,7 @@
           "Name": "@standard-schema/utils",
           "Identifier": {
             "PURL": "pkg:npm/%40standard-schema/utils@0.3.0",
-            "UID": "67a8f26b708f571f"
+            "UID": "6cf56b81e6a6aeab"
           },
           "Version": "0.3.0",
           "Licenses": [
@@ -6702,8 +6998,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1152,
-              "EndLine": 1157
+              "StartLine": 1275,
+              "EndLine": 1280
             }
           ],
           "AnalyzedBy": "npm"
@@ -6713,7 +7009,7 @@
           "Name": "@tanstack/query-core",
           "Identifier": {
             "PURL": "pkg:npm/%40tanstack/query-core@5.108.4",
-            "UID": "df5a7dc20291a65f"
+            "UID": "fa9f2b4ac2b4cf16"
           },
           "Version": "5.108.4",
           "Licenses": [
@@ -6723,8 +7019,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1508,
-              "EndLine": 1517
+              "StartLine": 1631,
+              "EndLine": 1640
             }
           ],
           "AnalyzedBy": "npm"
@@ -6734,7 +7030,7 @@
           "Name": "@types/d3-array",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-array@3.2.2",
-            "UID": "ceebaf6b816f98d4"
+            "UID": "e47bd3a68aee5127"
           },
           "Version": "3.2.2",
           "Licenses": [
@@ -6744,8 +7040,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1661,
-              "EndLine": 1666
+              "StartLine": 1784,
+              "EndLine": 1789
             }
           ],
           "AnalyzedBy": "npm"
@@ -6755,7 +7051,7 @@
           "Name": "@types/d3-color",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-color@3.1.3",
-            "UID": "861c4c16d1061954"
+            "UID": "a6d0fa9673b369db"
           },
           "Version": "3.1.3",
           "Licenses": [
@@ -6765,8 +7061,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1667,
-              "EndLine": 1672
+              "StartLine": 1790,
+              "EndLine": 1795
             }
           ],
           "AnalyzedBy": "npm"
@@ -6776,7 +7072,7 @@
           "Name": "@types/d3-ease",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-ease@3.0.2",
-            "UID": "b8c0a491989b0568"
+            "UID": "1994b3f6f9526496"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -6786,8 +7082,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1673,
-              "EndLine": 1678
+              "StartLine": 1796,
+              "EndLine": 1801
             }
           ],
           "AnalyzedBy": "npm"
@@ -6797,7 +7093,7 @@
           "Name": "@types/d3-interpolate",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-interpolate@3.0.4",
-            "UID": "965d345b6185237c"
+            "UID": "ef9a79f1c664cb75"
           },
           "Version": "3.0.4",
           "Licenses": [
@@ -6810,8 +7106,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1679,
-              "EndLine": 1687
+              "StartLine": 1802,
+              "EndLine": 1810
             }
           ],
           "AnalyzedBy": "npm"
@@ -6821,7 +7117,7 @@
           "Name": "@types/d3-path",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-path@3.1.1",
-            "UID": "48a54edb5ed9e738"
+            "UID": "308810749c14d41e"
           },
           "Version": "3.1.1",
           "Licenses": [
@@ -6831,8 +7127,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1688,
-              "EndLine": 1693
+              "StartLine": 1811,
+              "EndLine": 1816
             }
           ],
           "AnalyzedBy": "npm"
@@ -6842,7 +7138,7 @@
           "Name": "@types/d3-scale",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-scale@4.0.9",
-            "UID": "f25116e8cb6854bf"
+            "UID": "609b40d931566da0"
           },
           "Version": "4.0.9",
           "Licenses": [
@@ -6855,8 +7151,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1694,
-              "EndLine": 1702
+              "StartLine": 1817,
+              "EndLine": 1825
             }
           ],
           "AnalyzedBy": "npm"
@@ -6866,7 +7162,7 @@
           "Name": "@types/d3-shape",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-shape@3.2.0",
-            "UID": "fef03539844430de"
+            "UID": "4fbb0968cfa99bd0"
           },
           "Version": "3.2.0",
           "Licenses": [
@@ -6879,8 +7175,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1703,
-              "EndLine": 1711
+              "StartLine": 1826,
+              "EndLine": 1834
             }
           ],
           "AnalyzedBy": "npm"
@@ -6890,7 +7186,7 @@
           "Name": "@types/d3-time",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-time@3.0.4",
-            "UID": "1e55ec49229d0d91"
+            "UID": "a780c2d7a44bcca0"
           },
           "Version": "3.0.4",
           "Licenses": [
@@ -6900,8 +7196,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1712,
-              "EndLine": 1717
+              "StartLine": 1835,
+              "EndLine": 1840
             }
           ],
           "AnalyzedBy": "npm"
@@ -6911,7 +7207,7 @@
           "Name": "@types/d3-timer",
           "Identifier": {
             "PURL": "pkg:npm/%40types/d3-timer@3.0.2",
-            "UID": "94eb1b750ab7d0b8"
+            "UID": "2ff77b4c1d04bfa7"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -6921,8 +7217,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1718,
-              "EndLine": 1723
+              "StartLine": 1841,
+              "EndLine": 1846
             }
           ],
           "AnalyzedBy": "npm"
@@ -6932,7 +7228,7 @@
           "Name": "@types/geojson",
           "Identifier": {
             "PURL": "pkg:npm/%40types/geojson@7946.0.16",
-            "UID": "a24bc6871bdb53b2"
+            "UID": "75b780fb88d2588"
           },
           "Version": "7946.0.16",
           "Licenses": [
@@ -6942,8 +7238,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1745,
-              "EndLine": 1750
+              "StartLine": 1868,
+              "EndLine": 1873
             }
           ],
           "AnalyzedBy": "npm"
@@ -6953,7 +7249,7 @@
           "Name": "@types/use-sync-external-store",
           "Identifier": {
             "PURL": "pkg:npm/%40types/use-sync-external-store@0.0.6",
-            "UID": "410ef7ce97e8a465"
+            "UID": "dcc1e25754ced62c"
           },
           "Version": "0.0.6",
           "Licenses": [
@@ -6963,8 +7259,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1787,
-              "EndLine": 1792
+              "StartLine": 1901,
+              "EndLine": 1906
             }
           ],
           "AnalyzedBy": "npm"
@@ -6974,7 +7270,7 @@
           "Name": "clsx",
           "Identifier": {
             "PURL": "pkg:npm/clsx@2.1.1",
-            "UID": "679335f7060a961b"
+            "UID": "208183a23cdd761c"
           },
           "Version": "2.1.1",
           "Licenses": [
@@ -6984,8 +7280,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2431,
-              "EndLine": 2439
+              "StartLine": 2545,
+              "EndLine": 2553
             }
           ],
           "AnalyzedBy": "npm"
@@ -6995,7 +7291,7 @@
           "Name": "cookie",
           "Identifier": {
             "PURL": "pkg:npm/cookie@1.1.1",
-            "UID": "369592d4593aa029"
+            "UID": "33e5d86a4567ea80"
           },
           "Version": "1.1.1",
           "Licenses": [
@@ -7005,8 +7301,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2467,
-              "EndLine": 2479
+              "StartLine": 2581,
+              "EndLine": 2593
             }
           ],
           "AnalyzedBy": "npm"
@@ -7016,7 +7312,7 @@
           "Name": "csstype",
           "Identifier": {
             "PURL": "pkg:npm/csstype@3.2.4",
-            "UID": "42309aa6d5620a2"
+            "UID": "661748d7e578a7ad"
           },
           "Version": "3.2.4",
           "Licenses": [
@@ -7026,8 +7322,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2516,
-              "EndLine": 2522
+              "StartLine": 2630,
+              "EndLine": 2636
             }
           ],
           "AnalyzedBy": "npm"
@@ -7037,7 +7333,7 @@
           "Name": "d3-array",
           "Identifier": {
             "PURL": "pkg:npm/d3-array@3.2.5",
-            "UID": "7dd1f59150f7a7a3"
+            "UID": "71fb3bede5992b36"
           },
           "Version": "3.2.5",
           "Licenses": [
@@ -7050,8 +7346,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2523,
-              "EndLine": 2534
+              "StartLine": 2637,
+              "EndLine": 2648
             }
           ],
           "AnalyzedBy": "npm"
@@ -7061,7 +7357,7 @@
           "Name": "d3-color",
           "Identifier": {
             "PURL": "pkg:npm/d3-color@3.1.1",
-            "UID": "454b84e17f483bd7"
+            "UID": "21398f39460ea64b"
           },
           "Version": "3.1.1",
           "Licenses": [
@@ -7071,8 +7367,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2535,
-              "EndLine": 2543
+              "StartLine": 2649,
+              "EndLine": 2657
             }
           ],
           "AnalyzedBy": "npm"
@@ -7082,7 +7378,7 @@
           "Name": "d3-ease",
           "Identifier": {
             "PURL": "pkg:npm/d3-ease@3.0.2",
-            "UID": "575b198b642081d0"
+            "UID": "aa49b85e404d9cf0"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -7092,8 +7388,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2544,
-              "EndLine": 2552
+              "StartLine": 2658,
+              "EndLine": 2666
             }
           ],
           "AnalyzedBy": "npm"
@@ -7103,7 +7399,7 @@
           "Name": "d3-format",
           "Identifier": {
             "PURL": "pkg:npm/d3-format@3.1.3",
-            "UID": "8ef64bbba51405a4"
+            "UID": "d779dac86202f61f"
           },
           "Version": "3.1.3",
           "Licenses": [
@@ -7113,8 +7409,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2553,
-              "EndLine": 2561
+              "StartLine": 2667,
+              "EndLine": 2675
             }
           ],
           "AnalyzedBy": "npm"
@@ -7124,7 +7420,7 @@
           "Name": "d3-interpolate",
           "Identifier": {
             "PURL": "pkg:npm/d3-interpolate@3.0.2",
-            "UID": "c042ccd8fc1113bf"
+            "UID": "ecca00c252d97305"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -7137,8 +7433,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2562,
-              "EndLine": 2573
+              "StartLine": 2676,
+              "EndLine": 2687
             }
           ],
           "AnalyzedBy": "npm"
@@ -7148,7 +7444,7 @@
           "Name": "d3-path",
           "Identifier": {
             "PURL": "pkg:npm/d3-path@3.1.1",
-            "UID": "d2606b3b26e9fcab"
+            "UID": "866ed21e8119b60d"
           },
           "Version": "3.1.1",
           "Licenses": [
@@ -7158,8 +7454,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2574,
-              "EndLine": 2582
+              "StartLine": 2688,
+              "EndLine": 2696
             }
           ],
           "AnalyzedBy": "npm"
@@ -7169,7 +7465,7 @@
           "Name": "d3-scale",
           "Identifier": {
             "PURL": "pkg:npm/d3-scale@4.0.3",
-            "UID": "a6b82bd57b4818fe"
+            "UID": "4e27e797b29e4023"
           },
           "Version": "4.0.3",
           "Licenses": [
@@ -7186,8 +7482,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2583,
-              "EndLine": 2598
+              "StartLine": 2697,
+              "EndLine": 2712
             }
           ],
           "AnalyzedBy": "npm"
@@ -7197,7 +7493,7 @@
           "Name": "d3-shape",
           "Identifier": {
             "PURL": "pkg:npm/d3-shape@3.2.1",
-            "UID": "f3a975e11f438f54"
+            "UID": "60ceb888585a5356"
           },
           "Version": "3.2.1",
           "Licenses": [
@@ -7210,8 +7506,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2599,
-              "EndLine": 2610
+              "StartLine": 2713,
+              "EndLine": 2724
             }
           ],
           "AnalyzedBy": "npm"
@@ -7221,7 +7517,7 @@
           "Name": "d3-time",
           "Identifier": {
             "PURL": "pkg:npm/d3-time@3.1.1",
-            "UID": "1bd0b26fb5101a81"
+            "UID": "d73cc1a072e4194a"
           },
           "Version": "3.1.1",
           "Licenses": [
@@ -7234,8 +7530,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2611,
-              "EndLine": 2622
+              "StartLine": 2725,
+              "EndLine": 2736
             }
           ],
           "AnalyzedBy": "npm"
@@ -7245,7 +7541,7 @@
           "Name": "d3-time-format",
           "Identifier": {
             "PURL": "pkg:npm/d3-time-format@4.1.1",
-            "UID": "ba8681deac27dce"
+            "UID": "d1ba3abd89d1277e"
           },
           "Version": "4.1.1",
           "Licenses": [
@@ -7258,8 +7554,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2623,
-              "EndLine": 2634
+              "StartLine": 2737,
+              "EndLine": 2748
             }
           ],
           "AnalyzedBy": "npm"
@@ -7269,7 +7565,7 @@
           "Name": "d3-timer",
           "Identifier": {
             "PURL": "pkg:npm/d3-timer@3.0.2",
-            "UID": "ff720b06725c1819"
+            "UID": "136f8f2812e34784"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -7279,8 +7575,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2635,
-              "EndLine": 2643
+              "StartLine": 2749,
+              "EndLine": 2757
             }
           ],
           "AnalyzedBy": "npm"
@@ -7290,7 +7586,7 @@
           "Name": "decimal.js-light",
           "Identifier": {
             "PURL": "pkg:npm/decimal.js-light@2.5.1",
-            "UID": "e11c860f9453bce2"
+            "UID": "c5f022d722f97af2"
           },
           "Version": "2.5.1",
           "Licenses": [
@@ -7300,8 +7596,29 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2683,
-              "EndLine": 2688
+              "StartLine": 2797,
+              "EndLine": 2802
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "earcut@3.2.4",
+          "Name": "earcut",
+          "Identifier": {
+            "PURL": "pkg:npm/earcut@3.2.4",
+            "UID": "53641b1782bac3c1"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2838,
+              "EndLine": 2843
             }
           ],
           "AnalyzedBy": "npm"
@@ -7311,7 +7628,7 @@
           "Name": "es-toolkit",
           "Identifier": {
             "PURL": "pkg:npm/es-toolkit@1.53.2",
-            "UID": "2767348c33e42ff7"
+            "UID": "65962adb19298f49"
           },
           "Version": "1.53.2",
           "Licenses": [
@@ -7321,8 +7638,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2765,
-              "EndLine": 2776
+              "StartLine": 2885,
+              "EndLine": 2896
             }
           ],
           "AnalyzedBy": "npm"
@@ -7332,7 +7649,7 @@
           "Name": "eventemitter3",
           "Identifier": {
             "PURL": "pkg:npm/eventemitter3@5.0.4",
-            "UID": "491d6f20837aaad8"
+            "UID": "940ce8066f447bf6"
           },
           "Version": "5.0.4",
           "Licenses": [
@@ -7342,8 +7659,50 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2985,
-              "EndLine": 2990
+              "StartLine": 3105,
+              "EndLine": 3110
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "fflate@0.8.3",
+          "Name": "fflate",
+          "Identifier": {
+            "PURL": "pkg:npm/fflate@0.8.3",
+            "UID": "1789b634f3f51df8"
+          },
+          "Version": "0.8.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3160,
+              "EndLine": 3165
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "gl-matrix@3.4.4",
+          "Name": "gl-matrix",
+          "Identifier": {
+            "PURL": "pkg:npm/gl-matrix@3.4.4",
+            "UID": "3bc783d17b7868e4"
+          },
+          "Version": "3.4.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3237,
+              "EndLine": 3242
             }
           ],
           "AnalyzedBy": "npm"
@@ -7353,7 +7712,7 @@
           "Name": "html-parse-stringify",
           "Identifier": {
             "PURL": "pkg:npm/html-parse-stringify@4.0.1",
-            "UID": "b4f44cb6a4a15f0f"
+            "UID": "39acfe67673d5220"
           },
           "Version": "4.0.1",
           "Licenses": [
@@ -7363,8 +7722,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 3191,
-              "EndLine": 3199
+              "StartLine": 3323,
+              "EndLine": 3331
             }
           ],
           "AnalyzedBy": "npm"
@@ -7374,7 +7733,7 @@
           "Name": "immer",
           "Identifier": {
             "PURL": "pkg:npm/immer@11.2.10",
-            "UID": "aae8f696d65dfa11"
+            "UID": "25d7fc4ce06aa624"
           },
           "Version": "11.2.10",
           "Licenses": [
@@ -7384,8 +7743,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 3282,
-              "EndLine": 3291
+              "StartLine": 3414,
+              "EndLine": 3423
             }
           ],
           "AnalyzedBy": "npm"
@@ -7395,7 +7754,7 @@
           "Name": "internmap",
           "Identifier": {
             "PURL": "pkg:npm/internmap@2.0.3",
-            "UID": "de9528a1926d4792"
+            "UID": "b9c0b9e4b9491dbf"
           },
           "Version": "2.0.3",
           "Licenses": [
@@ -7405,8 +7764,203 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 3312,
-              "EndLine": 3320
+              "StartLine": 3444,
+              "EndLine": 3452
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "json-stringify-pretty-compact@4.0.0",
+          "Name": "json-stringify-pretty-compact",
+          "Identifier": {
+            "PURL": "pkg:npm/json-stringify-pretty-compact@4.0.0",
+            "UID": "cbcce1d3e4ca59c4"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3574,
+              "EndLine": 3579
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "kdbush@4.1.0",
+          "Name": "kdbush",
+          "Identifier": {
+            "PURL": "pkg:npm/kdbush@4.1.0",
+            "UID": "8033f41f22478fc4"
+          },
+          "Version": "4.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3593,
+              "EndLine": 3598
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "minimist@1.2.8",
+          "Name": "minimist",
+          "Identifier": {
+            "PURL": "pkg:npm/minimist@1.2.8",
+            "UID": "e328212640c0d52f"
+          },
+          "Version": "1.2.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4023,
+              "EndLine": 4031
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "murmurhash-js@1.0.0",
+          "Name": "murmurhash-js",
+          "Identifier": {
+            "PURL": "pkg:npm/murmurhash-js@1.0.0",
+            "UID": "5cd1c334a864c5f8"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4039,
+              "EndLine": 4044
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pbf@4.0.2",
+          "Name": "pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/pbf@4.0.2",
+            "UID": "62ab2cda900241a5"
+          },
+          "Version": "4.0.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "resolve-protobuf-schema@2.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4210,
+              "EndLine": 4221
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pbf@5.2.1",
+          "Name": "pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/pbf@5.2.1",
+            "UID": "7a34d31062bbe6c3"
+          },
+          "Version": "5.2.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "protocol-buffers-schema@3.6.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 887,
+              "EndLine": 898
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "potpack@2.1.0",
+          "Name": "potpack",
+          "Identifier": {
+            "PURL": "pkg:npm/potpack@2.1.0",
+            "UID": "ad3a14a24ba687e6"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4280,
+              "EndLine": 4285
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "protocol-buffers-schema@3.6.1",
+          "Name": "protocol-buffers-schema",
+          "Identifier": {
+            "PURL": "pkg:npm/protocol-buffers-schema@3.6.1",
+            "UID": "9627a7a3086ae099"
+          },
+          "Version": "3.6.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4334,
+              "EndLine": 4339
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "quickselect@3.0.0",
+          "Name": "quickselect",
+          "Identifier": {
+            "PURL": "pkg:npm/quickselect@3.0.0",
+            "UID": "95247f395488b1de"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4370,
+              "EndLine": 4375
             }
           ],
           "AnalyzedBy": "npm"
@@ -7416,7 +7970,7 @@
           "Name": "react-is",
           "Identifier": {
             "PURL": "pkg:npm/react-is@19.3.1",
-            "UID": "ecdbdfb6a49ee50d"
+            "UID": "96676e7a45cedda"
           },
           "Version": "19.3.1",
           "Licenses": [
@@ -7426,8 +7980,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4219,
-              "EndLine": 4225
+              "StartLine": 4445,
+              "EndLine": 4451
             }
           ],
           "AnalyzedBy": "npm"
@@ -7437,7 +7991,7 @@
           "Name": "react-redux",
           "Identifier": {
             "PURL": "pkg:npm/react-redux@9.3.1",
-            "UID": "5359de6b0aa21e61"
+            "UID": "f23074b9cac48814"
           },
           "Version": "9.3.1",
           "Licenses": [
@@ -7454,8 +8008,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4226,
-              "EndLine": 4248
+              "StartLine": 4452,
+              "EndLine": 4474
             }
           ],
           "AnalyzedBy": "npm"
@@ -7465,7 +8019,7 @@
           "Name": "react-router",
           "Identifier": {
             "PURL": "pkg:npm/react-router@7.18.7",
-            "UID": "6c966f61732b91e7"
+            "UID": "5e2d7e150d90c838"
           },
           "Version": "7.18.7",
           "Licenses": [
@@ -7482,8 +8036,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4249,
-              "EndLine": 4274
+              "StartLine": 4475,
+              "EndLine": 4500
             }
           ],
           "AnalyzedBy": "npm"
@@ -7493,7 +8047,7 @@
           "Name": "redux",
           "Identifier": {
             "PURL": "pkg:npm/redux@5.0.1",
-            "UID": "3ed209265567ea2d"
+            "UID": "2a25ee652d085407"
           },
           "Version": "5.0.1",
           "Licenses": [
@@ -7503,8 +8057,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4341,
-              "EndLine": 4346
+              "StartLine": 4567,
+              "EndLine": 4572
             }
           ],
           "AnalyzedBy": "npm"
@@ -7514,7 +8068,7 @@
           "Name": "redux-thunk",
           "Identifier": {
             "PURL": "pkg:npm/redux-thunk@3.1.0",
-            "UID": "b445118ed050c6e8"
+            "UID": "545c09278f3a967e"
           },
           "Version": "3.1.0",
           "Licenses": [
@@ -7527,8 +8081,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4347,
-              "EndLine": 4355
+              "StartLine": 4573,
+              "EndLine": 4581
             }
           ],
           "AnalyzedBy": "npm"
@@ -7538,7 +8092,7 @@
           "Name": "reselect",
           "Identifier": {
             "PURL": "pkg:npm/reselect@5.2.0",
-            "UID": "35bb50af14efe813"
+            "UID": "d590fbc2ff6102bd"
           },
           "Version": "5.2.0",
           "Licenses": [
@@ -7548,8 +8102,32 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4356,
-              "EndLine": 4361
+              "StartLine": 4582,
+              "EndLine": 4587
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "resolve-protobuf-schema@2.1.0",
+          "Name": "resolve-protobuf-schema",
+          "Identifier": {
+            "PURL": "pkg:npm/resolve-protobuf-schema@2.1.0",
+            "UID": "d181088af7995c84"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "protocol-buffers-schema@3.6.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4588,
+              "EndLine": 4596
             }
           ],
           "AnalyzedBy": "npm"
@@ -7559,7 +8137,7 @@
           "Name": "scheduler",
           "Identifier": {
             "PURL": "pkg:npm/scheduler@0.28.0",
-            "UID": "3dfd546eb9a41f28"
+            "UID": "638b91e9e1629023"
           },
           "Version": "0.28.0",
           "Licenses": [
@@ -7569,8 +8147,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4424,
-              "EndLine": 4429
+              "StartLine": 4659,
+              "EndLine": 4664
             }
           ],
           "AnalyzedBy": "npm"
@@ -7580,7 +8158,7 @@
           "Name": "set-cookie-parser",
           "Identifier": {
             "PURL": "pkg:npm/set-cookie-parser@2.7.3",
-            "UID": "16d86b1cc82be7a3"
+            "UID": "15274214bc5d331c"
           },
           "Version": "2.7.3",
           "Licenses": [
@@ -7590,8 +8168,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4440,
-              "EndLine": 4445
+              "StartLine": 4675,
+              "EndLine": 4680
             }
           ],
           "AnalyzedBy": "npm"
@@ -7601,7 +8179,7 @@
           "Name": "tiny-invariant",
           "Identifier": {
             "PURL": "pkg:npm/tiny-invariant@1.3.3",
-            "UID": "acb274fb612bbc41"
+            "UID": "8d428a8adadbe411"
           },
           "Version": "1.3.3",
           "Licenses": [
@@ -7611,8 +8189,29 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 4554,
-              "EndLine": 4559
+              "StartLine": 4789,
+              "EndLine": 4794
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tinyqueue@3.0.0",
+          "Name": "tinyqueue",
+          "Identifier": {
+            "PURL": "pkg:npm/tinyqueue@3.0.0",
+            "UID": "771bb5bb79beecd"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4829,
+              "EndLine": 4834
             }
           ],
           "AnalyzedBy": "npm"
@@ -7622,7 +8221,7 @@
           "Name": "use-sync-external-store",
           "Identifier": {
             "PURL": "pkg:npm/use-sync-external-store@1.7.0",
-            "UID": "2a5528eeb811018c"
+            "UID": "a377fb6dbda01d71"
           },
           "Version": "1.7.0",
           "Licenses": [
@@ -7635,8 +8234,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4763,
-              "EndLine": 4771
+              "StartLine": 5004,
+              "EndLine": 5012
             }
           ],
           "AnalyzedBy": "npm"
@@ -7646,7 +8245,7 @@
           "Name": "victory-vendor",
           "Identifier": {
             "PURL": "pkg:npm/victory-vendor@37.4.1",
-            "UID": "fe9f5d16a41ff530"
+            "UID": "fbd548c480d36b86"
           },
           "Version": "37.4.1",
           "Licenses": [
@@ -7672,8 +8271,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 4772,
-              "EndLine": 4793
+              "StartLine": 5013,
+              "EndLine": 5034
             }
           ],
           "AnalyzedBy": "npm"
@@ -7690,18 +8289,18 @@
           "Name": "dio",
           "Identifier": {
             "PURL": "pkg:pub/dio@5.11.1",
-            "UID": "b4a156c90a618033"
+            "UID": "7bf535b3d1ef4a8d"
           },
           "Version": "5.11.1",
           "Relationship": "direct",
           "DependsOn": [
+            "async@2.13.1",
+            "collection@1.19.1",
+            "http_parser@4.1.2",
             "meta@1.17.0",
             "mime@2.1.0",
             "path@1.9.1",
-            "dio_web_adapter@2.2.2",
-            "async@2.13.1",
-            "collection@1.19.1",
-            "http_parser@4.1.2"
+            "dio_web_adapter@2.2.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7746,16 +8345,16 @@
           "Name": "flutter_riverpod",
           "Identifier": {
             "PURL": "pkg:pub/flutter_riverpod@2.6.1",
-            "UID": "72400aac93f39a9f"
+            "UID": "6e84a7229e5c24c7"
           },
           "Version": "2.6.1",
           "Relationship": "direct",
           "DependsOn": [
-            "riverpod@2.6.1",
-            "state_notifier@1.0.0",
             "collection@1.19.1",
             "flutter@0.0.0",
-            "meta@1.17.0"
+            "meta@1.17.0",
+            "riverpod@2.6.1",
+            "state_notifier@1.0.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7764,18 +8363,18 @@
           "Name": "flutter_secure_storage",
           "Identifier": {
             "PURL": "pkg:pub/flutter_secure_storage@9.2.4",
-            "UID": "798804ae07c28ba0"
+            "UID": "fae266ddac0ff7fd"
           },
           "Version": "9.2.4",
           "Relationship": "direct",
           "DependsOn": [
+            "flutter@0.0.0",
             "flutter_secure_storage_linux@1.2.3",
             "flutter_secure_storage_macos@3.1.3",
             "flutter_secure_storage_platform_interface@1.1.2",
             "flutter_secure_storage_web@1.2.1",
             "flutter_secure_storage_windows@3.1.2",
-            "meta@1.17.0",
-            "flutter@0.0.0"
+            "meta@1.17.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7795,16 +8394,16 @@
           "Name": "go_router",
           "Identifier": {
             "PURL": "pkg:pub/go_router@14.8.1",
-            "UID": "e62c807acc13ce9c"
+            "UID": "fc2ca5346a9e1282"
           },
           "Version": "14.8.1",
           "Relationship": "direct",
           "DependsOn": [
-            "collection@1.19.1",
-            "flutter@0.0.0",
             "flutter_web_plugins@0.0.0",
             "logging@1.3.0",
-            "meta@1.17.0"
+            "meta@1.17.0",
+            "collection@1.19.1",
+            "flutter@0.0.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7813,14 +8412,14 @@
           "Name": "intl",
           "Identifier": {
             "PURL": "pkg:pub/intl@0.20.2",
-            "UID": "cf896714ec656258"
+            "UID": "63ae8cf287e09edb"
           },
           "Version": "0.20.2",
           "Relationship": "direct",
           "DependsOn": [
-            "clock@1.1.2",
             "meta@1.17.0",
-            "path@1.9.1"
+            "path@1.9.1",
+            "clock@1.1.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7937,16 +8536,16 @@
           "Name": "dio_web_adapter",
           "Identifier": {
             "PURL": "pkg:pub/dio_web_adapter@2.2.2",
-            "UID": "d8d116be70c5efd8"
+            "UID": "aab9cdf4b038352b"
           },
           "Version": "2.2.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "dio@5.11.1",
-            "http_parser@4.1.2",
             "meta@1.17.0",
-            "web@1.1.1"
+            "web@1.1.1",
+            "dio@5.11.1",
+            "http_parser@4.1.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -7999,14 +8598,14 @@
           "Name": "flutter_secure_storage_macos",
           "Identifier": {
             "PURL": "pkg:pub/flutter_secure_storage_macos@3.1.3",
-            "UID": "5eba20c0ddc4943c"
+            "UID": "3fc8457fc024cb25"
           },
           "Version": "3.1.3",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "flutter_secure_storage_platform_interface@1.1.2",
-            "flutter@0.0.0"
+            "flutter@0.0.0",
+            "flutter_secure_storage_platform_interface@1.1.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8049,18 +8648,18 @@
           "Name": "flutter_secure_storage_windows",
           "Identifier": {
             "PURL": "pkg:pub/flutter_secure_storage_windows@3.1.2",
-            "UID": "39062e74dd8b361a"
+            "UID": "d9e6b4d63c504cab"
           },
           "Version": "3.1.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "ffi@2.2.0",
-            "flutter@0.0.0",
-            "flutter_secure_storage_platform_interface@1.1.2",
             "path@1.9.1",
             "path_provider@2.1.6",
-            "win32@5.15.0"
+            "win32@5.15.0",
+            "ffi@2.2.0",
+            "flutter@0.0.0",
+            "flutter_secure_storage_platform_interface@1.1.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8102,16 +8701,16 @@
           "Name": "http_parser",
           "Identifier": {
             "PURL": "pkg:pub/http_parser@4.1.2",
-            "UID": "fd2df78fc42a931f"
+            "UID": "8c150fc561b3aa98"
           },
           "Version": "4.1.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "source_span@1.10.2",
             "string_scanner@1.4.1",
             "typed_data@1.4.0",
-            "collection@1.19.1",
-            "source_span@1.10.2"
+            "collection@1.19.1"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8120,20 +8719,20 @@
           "Name": "jni",
           "Identifier": {
             "PURL": "pkg:pub/jni@1.2.1",
-            "UID": "e931adf9c62247f2"
+            "UID": "f72c64240ab997a9"
           },
           "Version": "1.2.1",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "collection@1.19.1",
-            "ffi@2.2.0",
-            "jni_util@1.0.0",
-            "meta@1.17.0",
             "package_config@2.2.0",
             "path@1.9.1",
             "plugin_platform_interface@2.1.8",
-            "args@2.7.0"
+            "args@2.7.0",
+            "collection@1.19.1",
+            "ffi@2.2.0",
+            "jni_util@1.0.0",
+            "meta@1.17.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8188,17 +8787,17 @@
           "Name": "leak_tracker",
           "Identifier": {
             "PURL": "pkg:pub/leak_tracker@11.0.2",
-            "UID": "3f756c4acdd67847"
+            "UID": "a7e7bc63bed5584f"
           },
           "Version": "11.0.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "clock@1.1.2",
             "collection@1.19.1",
             "meta@1.17.0",
             "path@1.9.1",
-            "vm_service@15.4.0"
+            "vm_service@15.4.0",
+            "clock@1.1.2"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8207,17 +8806,17 @@
           "Name": "leak_tracker_flutter_testing",
           "Identifier": {
             "PURL": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
-            "UID": "b76cc9270a05abfe"
+            "UID": "b0a6a956a7965a62"
           },
           "Version": "3.0.10",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "meta@1.17.0",
             "flutter@0.0.0",
             "leak_tracker@11.0.2",
             "leak_tracker_testing@3.0.2",
-            "matcher@0.12.17",
-            "meta@1.17.0"
+            "matcher@0.12.17"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8226,15 +8825,15 @@
           "Name": "leak_tracker_testing",
           "Identifier": {
             "PURL": "pkg:pub/leak_tracker_testing@3.0.2",
-            "UID": "e5a1fcdbddc7d8c8"
+            "UID": "7bbf0175a3e0d84f"
           },
           "Version": "3.0.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "meta@1.17.0",
             "leak_tracker@11.0.2",
-            "matcher@0.12.17"
+            "matcher@0.12.17",
+            "meta@1.17.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8267,17 +8866,17 @@
           "Name": "matcher",
           "Identifier": {
             "PURL": "pkg:pub/matcher@0.12.17",
-            "UID": "17d6222c19ac368d"
+            "UID": "800442926433cc71"
           },
           "Version": "0.12.17",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "async@2.13.1",
             "meta@1.17.0",
             "stack_trace@1.12.1",
             "term_glyph@1.2.2",
-            "test_api@0.7.7"
+            "test_api@0.7.7",
+            "async@2.13.1"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8325,19 +8924,19 @@
           "Name": "objective_c",
           "Identifier": {
             "PURL": "pkg:pub/objective_c@9.5.0",
-            "UID": "38e48dadfb3c9dc1"
+            "UID": "dc50d435394b21d6"
           },
           "Version": "9.5.0",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "hooks@2.0.2",
             "logging@1.3.0",
             "meta@1.17.0",
             "pub_semver@2.2.1",
             "code_assets@1.2.1",
             "collection@1.19.1",
-            "ffi@2.2.0",
-            "hooks@2.0.2"
+            "ffi@2.2.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8373,18 +8972,18 @@
           "Name": "path_provider",
           "Identifier": {
             "PURL": "pkg:pub/path_provider@2.1.6",
-            "UID": "49b6428791211ded"
+            "UID": "3626e5ae21dae7ca"
           },
           "Version": "2.1.6",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "path_provider_linux@2.2.2",
-            "path_provider_platform_interface@2.1.3",
-            "path_provider_windows@2.3.0",
             "flutter@0.0.0",
             "path_provider_android@2.3.1",
-            "path_provider_foundation@2.6.0"
+            "path_provider_foundation@2.6.0",
+            "path_provider_linux@2.2.2",
+            "path_provider_platform_interface@2.1.3",
+            "path_provider_windows@2.3.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8393,16 +8992,16 @@
           "Name": "path_provider_android",
           "Identifier": {
             "PURL": "pkg:pub/path_provider_android@2.3.1",
-            "UID": "1ae79b1194876c41"
+            "UID": "2c5ec7db39a57367"
           },
           "Version": "2.3.1",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "path_provider_platform_interface@2.1.3",
             "flutter@0.0.0",
             "jni@1.2.1",
-            "jni_flutter@1.1.0",
-            "path_provider_platform_interface@2.1.3"
+            "jni_flutter@1.1.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8411,16 +9010,16 @@
           "Name": "path_provider_foundation",
           "Identifier": {
             "PURL": "pkg:pub/path_provider_foundation@2.6.0",
-            "UID": "e4a3caf65c7edbc3"
+            "UID": "5d2d8542a38d0f15"
           },
           "Version": "2.6.0",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "objective_c@9.5.0",
             "path_provider_platform_interface@2.1.3",
             "ffi@2.2.0",
-            "flutter@0.0.0",
-            "objective_c@9.5.0"
+            "flutter@0.0.0"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8429,17 +9028,17 @@
           "Name": "path_provider_linux",
           "Identifier": {
             "PURL": "pkg:pub/path_provider_linux@2.2.2",
-            "UID": "612502fc1ae44cbe"
+            "UID": "d698de08df479fce"
           },
           "Version": "2.2.2",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "path_provider_platform_interface@2.1.3",
+            "xdg_directories@1.1.0",
             "ffi@2.2.0",
             "flutter@0.0.0",
-            "path@1.9.1",
-            "path_provider_platform_interface@2.1.3",
-            "xdg_directories@1.1.0"
+            "path@1.9.1"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8448,15 +9047,15 @@
           "Name": "path_provider_platform_interface",
           "Identifier": {
             "PURL": "pkg:pub/path_provider_platform_interface@2.1.3",
-            "UID": "5e412aa3f743bb6c"
+            "UID": "d34648c1904c00e9"
           },
           "Version": "2.1.3",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
+            "plugin_platform_interface@2.1.8",
             "flutter@0.0.0",
-            "platform@3.1.6",
-            "plugin_platform_interface@2.1.8"
+            "platform@3.1.6"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8465,16 +9064,16 @@
           "Name": "path_provider_windows",
           "Identifier": {
             "PURL": "pkg:pub/path_provider_windows@2.3.0",
-            "UID": "5052433fef69ff4"
+            "UID": "4e18162e96d31771"
           },
           "Version": "2.3.0",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "flutter@0.0.0",
-            "path@1.9.1",
             "path_provider_platform_interface@2.1.3",
-            "ffi@2.2.0"
+            "ffi@2.2.0",
+            "flutter@0.0.0",
+            "path@1.9.1"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8525,15 +9124,15 @@
           "Name": "record_use",
           "Identifier": {
             "PURL": "pkg:pub/record_use@0.6.0",
-            "UID": "84389703a8da93c2"
+            "UID": "72b0d9e6ff37c200"
           },
           "Version": "0.6.0",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "collection@1.19.1",
             "meta@1.17.0",
-            "pub_semver@2.2.1"
+            "pub_semver@2.2.1",
+            "collection@1.19.1"
           ],
           "AnalyzedBy": "pubspec-lock"
         },
@@ -8661,19 +9260,19 @@
           "Name": "test_api",
           "Identifier": {
             "PURL": "pkg:pub/test_api@0.7.7",
-            "UID": "d6a90852234f0388"
+            "UID": "16220f6db5b4f87"
           },
           "Version": "0.7.7",
           "Indirect": true,
           "Relationship": "indirect",
           "DependsOn": [
-            "async@2.13.1",
-            "meta@1.17.0",
-            "source_span@1.10.2",
+            "collection@1.19.1",
             "string_scanner@1.4.1",
             "term_glyph@1.2.2",
+            "async@2.13.1",
             "boolean_selector@2.1.2",
-            "collection@1.19.1",
+            "meta@1.17.0",
+            "source_span@1.10.2",
             "stack_trace@1.12.1",
             "stream_channel@2.1.4"
           ],
