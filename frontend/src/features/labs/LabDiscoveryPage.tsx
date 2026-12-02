@@ -1,30 +1,22 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Clock, Compass, ExternalLink, MapPin, Navigation, Search, Truck } from 'lucide-react';
+import { Clock, Compass, ExternalLink, MapPin, Navigation, Route, Search, Truck } from 'lucide-react';
 import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { formatCurrencyVnd } from '../../utils/format';
 import { StatusBadge } from '../../components/shared/StatusBadge';
 import type { FilmLab } from '../../types/domain';
+import {
+  CITY_REFERENCE_CENTERS,
+  computeHaversineKm,
+  fetchConfiguredRoutePreview,
+  isValidWgs84Coord,
+  type RoutePreviewResult,
+} from './geoUtils';
 
 const LabMapPanel = lazy(() => import('./LabMapPanel'));
 
-const CITY_CENTERS: Record<string, { lat: number; lng: number; zoom: number }> = {
-  'Ho Chi Minh City': { lat: 10.7829, lng: 106.7009, zoom: 12 },
-  Hanoi: { lat: 21.0339, lng: 105.852, zoom: 12 },
-  'Da Nang': { lat: 16.0678, lng: 108.2208, zoom: 12 },
-};
-
-function computeHaversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2));
-}
+type ReferenceOriginMode = 'none' | 'gps' | 'hcmc' | 'hanoi';
 
 export function LabDiscoveryPage() {
   const { t, i18n } = useTranslation(['labs', 'common', 'navigation']);
@@ -42,16 +34,18 @@ export function LabDiscoveryPage() {
   const [showMap, setShowMap] = useState(true);
   const [focusCoords, setFocusCoords] = useState<{ lat: number; lng: number; zoom: number }>(() => {
     const paramCity = searchParams.get('city') ?? '';
-    return CITY_CENTERS[paramCity] ?? CITY_CENTERS['Ho Chi Minh City'];
+    return CITY_REFERENCE_CENTERS[paramCity] ?? CITY_REFERENCE_CENTERS['Ho Chi Minh City'];
   });
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [geoStatus, setGeoStatus] = useState<'idle' | 'locating' | 'active' | 'denied'>('idle');
+  const [refMode, setRefMode] = useState<ReferenceOriginMode>('none');
+  const [routePreview, setRoutePreview] = useState<RoutePreviewResult | null>(null);
 
   useEffect(() => {
     const paramCity = searchParams.get('city');
-    if (paramCity && CITY_CENTERS[paramCity]) {
+    if (paramCity && CITY_REFERENCE_CENTERS[paramCity]) {
       setCity(paramCity);
-      setFocusCoords(CITY_CENTERS[paramCity]);
+      setFocusCoords(CITY_REFERENCE_CENTERS[paramCity]);
     }
     const paramSearch = searchParams.get('search');
     if (paramSearch) setSearch(paramSearch);
@@ -59,6 +53,33 @@ export function LabDiscoveryPage() {
 
   const approvedLabs = useMemo(() => labs.filter((l) => l.status === 'APPROVED'), [labs]);
   const cities = useMemo(() => Array.from(new Set(approvedLabs.map((l) => l.city))), [approvedLabs]);
+
+  const activeReference = useMemo(() => {
+    if (refMode === 'gps' && userCoords) {
+      return {
+        lat: userCoords.lat,
+        lng: userCoords.lng,
+        label: t('labs:map.referenceGps'),
+      };
+    }
+    if (refMode === 'hcmc') {
+      const c = CITY_REFERENCE_CENTERS['Ho Chi Minh City'];
+      return {
+        lat: c.lat,
+        lng: c.lng,
+        label: i18n.language === 'en' ? c.labelEn : c.labelVi,
+      };
+    }
+    if (refMode === 'hanoi') {
+      const c = CITY_REFERENCE_CENTERS.Hanoi;
+      return {
+        lat: c.lat,
+        lng: c.lng,
+        label: i18n.language === 'en' ? c.labelEn : c.labelVi,
+      };
+    }
+    return null;
+  }, [refMode, userCoords, t, i18n.language]);
 
   const handleUseMyLocation = () => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -69,10 +90,15 @@ export function LabDiscoveryPage() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        setUserCoords(coords);
-        setFocusCoords({ ...coords, zoom: 13 });
-        setSortBy('nearest');
-        setGeoStatus('active');
+        if (isValidWgs84Coord(coords.lat, coords.lng)) {
+          setUserCoords(coords);
+          setFocusCoords({ ...coords, zoom: 13.5 });
+          setRefMode('gps');
+          setSortBy('nearest');
+          setGeoStatus('active');
+        } else {
+          setGeoStatus('denied');
+        }
       },
       () => {
         setGeoStatus('denied');
@@ -83,20 +109,22 @@ export function LabDiscoveryPage() {
 
   const handleCityFocus = (targetCity: 'Ho Chi Minh City' | 'Hanoi') => {
     setCity(targetCity);
-    setFocusCoords(CITY_CENTERS[targetCity]);
+    setFocusCoords(CITY_REFERENCE_CENTERS[targetCity]);
   };
-
-  const referenceCoords = userCoords ?? { lat: focusCoords.lat, lng: focusCoords.lng };
 
   const filtered = useMemo<FilmLab[]>(() => {
     const maxRad = radiusKm ? Number(radiusKm) : null;
     const list = approvedLabs
       .map((lab) => {
         const distanceKm =
-          typeof lab.latitude === 'number' && typeof lab.longitude === 'number'
-            ? computeHaversineKm(referenceCoords.lat, referenceCoords.lng, lab.latitude, lab.longitude)
+          activeReference && isValidWgs84Coord(lab.latitude, lab.longitude)
+            ? computeHaversineKm(activeReference.lat, activeReference.lng, lab.latitude as number, lab.longitude as number)
             : null;
-        return { ...lab, distanceKm, distanceMode: 'STRAIGHT_LINE_HAVERSINE' as const };
+        return {
+          ...lab,
+          distanceKm,
+          distanceMode: activeReference ? ('STRAIGHT_LINE_HAVERSINE' as const) : undefined,
+        };
       })
       .filter((lab) => {
         if (search.trim()) {
@@ -118,7 +146,7 @@ export function LabDiscoveryPage() {
         return true;
       });
 
-    if (sortBy === 'nearest') {
+    if (sortBy === 'nearest' && activeReference) {
       list.sort((a, b) => (a.distanceKm ?? 99999) - (b.distanceKm ?? 99999));
     } else if (sortBy === 'turnaround') {
       list.sort((a, b) => a.avgTurnaroundHours - b.avgTurnaroundHours);
@@ -128,22 +156,46 @@ export function LabDiscoveryPage() {
       list.sort((a, b) => b.ratingAvg - a.ratingAvg || a.avgTurnaroundHours - b.avgTurnaroundHours);
     }
     return list;
-  }, [approvedLabs, search, city, format, process, pickupOnly, radiusKm, sortBy, referenceCoords.lat, referenceCoords.lng]);
+  }, [approvedLabs, search, city, format, process, pickupOnly, radiusKm, sortBy, activeReference]);
 
   const handleSelectLab = useCallback(
     (labId: string) => {
       setSelectedLabId(labId);
       const found = filtered.find((l) => l.id === labId);
-      if (found && typeof found.latitude === 'number' && typeof found.longitude === 'number') {
-        setFocusCoords({ lat: found.latitude, lng: found.longitude, zoom: 14 });
+      if (found && isValidWgs84Coord(found.latitude, found.longitude)) {
+        setFocusCoords({ lat: found.latitude as number, lng: found.longitude as number, zoom: 14.5 });
       }
     },
     [filtered],
   );
 
+  const selectedLab = useMemo(
+    () => filtered.find((l) => l.id === selectedLabId) ?? null,
+    [filtered, selectedLabId],
+  );
+
+  // Query configured self-hosted OSRM route ONLY when explicitly configured; never fabricates routes
+  useEffect(() => {
+    let cancelled = false;
+    if (!selectedLab || !isValidWgs84Coord(selectedLab.latitude, selectedLab.longitude)) {
+      setRoutePreview(null);
+      return undefined;
+    }
+    const origin = activeReference ? { lat: activeReference.lat, lng: activeReference.lng } : null;
+    fetchConfiguredRoutePreview(origin, {
+      lat: selectedLab.latitude as number,
+      lng: selectedLab.longitude as number,
+    }).then((res) => {
+      if (!cancelled) setRoutePreview(res);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedLab, activeReference]);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {/* Section Header + Sub-Nav Tabs (Exclusive Active State) */}
+      {/* Section Header + Sub-Nav Tabs */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
@@ -173,7 +225,7 @@ export function LabDiscoveryPage() {
         </nav>
       </div>
 
-      {/* Geo Focus Bar (HCMC, Hanoi, Opt-In Geolocation) */}
+      {/* Geo Focus Bar + Explicit Distance Reference Point */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
         <button
           type="button"
@@ -208,13 +260,32 @@ export function LabDiscoveryPage() {
           <Navigation size={14} />
           {geoStatus === 'locating' ? t('labs:map.locating') : t('labs:map.useMyLocation')}
         </button>
+
+        <select
+          className="fl-select"
+          aria-label={t('labs:map.referencePointLabel')}
+          value={refMode}
+          onChange={(e) => {
+            const next = e.target.value as ReferenceOriginMode;
+            setRefMode(next);
+            if (next === 'hcmc') setFocusCoords(CITY_REFERENCE_CENTERS['Ho Chi Minh City']);
+            if (next === 'hanoi') setFocusCoords(CITY_REFERENCE_CENTERS.Hanoi);
+          }}
+          style={{ width: 'auto', minWidth: '215px', padding: '0.35rem 0.7rem', fontSize: '0.8125rem' }}
+        >
+          <option value="none">{t('labs:map.referenceNone')}</option>
+          {userCoords && <option value="gps">{t('labs:map.referenceGps')}</option>}
+          <option value="hcmc">{t('labs:map.referenceHcmc')}</option>
+          <option value="hanoi">{t('labs:map.referenceHanoi')}</option>
+        </select>
+
         {geoStatus === 'active' && (
           <span style={{ fontSize: '0.8125rem', color: 'var(--fl-status-success)' }}>
             {t('labs:map.locationActive')}
           </span>
         )}
         {geoStatus === 'denied' && (
-          <span style={{ fontSize: '0.8125rem', color: 'var(--fl-status-warning)' }}>
+          <span data-testid="geo-denied-notice" style={{ fontSize: '0.8125rem', color: 'var(--fl-status-warning)' }}>
             {t('labs:map.locationDenied')}
           </span>
         )}
@@ -244,10 +315,15 @@ export function LabDiscoveryPage() {
           />
         </div>
 
-        <select className="fl-select" value={city} onChange={(e) => {
-          setCity(e.target.value);
-          if (CITY_CENTERS[e.target.value]) setFocusCoords(CITY_CENTERS[e.target.value]);
-        }} aria-label={t('labs:allCities')}>
+        <select
+          className="fl-select"
+          value={city}
+          onChange={(e) => {
+            setCity(e.target.value);
+            if (CITY_REFERENCE_CENTERS[e.target.value]) setFocusCoords(CITY_REFERENCE_CENTERS[e.target.value]);
+          }}
+          aria-label={t('labs:allCities')}
+        >
           <option value="">{t('labs:allCities')}</option>
           {cities.map((c) => (
             <option key={c} value={c}>{c}</option>
@@ -294,6 +370,47 @@ export function LabDiscoveryPage() {
         </label>
       </div>
 
+      {/* Selected Lab Honest Routing Notice */}
+      {selectedLab && (
+        <div
+          data-testid="lab-routing-status"
+          className="fl-card"
+          style={{
+            padding: '0.8rem 1rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.6rem',
+            fontSize: '0.8125rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--fl-text-secondary)' }}>
+            <Route size={15} style={{ color: 'var(--fl-brand-primary)', flexShrink: 0 }} aria-hidden="true" />
+            <span>
+              <strong>{selectedLab.name}:</strong>{' '}
+              {routePreview?.status === 'available'
+                ? t('labs:map.routeSummary', {
+                    km: routePreview.distanceKm,
+                    min: routePreview.durationMinutes ?? '—',
+                  })
+                : t('labs:map.routingUnavailable')}
+            </span>
+          </div>
+          {isValidWgs84Coord(selectedLab.latitude, selectedLab.longitude) && (
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${selectedLab.latitude},${selectedLab.longitude}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fl-btn-secondary"
+              style={{ fontSize: '0.75rem', padding: '0.3rem 0.7rem' }}
+            >
+              <ExternalLink size={12} aria-hidden="true" /> {t('labs:map.directions')}
+            </a>
+          )}
+        </div>
+      )}
+
       {/* Split Map + Synchronized Cards Layout */}
       <div className={showMap ? 'fl-split-map-layout' : ''}>
         {showMap && (
@@ -304,6 +421,7 @@ export function LabDiscoveryPage() {
               onSelectLab={handleSelectLab}
               focusCoords={focusCoords}
               userCoords={userCoords}
+              routePreview={routePreview}
             />
           </Suspense>
         )}
@@ -321,10 +439,9 @@ export function LabDiscoveryPage() {
                 const isDirectoryOnly = lab.directoryType === 'DIRECTORY_ONLY';
                 const prices = lab.services.map((s) => s.priceVnd);
                 const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
-                const mapsQuery =
-                  typeof lab.latitude === 'number' && typeof lab.longitude === 'number'
-                    ? `${lab.latitude},${lab.longitude}`
-                    : encodeURIComponent(`${lab.name}, ${lab.address}`);
+                const mapsQuery = isValidWgs84Coord(lab.latitude, lab.longitude)
+                  ? `${lab.latitude},${lab.longitude}`
+                  : encodeURIComponent(`${lab.name}, ${lab.address}`);
 
                 return (
                   <article
@@ -337,6 +454,7 @@ export function LabDiscoveryPage() {
                       flexDirection: 'column',
                       gap: '0.75rem',
                       borderColor: isSelected ? 'var(--fl-brand-primary)' : undefined,
+                      boxShadow: isSelected ? 'var(--fl-shadow-card-hover)' : undefined,
                       cursor: 'pointer',
                     }}
                   >
@@ -351,11 +469,21 @@ export function LabDiscoveryPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8125rem', color: 'var(--fl-text-muted)', marginTop: '4px' }}>
                           <MapPin size={13} /> {lab.city} • {lab.address}
                         </div>
-                        {typeof lab.distanceKm === 'number' && (
-                          <div style={{ fontSize: '0.75rem', color: 'var(--fl-brand-primary)', fontWeight: 600, marginTop: '3px' }}>
-                            {t('labs:map.distanceKm', { km: lab.distanceKm.toFixed(1) })}
-                          </div>
-                        )}
+                        <div
+                          style={{
+                            fontSize: '0.75rem',
+                            color: typeof lab.distanceKm === 'number' ? 'var(--fl-brand-primary)' : 'var(--fl-text-muted)',
+                            fontWeight: typeof lab.distanceKm === 'number' ? 600 : 400,
+                            marginTop: '3px',
+                          }}
+                        >
+                          {typeof lab.distanceKm === 'number' && activeReference
+                            ? t('labs:map.straightLineFromCity', {
+                                km: lab.distanceKm.toFixed(1),
+                                ref: activeReference.label,
+                              })
+                            : t('labs:map.distanceUnavailable')}
+                        </div>
                       </div>
                       <StatusBadge tone="success">★ {lab.ratingAvg.toFixed(2)}</StatusBadge>
                     </div>
