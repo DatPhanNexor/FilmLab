@@ -8,6 +8,7 @@ import {
   MiddlewareConsumer,
   Module,
   NestModule,
+  OnModuleDestroy,
   OnModuleInit,
   Post,
   Query,
@@ -20,7 +21,13 @@ import { DOMAIN_EVENTS, UserRole } from '@filmlab/contracts';
 import { JwtAuthGuard, Public, Roles, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 import { ConfigurableAiProvider, type AiProviderPort } from './providers/ai-provider';
 import { detectPromptInjection, RagPipeline } from './rag/rag.pipeline';
@@ -92,21 +99,74 @@ function cosineSimilarity(a: number[], b: number[]): number {
   return dot;
 }
 
+function computeLexicalOverlapRatio(query: string, documentText: string): number {
+  const tokenizeWords = (text: string) =>
+    text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 2);
+  const qTokens = Array.from(new Set(tokenizeWords(query)));
+  if (qTokens.length === 0) return 0;
+  const docTokens = new Set(tokenizeWords(documentText));
+  let matched = 0;
+  for (const qt of qTokens) {
+    if (docTokens.has(qt)) matched++;
+  }
+  return matched / qTokens.length;
+}
+
 const AI_PG_POOL = 'AI_PG_POOL';
 
 @Injectable()
-export class AiOrchestratorService implements OnModuleInit {
+export class AiOrchestratorService implements OnModuleInit, OnModuleDestroy {
   readonly provider: AiProviderPort = new ConfigurableAiProvider();
   readonly rag = new RagPipeline(this.provider);
   readonly recommender = new RecommendationEngine();
   readonly semanticSearch = new HybridSemanticSearch();
   readonly knowledgeGraph = new PhotographyKnowledgeGraph();
   readonly scanQuality = new ScanQualityAnalyzer();
+  private readonly memProcessed = new Set<string>();
 
   constructor(
     @Inject(AI_PG_POOL) private readonly pool: Pool | null,
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
   ) {}
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
+
+  private async hasProcessedEvent(eventId: string): Promise<boolean> {
+    if (this.pool) {
+      try {
+        const { rows } = await this.pool.query(
+          'SELECT event_id FROM ai.processed_events WHERE event_id = $1 LIMIT 1',
+          [eventId],
+        );
+        return rows.length > 0;
+      } catch {
+        // Fallback when 008 migration has not been applied yet in transient tests
+      }
+    }
+    return this.memProcessed.has(eventId);
+  }
+
+  private async markProcessedEvent(eventId: string, eventType: string, aggregateId: string): Promise<void> {
+    this.memProcessed.add(eventId);
+    if (this.pool) {
+      try {
+        await this.pool.query(
+          `INSERT INTO ai.processed_events (event_id, event_type, aggregate_id)
+           VALUES ($1, $2, $3) ON CONFLICT (event_id) DO NOTHING`,
+          [eventId, eventType, aggregateId],
+        );
+      } catch {
+        // Safe when 008 table is absent in isolated unit DBs
+      }
+    }
+  }
 
   async onModuleInit() {
     // Subscribe to Admin-approved Community knowledge articles for live Flow 6 RAG indexing
@@ -117,9 +177,12 @@ export class AiOrchestratorService implements OnModuleInit {
         category?: string;
         content?: string;
       }>(
-        'ai-service.community-kb-indexer',
+        'ai.community-kb-indexer',
         DOMAIN_EVENTS.COMMUNITY_KNOWLEDGE_PUBLISHED,
         async (event) => {
+          if (await this.hasProcessedEvent(event.eventId)) {
+            return;
+          }
           const p = event.payload;
           if (p?.sourceId && p?.title && p?.content) {
             await this.ingestKnowledge({
@@ -128,11 +191,12 @@ export class AiOrchestratorService implements OnModuleInit {
               category: String(p.category || 'TUTORIAL'),
               content: String(p.content),
             });
+            await this.markProcessedEvent(event.eventId, event.eventType, event.aggregateId);
           }
         },
       );
     } catch {
-      // Deferred when RabbitMQ is offline
+      // Deferred when Apache Kafka broker is offline
     }
 
     if (!this.pool) return;
@@ -172,6 +236,19 @@ export class AiOrchestratorService implements OnModuleInit {
               category: row.category,
               content: row.chunk_text,
             });
+          }
+        }
+        // Best-effort backfill of 768-dim pgvector embeddings for seeded chunks missing vectors
+        const { rows: unembeddedRows } = await this.pool.query(
+          'SELECT id, source_title, chunk_text FROM ai.knowledge_chunks WHERE embedding IS NULL LIMIT 25',
+        );
+        for (const row of unembeddedRows) {
+          const emb = await this.provider.generateEmbedding(`${row.source_title} ${row.chunk_text}`);
+          if (!emb.degraded && emb.dimension === 768) {
+            await this.pool.query(
+              'UPDATE ai.knowledge_chunks SET embedding = $2::vector WHERE id = $1',
+              [row.id, `[${emb.vector.join(',')}]`],
+            );
           }
         }
       }
@@ -238,9 +315,28 @@ export class AiOrchestratorService implements OnModuleInit {
     }
     const memRes = this.rag.ingestApprovedDocument(doc);
     if (this.pool) {
+      const existing = await this.pool.query(
+        'SELECT id FROM ai.knowledge_chunks WHERE source_id = $1 ORDER BY created_at DESC LIMIT 1',
+        [doc.sourceId],
+      );
       const fullText = `${doc.sourceTitle} ${doc.content}`;
       const embResult = await this.provider.generateEmbedding(fullText);
-      if (!embResult.degraded && embResult.dimension === 768) {
+      if (existing.rows[0]) {
+        const chunkId = existing.rows[0].id as string;
+        if (!embResult.degraded && embResult.dimension === 768) {
+          const vectorLiteral = `[${embResult.vector.join(',')}]`;
+          await this.pool.query(
+            `UPDATE ai.knowledge_chunks SET source_title = $2, category = $3, chunk_text = $4, embedding = $5::vector WHERE id = $1`,
+            [chunkId, doc.sourceTitle, doc.category, doc.content, vectorLiteral],
+          );
+        } else {
+          const vec = computeNormalizedEmbedding(fullText);
+          await this.pool.query(
+            `UPDATE ai.knowledge_chunks SET source_title = $2, category = $3, chunk_text = $4, embedding_vec = $5 WHERE id = $1`,
+            [chunkId, doc.sourceTitle, doc.category, doc.content, vec],
+          );
+        }
+      } else if (!embResult.degraded && embResult.dimension === 768) {
         const vectorLiteral = `[${embResult.vector.join(',')}]`;
         await this.pool.query(
           `INSERT INTO ai.knowledge_chunks (source_id, source_title, category, version, chunk_text, embedding_vec, embedding)
@@ -262,24 +358,32 @@ export class AiOrchestratorService implements OnModuleInit {
   async semanticSearchKnowledge(query: string, category?: string) {
     const cleanCategory = category?.trim().slice(0, 40) || null;
     if (this.pool) {
+      const qVec = computeNormalizedEmbedding(query);
       const qEmb = await this.provider.generateEmbedding(query);
       if (!qEmb.degraded && qEmb.dimension === 768) {
         const qVectorLiteral = `[${qEmb.vector.join(',')}]`;
         const { rows } = await this.pool.query(
-          `SELECT source_id, source_title, category, chunk_text,
-                  (1 - (embedding <=> $1::vector)) AS cosine_score
+          `SELECT source_id, source_title, category, chunk_text, embedding_vec,
+                  CASE WHEN embedding IS NOT NULL THEN (1 - (embedding <=> $1::vector)) ELSE NULL END AS cosine_score
            FROM ai.knowledge_chunks
-           WHERE embedding IS NOT NULL
-             AND ($2::text IS NULL OR category = $2)
-           ORDER BY embedding <=> $1::vector ASC
-           LIMIT 10`,
+           WHERE ($2::text IS NULL OR category = $2)
+           LIMIT 200`,
           [qVectorLiteral, cleanCategory],
         );
         if (rows.length > 0) {
-          const ranked768 = rows
+          let usedFallback64 = false;
+          const rankedHybrid = rows
             .map((r) => {
-              const vectorScore = Math.max(0, Number(r.cosine_score) || 0);
-              const lexicalBonus = String(r.chunk_text).toLowerCase().includes(query.toLowerCase()) ? 0.2 : 0;
+              let vectorScore: number;
+              if (r.cosine_score !== null && r.cosine_score !== undefined) {
+                vectorScore = Math.max(0, Number(r.cosine_score) || 0);
+              } else {
+                usedFallback64 = true;
+                const rawVec = Array.isArray(r.embedding_vec) ? (r.embedding_vec as number[]) : [];
+                const vec = rawVec.length === 64 ? rawVec : computeNormalizedEmbedding(`${r.source_title} ${r.chunk_text}`);
+                vectorScore = Math.max(0, cosineSimilarity(qVec, vec));
+              }
+              const lexicalBonus = computeLexicalOverlapRatio(query, `${r.source_title} ${r.chunk_text}`) * 0.25;
               return {
                 sourceId: r.source_id,
                 sourceTitle: r.source_title,
@@ -290,16 +394,18 @@ export class AiOrchestratorService implements OnModuleInit {
               };
             })
             .filter((x) => x.hybridScore > 0.05)
-            .sort((a, b) => b.hybridScore - a.hybridScore);
+            .sort((a, b) => b.hybridScore - a.hybridScore)
+            .slice(0, 10);
           return {
-            embeddingMode: `gemini-pgvector-768d (${qEmb.modelId})`,
+            embeddingMode: usedFallback64
+              ? `gemini-pgvector-768d+64d-hybrid (${qEmb.modelId})`
+              : `gemini-pgvector-768d (${qEmb.modelId})`,
             evaluationStatus: 'NOT_EVALUATED',
-            results: ranked768,
+            results: rankedHybrid,
           };
         }
       }
 
-      const qVec = computeNormalizedEmbedding(query);
       const { rows } = await this.pool.query(
         `SELECT * FROM ai.knowledge_chunks WHERE ($1::text IS NULL OR category = $1) LIMIT 200`,
         [cleanCategory],
@@ -308,9 +414,9 @@ export class AiOrchestratorService implements OnModuleInit {
         .map((r) => {
           const rawVec = Array.isArray(r.embedding_vec) ? (r.embedding_vec as number[]) : [];
           // Never compare 768-dim and 64-dim vectors together silently
-          const vec = rawVec.length === 64 ? rawVec : computeNormalizedEmbedding(r.chunk_text);
+          const vec = rawVec.length === 64 ? rawVec : computeNormalizedEmbedding(`${r.source_title} ${r.chunk_text}`);
           const vectorScore = cosineSimilarity(qVec, vec);
-          const lexicalBonus = r.chunk_text.toLowerCase().includes(query.toLowerCase()) ? 0.2 : 0;
+          const lexicalBonus = computeLexicalOverlapRatio(query, `${r.source_title} ${r.chunk_text}`) * 0.25;
           return {
             sourceId: r.source_id,
             sourceTitle: r.source_title,
@@ -398,6 +504,25 @@ export class AiOrchestratorService implements OnModuleInit {
     if (!this.pool) return 'memory';
     try { await this.pool.query('SELECT 1'); return 'up'; } catch { return 'down'; }
   }
+
+  async messagingHealth(): Promise<'up' | 'down' | 'memory'> {
+    return this.eventBus.healthCheck();
+  }
+
+  async publishScanQualityChecked(assetId: string, methodology: string): Promise<void> {
+    try {
+      await this.eventBus.publish(
+        createDomainEvent({
+          eventType: DOMAIN_EVENTS.AI_SCAN_QUALITY_CHECKED,
+          producer: 'ai-service',
+          aggregateId: assetId,
+          payload: { assetId, methodology, checkedAt: new Date().toISOString() },
+        }),
+      );
+    } catch {
+      // Non-blocking audit emission when broker is temporarily unreachable
+    }
+  }
 }
 
 @ApiTags('AI Service (5 Research Modules)')
@@ -409,11 +534,15 @@ export class AiController {
   @Public() @Get('health') async health() {
     return buildHealthPayload('ai', {
       database: { status: await this.ai.dbHealth() },
+      messaging: { status: await this.ai.messagingHealth() },
       provider: { status: process.env.GEMINI_API_KEY ? 'up' : 'memory', detail: process.env.AI_PROVIDER || 'gemini' },
     });
   }
   @Public() @Get('ready') async ready() {
-    return buildHealthPayload('ai', { database: { status: await this.ai.dbHealth() } });
+    return buildHealthPayload('ai', {
+      database: { status: await this.ai.dbHealth() },
+      messaging: { status: await this.ai.messagingHealth() },
+    });
   }
 
   @Post('api/v1/ai/assistant/ask')
@@ -451,9 +580,10 @@ export class AiController {
   }
 
   @Post('api/v1/ai/cv/scan-quality')
-  assessScan(@Body() dto: ScanQualityDto) {
+  async assessScan(@Body() dto: ScanQualityDto) {
     const res = this.ai.scanQuality.assess(dto);
     if (!res.allowed) throw new ForbiddenException(res.detail);
+    await this.ai.publishScanQualityChecked(dto.assetId, res.methodology ?? 'HEURISTIC_IMAGE_PROCESSING');
     return res;
   }
 }
@@ -476,7 +606,7 @@ export function createAiAppModule(options?: { eventBus?: EventBusPort; useMemory
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'ai')),
+            : createServiceEventBus(config, 'ai')),
       },
       {
         provide: APP_GUARD,

@@ -1,4 +1,4 @@
-# FilmLab Mode 3 — DEBUG Override (Local Host Tooling: DBeaver/pgAdmin/Prisma CLI/RabbitMQ UI)
+# FilmLab Mode 3 — DEBUG Override (Local Host Tooling: DBeaver/pgAdmin/Prisma CLI/Kafka CLI)
 # Usage:
 #   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/debug.yml up -d
 # Security: All debug host ports are strictly bound to loopback 127.0.0.1 (never 0.0.0.0).
@@ -9,7 +9,6 @@ services:
     ports:
       - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
 
-  rabbitmq:
+  kafka:
     ports:
-      - "127.0.0.1:${RABBITMQ_HOST_PORT:-5672}:5672"
-      - "127.0.0.1:${RABBITMQ_MGMT_HOST_PORT:-15672}:15672"
+      - "127.0.0.1:${KAFKA_HOST_PORT:-9094}:9094"

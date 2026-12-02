@@ -90,6 +90,11 @@ export class ListLabsQueryDto extends PaginationQueryDto {
   @Min(1)
   @Max(500)
   radiusKm?: number;
+
+  @IsOptional()
+  @Transform(({ value }) => (value === 'true' ? true : value === 'false' ? false : undefined))
+  @IsBoolean()
+  includeServices?: boolean;
 }
 
 export class CreateLabDto {
@@ -411,6 +416,7 @@ export class LabController {
         lat: query.lat,
         lng: query.lng,
         radiusKm: query.radiusKm,
+        includeServices: query.includeServices,
       },
       req.user,
     );

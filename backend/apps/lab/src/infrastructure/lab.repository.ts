@@ -134,6 +134,27 @@ export class InMemoryLabRepository implements LabRepositoryPort {
       .sort((a, b) => a.priceVnd - b.priceVnd);
   }
 
+  async findServicesByLabIds(
+    labIds: string[],
+    activeOnly = false,
+  ): Promise<Map<string, LabServiceEntity[]>> {
+    const grouped = new Map<string, LabServiceEntity[]>();
+    if (labIds.length === 0) return grouped;
+    const wanted = new Set(labIds);
+    const matched = Array.from(this.services.values())
+      .filter((s) => wanted.has(s.labId) && (!activeOnly || s.isActive))
+      .sort((a, b) => a.priceVnd - b.priceVnd);
+    for (const svc of matched) {
+      const bucket = grouped.get(svc.labId);
+      if (bucket) {
+        bucket.push(svc);
+      } else {
+        grouped.set(svc.labId, [svc]);
+      }
+    }
+    return grouped;
+  }
+
   async findServiceById(labId: string, serviceId: string): Promise<LabServiceEntity | null> {
     const svc = this.services.get(serviceId);
     if (!svc || svc.labId !== labId) return null;
@@ -349,9 +370,10 @@ export class PrismaLabRepository implements LabRepositoryPort {
   }
 
   async updateLab(id: string, patch: Partial<LabEntity>): Promise<LabEntity> {
-    const { distanceKm: _d, distanceMode: _dm, ...dbPatch } = patch;
+    const { distanceKm: _d, distanceMode: _dm, services: _s, ...dbPatch } = patch;
     void _d;
     void _dm;
+    void _s;
     const row = await this.prisma.lab.update({ where: { id }, data: dbPatch });
     return this.mapLab(row);
   }
@@ -361,6 +383,27 @@ export class PrismaLabRepository implements LabRepositoryPort {
       where: { labId, ...(activeOnly ? { isActive: true } : {}) },
       orderBy: { priceVnd: 'asc' },
     });
+  }
+
+  async findServicesByLabIds(
+    labIds: string[],
+    activeOnly = false,
+  ): Promise<Map<string, LabServiceEntity[]>> {
+    const grouped = new Map<string, LabServiceEntity[]>();
+    if (labIds.length === 0) return grouped;
+    const rows: LabServiceEntity[] = await this.prisma.labService.findMany({
+      where: { labId: { in: labIds }, ...(activeOnly ? { isActive: true } : {}) },
+      orderBy: { priceVnd: 'asc' },
+    });
+    for (const svc of rows) {
+      const bucket = grouped.get(svc.labId);
+      if (bucket) {
+        bucket.push(svc);
+      } else {
+        grouped.set(svc.labId, [svc]);
+      }
+    }
+    return grouped;
   }
 
   async findServiceById(labId: string, serviceId: string): Promise<LabServiceEntity | null> {

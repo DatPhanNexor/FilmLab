@@ -3,7 +3,12 @@ import { APP_FILTER, APP_GUARD, Reflector } from '@nestjs/core';
 import { loadServiceConfig } from '@filmlab/configuration';
 import { JwtAuthGuard, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware } from '@filmlab/common';
-import { EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import {
   WORKFLOW_LAB_CLIENT,
   WORKFLOW_REPOSITORY,
@@ -51,7 +56,7 @@ export function createWorkflowAppModule(options?: {
           options?.eventBus ??
           (useMemoryBus
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'workflow')),
+            : createServiceEventBus(config, 'workflow')),
       },
       {
         provide: APP_GUARD,

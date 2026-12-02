@@ -10,6 +10,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   Param,
   ParseUUIDPipe,
   Post,
@@ -26,7 +27,13 @@ import { AuthenticatedActor, DOMAIN_EVENTS, UserRole } from '@filmlab/contracts'
 import { CurrentUser, JwtAuthGuard, Public, Roles, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { createDomainEvent, EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload, StructuredLogger } from '@filmlab/observability';
 
 export interface PaymentRecord {
@@ -102,7 +109,7 @@ class SandboxPaymentWebhookAdapter implements PaymentWebhookVerifier {
 }
 
 @Injectable()
-export class PaymentService {
+export class PaymentService implements OnModuleDestroy {
   private readonly memPayments = new Map<string, PaymentRecord>();
   private readonly memWebhookEvents = new Map<string, { providerRef: string; outcome: string }>();
   private readonly logger = new StructuredLogger('payment');
@@ -114,6 +121,10 @@ export class PaymentService {
     @Inject(PAYMENT_PG_POOL) private readonly pool: Pool | null,
   ) {
     this.webhookVerifier = new SandboxPaymentWebhookAdapter(this.webhookSecret);
+  }
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
   }
 
   async createIntent(dto: CreatePaymentIntentDto, actor: AuthenticatedActor): Promise<PaymentRecord> {
@@ -233,6 +244,7 @@ export class PaymentService {
         eventType: dto.outcome === 'SUCCEEDED' ? DOMAIN_EVENTS.PAYMENT_COMPLETED : DOMAIN_EVENTS.PAYMENT_FAILED,
         producer: 'payment-service',
         aggregateId: payment.orderId,
+        tenantId: payment.labId,
         payload: { paymentId: payment.id, orderId: payment.orderId, amountVnd: payment.amountVnd, status: payment.status },
       }),
     );
@@ -342,7 +354,7 @@ export function createPaymentAppModule(options?: { eventBus?: EventBusPort; webh
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'payment')),
+            : createServiceEventBus(config, 'payment')),
       },
       {
         provide: APP_GUARD,

@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "03. Order Service (Pricing, Idempotency, Cross-Tenant, RabbitMQ)",
+      "name": "03. Order Service (Pricing, Idempotency, Cross-Tenant, Kafka)",
       "item": [
         {
           "name": "NEG: Client Price Tampering Blocked (400)",
@@ -252,10 +252,10 @@
       ]
     },
     {
-      "name": "04. Workflow Service (RabbitMQ Event Consumer & Stage Machine)",
+      "name": "04. Workflow Service (Kafka Event Consumer & Stage Machine)",
       "item": [
         {
-          "name": "GET Workflow Jobs Created by RabbitMQ",
+          "name": "GET Workflow Jobs Created by Kafka",
           "request": {
             "method": "GET",
             "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }],

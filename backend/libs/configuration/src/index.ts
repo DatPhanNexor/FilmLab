@@ -23,8 +23,19 @@ const baseEnvSchema = z.object({
   DATABASE_URL: z.string().optional(),
   SUPABASE_DATABASE_URL: z.string().optional(),
   PG_SSL_CA_PATH: z.string().optional(),
-  RABBITMQ_URL: z.string().default('amqp://filmlab:filmlab@localhost:5672'),
-  RABBITMQ_EXCHANGE: z.string().default('filmlab.events'),
+  KAFKA_BROKERS: z.string().default('localhost:9092'),
+  KAFKA_CLIENT_ID: z.string().default('filmlab'),
+  KAFKA_TOPIC_PREFIX: z.string().default('filmlab'),
+  KAFKA_CONSUMER_GROUP_PREFIX: z.string().default('filmlab'),
+  KAFKA_REPLICATION_FACTOR: z.coerce.number().int().min(1).max(5).default(1),
+  KAFKA_SSL: z
+    .string()
+    .optional()
+    .default('false')
+    .transform((v) => v === 'true'),
+  KAFKA_SASL_MECHANISM: z.enum(['plain', 'scram-sha-256', 'scram-sha-512']).optional(),
+  KAFKA_SASL_USERNAME: z.string().optional(),
+  KAFKA_SASL_PASSWORD: z.string().optional(),
   SUPABASE_URL: z.string().optional(),
   SUPABASE_PUBLISHABLE_KEY: z.string().optional(),
   SUPABASE_SECRET_KEY: z.string().optional(),
@@ -43,7 +54,7 @@ const baseEnvSchema = z.object({
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
   CORS_ALLOWED_ORIGINS: z.string().default('http://localhost:5173,http://localhost:3000'),
   PERSISTENCE_MODE: z.enum(['prisma', 'memory']).default('prisma'),
-  MESSAGING_MODE: z.enum(['rabbitmq', 'memory']).default('rabbitmq'),
+  MESSAGING_MODE: z.enum(['kafka', 'memory']).default('kafka'),
   ALLOW_DEV_JWT_FALLBACK: z
     .string()
     .optional()

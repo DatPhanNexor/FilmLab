@@ -99,7 +99,7 @@ Write-Host ('-' * 64)
 foreach ($inf in @(
   @{ Name = 'Frontend (Web)'; Svc = 'frontend'; Port = '5173' },
   @{ Name = 'PostgreSQL';     Svc = 'postgres'; Port = '5432' },
-  @{ Name = 'RabbitMQ';       Svc = 'rabbitmq'; Port = '5672' }
+  @{ Name = 'Apache Kafka';   Svc = 'kafka';    Port = '9092' }
 )) {
   $c = $containers[$inf.Svc]
   $state = Get-HealthState $c

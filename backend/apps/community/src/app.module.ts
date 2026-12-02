@@ -9,6 +9,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -24,7 +25,13 @@ import { AuthenticatedActor, DOMAIN_EVENTS, UserRole } from '@filmlab/contracts'
 import { CurrentUser, JwtAuthGuard, Public, Roles, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { createDomainEvent, EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 
 export class CreateArticleDto {
@@ -41,7 +48,7 @@ export class ModerateArticleDto {
 const COMMUNITY_PG_POOL = 'COMMUNITY_PG_POOL';
 
 @Injectable()
-export class CommunityService {
+export class CommunityService implements OnModuleDestroy {
   private readonly memArticles = new Map<string, {
     id: string; authorId: string; title: string; category: string; content: string;
     tags: string[]; status: 'PENDING_MODERATION' | 'PUBLISHED' | 'REJECTED'; kbApproved: boolean; createdAt: string;
@@ -52,6 +59,10 @@ export class CommunityService {
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
     @Inject(COMMUNITY_PG_POOL) private readonly pool: Pool | null,
   ) {}
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
 
   async createArticle(dto: CreateArticleDto, actor: AuthenticatedActor) {
     const autoPublish = actor.role === UserRole.EXPERT || actor.role === UserRole.ADMIN;
@@ -313,7 +324,7 @@ export function createCommunityAppModule(options?: { eventBus?: EventBusPort; us
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'community')),
+            : createServiceEventBus(config, 'community')),
       },
       {
         provide: APP_GUARD,

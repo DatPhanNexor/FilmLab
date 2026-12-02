@@ -42,6 +42,26 @@ export class LabService {
     private readonly repo: LabRepositoryPort,
   ) {}
 
+  private async attachServicesIfRequested(
+    result: { items: LabEntity[]; total: number },
+    includeServices?: boolean,
+  ): Promise<{ items: LabEntity[]; total: number }> {
+    if (!includeServices || result.items.length === 0) {
+      return result;
+    }
+    const serviceMap = await this.repo.findServicesByLabIds(
+      result.items.map((l) => l.id),
+      true,
+    );
+    return {
+      total: result.total,
+      items: result.items.map((lab) => ({
+        ...lab,
+        services: serviceMap.get(lab.id) ?? [],
+      })),
+    };
+  }
+
   async listLabs(filter: ListLabsFilter, actor?: AuthenticatedActor) {
     const effectiveFilter: ListLabsFilter = { ...filter };
     // Security invariant: Public & non-admin users only discover APPROVED Film Labs
@@ -54,7 +74,10 @@ export class LabService {
       if (effectiveFilter.sortBy === 'nearest') {
         effectiveFilter.sortBy = 'rating';
       }
-      return this.repo.findLabs(effectiveFilter);
+      return this.attachServicesIfRequested(
+        await this.repo.findLabs(effectiveFilter),
+        effectiveFilter.includeServices,
+      );
     }
 
     const { items } = await this.repo.findLabs({
@@ -94,10 +117,13 @@ export class LabService {
     }
 
     const start = (effectiveFilter.page - 1) * effectiveFilter.limit;
-    return {
-      items: annotated.slice(start, start + effectiveFilter.limit),
-      total: annotated.length,
-    };
+    return this.attachServicesIfRequested(
+      {
+        items: annotated.slice(start, start + effectiveFilter.limit),
+        total: annotated.length,
+      },
+      effectiveFilter.includeServices,
+    );
   }
 
   async getLabDetails(id: string, actor?: AuthenticatedActor) {

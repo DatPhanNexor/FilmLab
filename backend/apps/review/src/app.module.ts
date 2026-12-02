@@ -9,6 +9,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -25,7 +26,13 @@ import { AuthenticatedActor, DOMAIN_EVENTS, UserRole } from '@filmlab/contracts'
 import { CurrentUser, JwtAuthGuard, Public, Roles, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { createDomainEvent, EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 
 export class CreateReviewDto {
@@ -47,7 +54,7 @@ export class ModerateReviewDto {
 const REVIEW_PG_POOL = 'REVIEW_PG_POOL';
 
 @Injectable()
-export class ReviewService {
+export class ReviewService implements OnModuleDestroy {
   private readonly memReviews = new Map<string, {
     id: string; targetType: string; targetId: string; orderId?: string | null;
     reviewerId: string; rating: number; comment?: string | null; reply?: string | null;
@@ -58,6 +65,10 @@ export class ReviewService {
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
     @Inject(REVIEW_PG_POOL) private readonly pool: Pool | null,
   ) {}
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
 
   async createReview(dto: CreateReviewDto, actor: AuthenticatedActor) {
     let review: {
@@ -265,7 +276,7 @@ export function createReviewAppModule(options?: { eventBus?: EventBusPort; useMe
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'review')),
+            : createServiceEventBus(config, 'review')),
       },
       {
         provide: APP_GUARD,

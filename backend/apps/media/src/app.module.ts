@@ -12,6 +12,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -34,7 +35,13 @@ import {
   verifyImageMagicBytes,
 } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { createDomainEvent, EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 
 const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/tiff'] as const;
@@ -168,7 +175,7 @@ const SIGNING_SECRET = 'MEDIA_SIGNING_SECRET';
 const MEDIA_PG_POOL = 'MEDIA_PG_POOL';
 
 @Injectable()
-export class MediaService {
+export class MediaService implements OnModuleDestroy {
   private readonly memScans = new Map<string, ScanAsset>();
   private readonly memAlbums = new Map<string, ArchiveAlbum>();
 
@@ -177,6 +184,10 @@ export class MediaService {
     @Inject(SIGNING_SECRET) private readonly signingSecret: string,
     @Inject(MEDIA_PG_POOL) private readonly pool: Pool | null,
   ) {}
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
 
   private validateScanUploadInput(
     dto: Pick<CreateUploadSessionDto, 'labId' | 'fileName' | 'mimeType' | 'fileSizeBytes' | 'headerSample'>,
@@ -310,6 +321,8 @@ export class MediaService {
         eventType: DOMAIN_EVENTS.MEDIA_UPLOADED,
         producer: 'media-service',
         aggregateId: asset.id,
+        partitionKey: asset.orderId,
+        tenantId: asset.labId,
         payload: {
           assetId: asset.id, orderId: asset.orderId, jobId: asset.jobId,
           customerId: asset.customerId, aiConsent: asset.aiConsent,
@@ -640,7 +653,7 @@ export function createMediaAppModule(options?: { eventBus?: EventBusPort; useMem
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'media')),
+            : createServiceEventBus(config, 'media')),
       },
       {
         provide: APP_GUARD,

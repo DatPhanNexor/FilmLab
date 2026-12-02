@@ -4,7 +4,7 @@
 # Operating Modes:
 #   Mode 1 (CORE - 8 containers):   docker compose --project-directory . -p film-lab up -d --wait
 #   Mode 2 (FULL - 17 containers):  docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml up -d --wait
-#   Mode 3 (DEBUG - host DB/RMQ):   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/debug.yml up -d --wait
+#   Mode 3 (DEBUG - host DB/Kafka): docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/debug.yml up -d --wait
 #   Mode 4 (CLOUD HYBRID):          docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml up -d --no-deps ...
 name: film-lab
 
@@ -47,7 +47,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
-      - /var/cache/nginx:rw,noexec,nosuid,uid=101,gid=101,size=32m
+      - /var/cache/nginx:rw,noexec,nosuid,uid=101,gid=102,size=32m
     mem_limit: 96m
     cpus: 0.25
     pids_limit: 64
@@ -206,7 +206,8 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_orders:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=orders
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       LAB_SERVICE_URL: http://lab:3002
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -216,11 +217,11 @@ services:
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres:
         condition: service_healthy
-      rabbitmq:
+      kafka:
         condition: service_healthy
       lab:
         condition: service_healthy
@@ -247,7 +248,8 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_workflows:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=workflows
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       LAB_SERVICE_URL: http://lab:3002
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -257,11 +259,11 @@ services:
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres:
         condition: service_healthy
-      rabbitmq:
+      kafka:
         condition: service_healthy
       lab:
         condition: service_healthy
@@ -308,6 +310,7 @@ services:
       - ./backend/database/migrations/005_service_runtime_users.sql:/docker-entrypoint-initdb.d/005_service_runtime_users.sql:ro
       - ./backend/database/migrations/006_supabase_cloud_least_privilege.sql:/docker-entrypoint-initdb.d/006_supabase_cloud_least_privilege.sql:ro
       - ./backend/database/migrations/007_v10_geo_and_product_extensions.sql:/docker-entrypoint-initdb.d/007_v10_geo_and_product_extensions.sql:ro
+      - ./backend/database/migrations/008_vnext_kafka_and_idempotency.sql:/docker-entrypoint-initdb.d/008_vnext_kafka_and_idempotency.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-filmlab} -d ${POSTGRES_DB:-filmlab}"]
       interval: 5s
@@ -316,46 +319,55 @@ services:
     networks:
       - filmlab-net
 
-  rabbitmq:
+  kafka:
     build:
       context: ./infrastructure/docker
-      dockerfile: rabbitmq.Dockerfile
-    image: filmlab-rabbitmq:3.13-alpine-patched
+      dockerfile: kafka.Dockerfile
+    image: filmlab-kafka:4.4.0-patched
     restart: unless-stopped
     logging: *default-logging
     security_opt:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - FOWNER
-      - SETGID
-      - SETUID
-    mem_limit: 384m
+    mem_limit: 768m
     cpus: 1.00
-    pids_limit: 512
+    pids_limit: 256
     labels:
       com.filmlab.layer: "infrastructure"
-      com.filmlab.component: "message-broker"
+      com.filmlab.component: "event-broker"
       com.filmlab.phase: "phase1"
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-filmlab}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-filmlab_local_dev}
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://127.0.0.1:${KAFKA_HOST_PORT:-9094}
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx384m"
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID:-MkU3OEVBNTcwNTJENDM2Qk}
     volumes:
-      - filmlab_rmqdata:/var/lib/rabbitmq
+      - filmlab_kafkadata:/var/lib/kafka/data
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
       interval: 10s
-      timeout: 5s
-      retries: 10
+      timeout: 8s
+      retries: 12
     networks:
       - filmlab-net
 
 volumes:
   filmlab_pgdata:
-  filmlab_rmqdata:
+  filmlab_kafkadata:
 
 networks:
   filmlab-net:

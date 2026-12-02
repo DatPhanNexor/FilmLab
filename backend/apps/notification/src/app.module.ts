@@ -7,6 +7,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   OnModuleInit,
   Param,
   ParseUUIDPipe,
@@ -20,7 +21,12 @@ import { AuthenticatedActor, DOMAIN_EVENTS } from '@filmlab/contracts';
 import { CurrentUser, JwtAuthGuard, Public, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 
 export interface NotificationItem {
@@ -36,7 +42,7 @@ export interface NotificationItem {
 const NOTIFICATION_PG_POOL = 'NOTIFICATION_PG_POOL';
 
 @Injectable()
-export class NotificationService implements OnModuleInit {
+export class NotificationService implements OnModuleInit, OnModuleDestroy {
   private readonly memItems = new Map<string, NotificationItem>();
   private readonly memProcessed = new Set<string>();
 
@@ -45,10 +51,14 @@ export class NotificationService implements OnModuleInit {
     @Inject(NOTIFICATION_PG_POOL) private readonly pool: Pool | null,
   ) {}
 
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
+
   async onModuleInit() {
     try {
       await this.eventBus.subscribe<{ customerId?: string; orderCode?: string }>(
-        'notification.order-confirmed.q',
+        'notification.order-confirmed',
         DOMAIN_EVENTS.ORDER_CONFIRMED,
         async (evt) => {
           if (evt.payload.customerId) {
@@ -63,7 +73,7 @@ export class NotificationService implements OnModuleInit {
         },
       );
       await this.eventBus.subscribe<{ customerId?: string; orderId?: string }>(
-        'notification.workflow-completed.q',
+        'notification.workflow-completed',
         DOMAIN_EVENTS.WORKFLOW_COMPLETED,
         async (evt) => {
           if (evt.payload.customerId) {
@@ -77,8 +87,53 @@ export class NotificationService implements OnModuleInit {
           }
         },
       );
+      await this.eventBus.subscribe<{ customerId?: string; orderId?: string; toStage?: string }>(
+        'notification.workflow-stage',
+        DOMAIN_EVENTS.WORKFLOW_STAGE_CHANGED,
+        async (evt) => {
+          if (evt.payload.customerId && evt.payload.toStage) {
+            await this.recordIdempotent(
+              evt.eventId,
+              evt.eventType,
+              evt.payload.customerId,
+              'Film Processing Update',
+              `Your film roll processing stage advanced to ${evt.payload.toStage}.`,
+            );
+          }
+        },
+      );
+      await this.eventBus.subscribe<{ customerId?: string; orderId?: string }>(
+        'notification.media-uploaded',
+        DOMAIN_EVENTS.MEDIA_UPLOADED,
+        async (evt) => {
+          if (evt.payload.customerId) {
+            await this.recordIdempotent(
+              evt.eventId,
+              evt.eventType,
+              evt.payload.customerId,
+              'Digital Film Scans Ready',
+              `Your film scans for order ${evt.payload.orderId ?? evt.aggregateId} are now ready in your Digital Archive.`,
+            );
+          }
+        },
+      );
+      await this.eventBus.subscribe<{ customerId?: string; orderId?: string; status?: string }>(
+        'notification.logistics-status',
+        DOMAIN_EVENTS.LOGISTICS_STATUS_CHANGED,
+        async (evt) => {
+          if (evt.payload.customerId && evt.payload.status) {
+            await this.recordIdempotent(
+              evt.eventId,
+              evt.eventType,
+              evt.payload.customerId,
+              'Film Delivery Update',
+              `Shipment status for order ${evt.payload.orderId ?? evt.aggregateId} changed to ${evt.payload.status}.`,
+            );
+          }
+        },
+      );
     } catch {
-      // Deferred when RabbitMQ is offline
+      // Deferred when Apache Kafka broker is offline
     }
   }
 
@@ -130,6 +185,23 @@ export class NotificationService implements OnModuleInit {
       }));
     }
     return Array.from(this.memItems.values()).filter((n) => n.userId === actor.userId);
+  }
+
+  async getUnreadCount(actor: AuthenticatedActor): Promise<{ unreadCount: number }> {
+    if (this.pool) {
+      const { rows } = await this.pool.query(
+        `SELECT COUNT(*)::int AS cnt FROM notifications.notifications WHERE user_id = $1 AND is_read = FALSE`,
+        [actor.userId],
+      );
+      return { unreadCount: Number(rows[0]?.cnt ?? 0) };
+    }
+    let unreadCount = 0;
+    for (const item of this.memItems.values()) {
+      if (item.userId === actor.userId && !item.isRead) {
+        unreadCount += 1;
+      }
+    }
+    return { unreadCount };
   }
 
   async markRead(id: string, actor: AuthenticatedActor) {
@@ -197,6 +269,11 @@ export class NotificationController {
     return this.service.listMine(actor);
   }
 
+  @Get('api/v1/notifications/unread-count')
+  unreadCount(@CurrentUser() actor: AuthenticatedActor) {
+    return this.service.getUnreadCount(actor);
+  }
+
   @Patch('api/v1/notifications/read-all')
   markAllRead(@CurrentUser() actor: AuthenticatedActor) {
     return this.service.markAllRead(actor);
@@ -226,7 +303,7 @@ export function createNotificationAppModule(options?: { eventBus?: EventBusPort;
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'notification')),
+            : createServiceEventBus(config, 'notification')),
       },
       {
         provide: APP_GUARD,

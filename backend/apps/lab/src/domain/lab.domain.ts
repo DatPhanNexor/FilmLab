@@ -32,6 +32,7 @@ export interface LabEntity {
   updatedAt: Date;
   distanceKm?: number | null;
   distanceMode?: 'STRAIGHT_LINE_HAVERSINE';
+  services?: LabServiceEntity[];
 }
 
 export function computeHaversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -84,6 +85,7 @@ export interface ListLabsFilter {
   lat?: number;
   lng?: number;
   radiusKm?: number;
+  includeServices?: boolean;
 }
 
 export const LAB_REPOSITORY = 'LAB_REPOSITORY';
@@ -112,6 +114,7 @@ export interface LabRepositoryPort {
   }): Promise<LabEntity>;
   updateLab(id: string, patch: Partial<LabEntity>): Promise<LabEntity>;
   findServicesByLabId(labId: string, activeOnly?: boolean): Promise<LabServiceEntity[]>;
+  findServicesByLabIds(labIds: string[], activeOnly?: boolean): Promise<Map<string, LabServiceEntity[]>>;
   findServiceById(labId: string, serviceId: string): Promise<LabServiceEntity | null>;
   createService(
     labId: string,

@@ -16,15 +16,15 @@ export class WorkflowOrderEventsConsumer implements OnModuleInit, OnModuleDestro
   async onModuleInit() {
     try {
       await this.eventBus.subscribe<OrderConfirmedPayload>(
-        'workflow.order-confirmed.q',
+        'workflow.order-confirmed',
         DOMAIN_EVENTS.ORDER_CONFIRMED,
         async (event) => {
           await this.workflowService.handleOrderConfirmedEvent(event);
         },
       );
-      this.logger.info('Subscribed to order.confirmed.v1');
+      this.logger.info('Subscribed to Kafka topic for order.confirmed.v1');
     } catch (err) {
-      this.logger.warn('RabbitMQ consumer startup deferred', {
+      this.logger.warn('Kafka consumer startup deferred', {
         error: err instanceof Error ? err.message : String(err),
       });
     }

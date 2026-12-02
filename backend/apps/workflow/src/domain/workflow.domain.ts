@@ -79,5 +79,6 @@ export interface WorkflowRepositoryPort {
     outboxEvents: DomainEventEnvelope<unknown>[];
   }): Promise<FilmJobEntity>;
   markOutboxPublished(eventId: string): Promise<void>;
+  findPendingOutbox(limit?: number): Promise<DomainEventEnvelope<unknown>[]>;
   healthCheck(): Promise<'up' | 'down' | 'memory'>;
 }

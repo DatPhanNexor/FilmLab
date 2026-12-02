@@ -43,7 +43,8 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_media:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=media
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       MEDIA_SIGNING_SECRET: ${MEDIA_SIGNING_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -55,10 +56,10 @@ services:
       SUPABASE_STORAGE_BUCKET_SCANS: ${SUPABASE_STORAGE_BUCKET_SCANS:-film-scans-private}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   payment:
@@ -77,17 +78,18 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_payments:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=payments
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   logistics:
@@ -106,17 +108,18 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_logistics:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=logistics
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   marketplace:
@@ -161,17 +164,18 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_community:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=community
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   review:
@@ -190,17 +194,18 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_reviews:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=reviews
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   # ===========================================================================
@@ -222,6 +227,8 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_ai:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=ai
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       AI_PROVIDER: ${AI_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL_ID: ${GEMINI_MODEL_ID:-gemini-2.5-flash}
@@ -232,8 +239,10 @@ services:
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   notification:
@@ -252,17 +261,18 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       DATABASE_URL: postgresql://svc_notifications:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=notifications
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
-      RABBITMQ_URL: amqp://${RABBITMQ_USER:-filmlab}:${RABBITMQ_PASSWORD:-filmlab_local_dev}@rabbitmq:5672
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
       ALLOW_DEV_JWT_FALLBACK: ${ALLOW_DEV_JWT_FALLBACK:-true}
       PERSISTENCE_MODE: prisma
-      MESSAGING_MODE: rabbitmq
+      MESSAGING_MODE: kafka
     depends_on:
       postgres: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      kafka: { condition: service_healthy }
     networks: [filmlab-net]
 
   platform-operations:

@@ -255,6 +255,13 @@ export class InMemoryOrderRepository implements OrderRepositoryPort {
     if (record) record.publishedAt = new Date();
   }
 
+  async findPendingOutbox(limit = 50): Promise<DomainEventEnvelope<unknown>[]> {
+    return Array.from(this.outbox.values())
+      .filter((r) => r.publishedAt === null)
+      .slice(0, limit)
+      .map((r) => r.event);
+  }
+
   async healthCheck(): Promise<'memory'> {
     return 'memory';
   }
@@ -467,6 +474,15 @@ export class PrismaOrderRepository implements OrderRepositoryPort {
       where: { id: eventId },
       data: { publishedAt: new Date() },
     });
+  }
+
+  async findPendingOutbox(limit = 50): Promise<DomainEventEnvelope<unknown>[]> {
+    const rows = await this.prisma.outboxEvent.findMany({
+      where: { publishedAt: null },
+      orderBy: { createdAt: 'asc' },
+      take: limit,
+    });
+    return rows.map((r) => r.payload as unknown as DomainEventEnvelope<unknown>);
   }
 
   async healthCheck(): Promise<'up' | 'down'> {

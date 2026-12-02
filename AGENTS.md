@@ -7,7 +7,7 @@ This file is the persistent operational contract for all engineers and coding ag
 - **NestJS Monorepo (`backend/`)**: Each service in `backend/apps/<name>` must build, boot, test, and deploy independently. Shared libraries in `backend/libs/*` contain ONLY technical utilities and contracts — NEVER business logic.
 - **Schema-per-Service PostgreSQL**: 13 isolated schemas (`profiles`, `labs`, `orders`, `workflows`, `media`, `payments`, `logistics`, `marketplace`, `community`, `reviews`, `ai`, `notifications`, `platform_operations`). No cross-schema foreign keys or cross-service SQL joins.
 - **Money**: Always integer minor units (e.g., VND `Int`) or exact decimals. Never trust client-submitted prices; always fetch authoritative prices from Lab Service and persist `price_snapshot` + `service_name_snapshot`.
-- **Eventing**: Transactional Outbox + RabbitMQ topic exchange (`filmlab.events`) + Publisher Confirms + Persistent Messages + Idempotent Consumer Inbox (`processed_events`) + Manual ACK + DLQ.
+- **Eventing**: Transactional Outbox + Apache Kafka KRaft (`filmlab.*.events.v1` domain topics, 3 partitions, `acks=-1` idempotent producer) + Idempotent Consumer Inbox (`processed_events`) + Manual post-commit offset commits + Bounded Retry & Scrubbed `.dlq` Dead-Letter Topics.
 
 ## 2. Security & Privacy Non-Negotiables
 - Default new accounts to `CUSTOMER`. Never permit role self-elevation.

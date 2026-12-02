@@ -4,6 +4,8 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  OnModuleDestroy,
+  OnModuleInit,
 } from '@nestjs/common';
 import {
   AuthenticatedActor,
@@ -27,14 +29,49 @@ import {
 } from '../domain/workflow.domain';
 
 @Injectable()
-export class WorkflowService {
+export class WorkflowService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new StructuredLogger('workflow');
+  private outboxTimer?: NodeJS.Timeout;
 
   constructor(
     @Inject(WORKFLOW_REPOSITORY) private readonly repo: WorkflowRepositoryPort,
     @Inject(WORKFLOW_LAB_CLIENT) private readonly labClient: WorkflowLabClientPort,
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
   ) {}
+
+  onModuleInit() {
+    if (process.env.NODE_ENV === 'test' || process.env.JEST_WORKER_ID) return;
+    this.outboxTimer = setInterval(() => {
+      void this.replayPendingOutbox().catch(() => undefined);
+    }, 15_000);
+    this.outboxTimer.unref?.();
+  }
+
+  onModuleDestroy() {
+    if (this.outboxTimer) {
+      clearInterval(this.outboxTimer);
+      this.outboxTimer = undefined;
+    }
+  }
+
+  async replayPendingOutbox(limit = 50): Promise<number> {
+    const pending = await this.repo.findPendingOutbox(limit);
+    let published = 0;
+    for (const evt of pending) {
+      try {
+        await this.eventBus.publish(evt);
+        await this.repo.markOutboxPublished(evt.eventId);
+        published += 1;
+      } catch (err) {
+        this.logger.warn('Workflow outbox sweep deferred', {
+          eventId: evt.eventId,
+          error: err instanceof Error ? err.message : String(err),
+        });
+        break;
+      }
+    }
+    return published;
+  }
 
   async handleOrderConfirmedEvent(
     event: DomainEventEnvelope<OrderConfirmedPayload>,
@@ -139,6 +176,8 @@ export class WorkflowService {
       eventType: DOMAIN_EVENTS.WORKFLOW_STAGE_CHANGED,
       producer: 'workflow-service',
       aggregateId: job.id,
+      partitionKey: job.orderId,
+      tenantId: job.labId,
       correlationId,
       payload: {
         jobId: job.id,
