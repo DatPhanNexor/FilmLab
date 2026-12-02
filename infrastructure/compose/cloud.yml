@@ -1,6 +1,6 @@
 # FilmLab Mode 4 — CLOUD HYBRID Override (Supabase PostgreSQL Cloud + Supabase Auth + Gemini API)
 # Usage (after configuring .env with real Supabase & Gemini credentials):
-#   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml up -d --no-deps api-gateway frontend profile lab order workflow media payment logistics marketplace community review ai notification platform-operations rabbitmq
+#   docker compose --project-directory . -p film-lab -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml up -d --no-deps api-gateway frontend profile lab order workflow media payment logistics marketplace community review ai notification platform-operations kafka
 # Notes:
 #   - Disables ALLOW_DEV_JWT_FALLBACK (enforces Supabase ES256 JWKS / JWT verification).
 #   - Uses external SUPABASE_DATABASE_URL (Session Pooler) with PG_POOL_MAX=1 per service (13 * 1 = 13 <= Supabase free pool budget).

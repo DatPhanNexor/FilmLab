@@ -3,7 +3,12 @@ import { APP_FILTER, APP_GUARD, Reflector } from '@nestjs/core';
 import { loadServiceConfig } from '@filmlab/configuration';
 import { JwtAuthGuard, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware } from '@filmlab/common';
-import { EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { LAB_CLIENT, LabClientPort, ORDER_REPOSITORY } from './domain/order.domain';
 import {
   HttpLabClient,
@@ -47,7 +52,7 @@ export function createOrderAppModule(options?: {
           options?.eventBus ??
           (useMemoryBus
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'order')),
+            : createServiceEventBus(config, 'order')),
       },
       {
         provide: APP_GUARD,

@@ -8,6 +8,7 @@ import {
   Module,
   NestModule,
   NotFoundException,
+  OnModuleDestroy,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -22,7 +23,13 @@ import { AuthenticatedActor, DOMAIN_EVENTS, UserRole } from '@filmlab/contracts'
 import { CurrentUser, JwtAuthGuard, Public, Roles, RolesGuard } from '@filmlab/auth';
 import { ProblemDetailsExceptionFilter, RequestContextMiddleware, createBoundedPgPool } from '@filmlab/common';
 import { loadServiceConfig } from '@filmlab/configuration';
-import { createDomainEvent, EVENT_BUS_TOKEN, EventBusPort, InMemoryEventBus, RabbitMqEventBus } from '@filmlab/messaging';
+import {
+  createDomainEvent,
+  createServiceEventBus,
+  EVENT_BUS_TOKEN,
+  EventBusPort,
+  InMemoryEventBus,
+} from '@filmlab/messaging';
 import { buildHealthPayload } from '@filmlab/observability';
 
 const SHIPMENT_STATUSES = [
@@ -43,7 +50,7 @@ export class UpdateShipmentStatusDto {
 const LOGISTICS_PG_POOL = 'LOGISTICS_PG_POOL';
 
 @Injectable()
-export class LogisticsService {
+export class LogisticsService implements OnModuleDestroy {
   private readonly memShipments = new Map<string, {
     id: string; orderId: string; customerId: string; labId: string; courierId?: string | null;
     pickupAddress: string; deliveryAddress: string; status: string; trackingCode: string; updatedAt: string;
@@ -53,6 +60,10 @@ export class LogisticsService {
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
     @Inject(LOGISTICS_PG_POOL) private readonly pool: Pool | null,
   ) {}
+
+  async onModuleDestroy() {
+    await this.eventBus.close();
+  }
 
   async createShipment(dto: CreateShipmentDto, actor: AuthenticatedActor) {
     const trackingCode = `FL-LOG-${randomUUID().slice(0, 8).toUpperCase()}`;
@@ -79,7 +90,7 @@ export class LogisticsService {
   }
 
   async updateStatus(id: string, status: string, actor: AuthenticatedActor) {
-    let shipment: { id: string; orderId: string; status: string; [k: string]: unknown };
+    let shipment: { id: string; orderId: string; customerId: string; labId: string; status: string; [k: string]: unknown };
     if (this.pool) {
       const { rows } = await this.pool.query(
         `UPDATE logistics.shipments SET status = $1, courier_id = COALESCE(courier_id, $2), updated_at = NOW() WHERE id = $3 RETURNING *`,
@@ -106,7 +117,14 @@ export class LogisticsService {
         eventType: DOMAIN_EVENTS.LOGISTICS_STATUS_CHANGED,
         producer: 'logistics-service',
         aggregateId: shipment.id,
-        payload: { shipmentId: shipment.id, orderId: shipment.orderId, status: shipment.status },
+        partitionKey: shipment.orderId,
+        tenantId: shipment.labId,
+        payload: {
+          shipmentId: shipment.id,
+          orderId: shipment.orderId,
+          customerId: shipment.customerId,
+          status: shipment.status,
+        },
       }),
     );
     return shipment;
@@ -186,7 +204,7 @@ export function createLogisticsAppModule(options?: { eventBus?: EventBusPort; us
           options?.eventBus ??
           (config.MESSAGING_MODE === 'memory'
             ? new InMemoryEventBus()
-            : new RabbitMqEventBus(config.RABBITMQ_URL, config.RABBITMQ_EXCHANGE, 'logistics')),
+            : createServiceEventBus(config, 'logistics')),
       },
       {
         provide: APP_GUARD,

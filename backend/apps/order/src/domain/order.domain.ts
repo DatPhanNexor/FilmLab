@@ -132,5 +132,6 @@ export interface OrderRepositoryPort {
   }): Promise<OrderEntity>;
   hasProcessedEvent(eventId: string): Promise<boolean>;
   markOutboxPublished(eventId: string): Promise<void>;
+  findPendingOutbox(limit?: number): Promise<DomainEventEnvelope<unknown>[]>;
   healthCheck(): Promise<'up' | 'down' | 'memory'>;
 }

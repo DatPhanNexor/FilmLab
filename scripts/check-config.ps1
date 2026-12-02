@@ -42,7 +42,7 @@ $checks = @(
     @{ Category='Core'; Key='MEDIA_SIGNING_SECRET'; Kind='secret'; Req='Recommended' },
     @{ Category='Core'; Key='TRUST_PROXY_HOPS'; Kind='str'; Req='Local Default 0' },
     @{ Category='Core'; Key='DATABASE_URL'; Kind='pg'; Req='Local/Host Postgres' },
-    @{ Category='Core'; Key='RABBITMQ_URL'; Kind='str'; Req='Required for Host AMQP' },
+    @{ Category='Core'; Key='KAFKA_BROKERS'; Kind='str'; Req='Required for Apache Kafka' },
     @{ Category='Supabase'; Key='SUPABASE_DATABASE_URL'; Kind='pg'; Req='Required for Mode 4 Cloud' },
     @{ Category='Supabase'; Key='SUPABASE_URL'; Kind='url'; Req='Required for Supabase' },
     @{ Category='Supabase'; Key='SUPABASE_PUBLISHABLE_KEY'; Kind='secret'; Req='Required for Supabase' },

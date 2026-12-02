@@ -5,6 +5,8 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  OnModuleDestroy,
+  OnModuleInit,
 } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { randomUUID } from 'node:crypto';
@@ -41,14 +43,49 @@ export interface CreateOrderRollInput {
 }
 
 @Injectable()
-export class OrderService {
+export class OrderService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new StructuredLogger('order');
+  private outboxTimer?: NodeJS.Timeout;
 
   constructor(
     @Inject(ORDER_REPOSITORY) private readonly repo: OrderRepositoryPort,
     @Inject(LAB_CLIENT) private readonly labClient: LabClientPort,
     @Inject(EVENT_BUS_TOKEN) private readonly eventBus: EventBusPort,
   ) {}
+
+  onModuleInit() {
+    if (process.env.NODE_ENV === 'test' || process.env.JEST_WORKER_ID) return;
+    this.outboxTimer = setInterval(() => {
+      void this.replayPendingOutbox().catch(() => undefined);
+    }, 15_000);
+    this.outboxTimer.unref?.();
+  }
+
+  onModuleDestroy() {
+    if (this.outboxTimer) {
+      clearInterval(this.outboxTimer);
+      this.outboxTimer = undefined;
+    }
+  }
+
+  async replayPendingOutbox(limit = 50): Promise<number> {
+    const pending = await this.repo.findPendingOutbox(limit);
+    let published = 0;
+    for (const evt of pending) {
+      try {
+        await this.eventBus.publish(evt);
+        await this.repo.markOutboxPublished(evt.eventId);
+        published += 1;
+      } catch (err) {
+        this.logger.warn('Order outbox sweep deferred', {
+          eventId: evt.eventId,
+          error: err instanceof Error ? err.message : String(err),
+        });
+        break;
+      }
+    }
+    return published;
+  }
 
   private generateOrderCode(): string {
     const date = new Date().toISOString().slice(2, 10).replace(/-/g, '');
@@ -136,6 +173,7 @@ export class OrderService {
       eventType: DOMAIN_EVENTS.ORDER_CREATED,
       producer: 'order-service',
       aggregateId: orderId,
+      tenantId: validated.labId,
       correlationId,
       payload: {
         orderId,
@@ -243,6 +281,7 @@ export class OrderService {
       eventType: DOMAIN_EVENTS.ORDER_CONFIRMED,
       producer: 'order-service',
       aggregateId: order.id,
+      tenantId: order.labId,
       correlationId: getTraceContext()?.correlationId,
       payload: {
         orderId: order.id,

@@ -13,7 +13,7 @@ import { createNotificationAppModule } from '../../apps/notification/src/app.mod
 import { createMarketplaceAppModule } from '../../apps/marketplace/src/app.module';
 import { createCommunityAppModule } from '../../apps/community/src/app.module';
 import { createReviewAppModule } from '../../apps/review/src/app.module';
-import { createAiAppModule } from '../../apps/ai/src/app.module';
+import { AiOrchestratorService, createAiAppModule } from '../../apps/ai/src/app.module';
 
 describe('FilmLab V10 Additive Product & Geospatial Extensions', () => {
   const JWT_SECRET = 'filmlab-v10-test-jwt-secret-min-32-chars!';
@@ -243,7 +243,8 @@ describe('FilmLab V10 Additive Product & Geospatial Extensions', () => {
       .patch('/api/v1/notifications/read-all')
       .set('Authorization', `Bearer ${custAToken}`)
       .expect(200);
-    expect(readAllRes.body.updated).toBe(1);
+    // 1 scan availability notification from previous test (media.uploaded.v1) + 1 from order.confirmed.v1
+    expect(readAllRes.body.updated).toBe(2);
 
     // Marketplace DARKROOM category + seller edit + sandbox offer (self-offer blocked)
     const listing = await request(mktApp.getHttpServer())
@@ -345,5 +346,135 @@ describe('FilmLab V10 Additive Product & Geospatial Extensions', () => {
       .expect(201);
     expect(injEn.body.blocked).toBe(true);
     expect(injEn.body.answer).toContain('FilmLab AI Assistant');
+  });
+
+  it('Hardening: supports batched ?includeServices=true on GET /api/v1/labs and multi-event Notification unread-count', async () => {
+    const createLabRes = await request(labApp.getHttpServer())
+      .post('/api/v1/labs')
+      .set('Authorization', `Bearer ${labOwnerToken}`)
+      .send({
+        name: 'Batch Services Lab',
+        city: 'Ho Chi Minh City',
+        address: '10 Le Loi, District 1',
+        supportedFormats: ['35mm'],
+        supportedProcesses: ['C-41'],
+        avgTurnaroundHours: 24,
+        supportsPickup: true,
+      })
+      .expect(201);
+
+    await request(labApp.getHttpServer())
+      .patch(`/api/v1/admin/labs/${createLabRes.body.id}/approve`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ status: LabStatus.APPROVED })
+      .expect(200);
+
+    await request(labApp.getHttpServer())
+      .post(`/api/v1/labs/${createLabRes.body.id}/services`)
+      .set('Authorization', `Bearer ${labOwnerToken}`)
+      .send({
+        name: '35mm C-41 Scan',
+        filmFormat: '35mm',
+        processType: 'C-41',
+        scanResolution: 'STANDARD',
+        priceVnd: 80000,
+        turnaroundHours: 24,
+      })
+      .expect(201);
+
+    const batched = await request(labApp.getHttpServer())
+      .get('/api/v1/labs?includeServices=true')
+      .expect(200);
+    const matched = (batched.body.data as Array<{ id: string; services?: unknown[] }>).find(
+      (l) => l.id === createLabRes.body.id,
+    );
+    expect(matched).toBeDefined();
+    expect(matched?.services?.length).toBe(1);
+
+    // Emit stage-changed, media-uploaded, and logistics-status-changed events to NotificationService
+    const targetCustomer = randomUUID();
+    const targetCustToken = await signTestJwt(
+      { userId: targetCustomer, email: 'notif-target@filmlab.local', role: UserRole.CUSTOMER },
+      JWT_SECRET,
+    );
+
+    await bus.publish(
+      createDomainEvent({
+        eventType: DOMAIN_EVENTS.WORKFLOW_STAGE_CHANGED,
+        producer: 'workflow-service',
+        aggregateId: randomUUID(),
+        payload: { customerId: targetCustomer, orderId: randomUUID(), toStage: 'SCANNING' },
+      }),
+    );
+    await bus.publish(
+      createDomainEvent({
+        eventType: DOMAIN_EVENTS.MEDIA_UPLOADED,
+        producer: 'media-service',
+        aggregateId: randomUUID(),
+        payload: { customerId: targetCustomer, orderId: randomUUID() },
+      }),
+    );
+    await bus.publish(
+      createDomainEvent({
+        eventType: DOMAIN_EVENTS.LOGISTICS_STATUS_CHANGED,
+        producer: 'logistics-service',
+        aggregateId: randomUUID(),
+        payload: { customerId: targetCustomer, orderId: randomUUID(), status: 'PICKED_UP' },
+      }),
+    );
+
+    const unreadBefore = await request(notifApp.getHttpServer())
+      .get('/api/v1/notifications/unread-count')
+      .set('Authorization', `Bearer ${targetCustToken}`)
+      .expect(200);
+    expect(unreadBefore.body.unreadCount).toBe(3);
+
+    await request(notifApp.getHttpServer())
+      .patch('/api/v1/notifications/read-all')
+      .set('Authorization', `Bearer ${targetCustToken}`)
+      .expect(200);
+
+    const unreadAfter = await request(notifApp.getHttpServer())
+      .get('/api/v1/notifications/unread-count')
+      .set('Authorization', `Bearer ${targetCustToken}`)
+      .expect(200);
+    expect(unreadAfter.body.unreadCount).toBe(0);
+  });
+
+  it('AI Hybrid Semantic Search retains un-embedded rows alongside 768-dim pgvector rows', async () => {
+    const fakePool = {
+      query: async () => ({
+        rows: [
+          {
+            source_id: 'kb-community-unrelated',
+            source_title: 'Vintage Light Meter Calibration Tips',
+            category: 'TUTORIAL',
+            chunk_text: 'Checking selenium meters outdoors in overcast afternoon light.',
+            embedding_vec: null,
+            cosine_score: 0.22,
+          },
+          {
+            source_id: 'kb-c41-guide',
+            source_title: 'C-41 Color Negative Film Processing Standard',
+            category: 'TUTORIAL',
+            chunk_text: 'C-41 chromogenic process at 38.0C for Kodak Portra 400 and Gold 200.',
+            embedding_vec: null,
+            cosine_score: null,
+          },
+        ],
+      }),
+    };
+    const svc = new AiOrchestratorService(fakePool as never, bus);
+    jest.spyOn(svc.provider, 'generateEmbedding').mockResolvedValueOnce({
+      vector: new Array<number>(768).fill(0.01),
+      dimension: 768,
+      modelId: 'gemini-embedding-001',
+      degraded: false,
+    });
+
+    const res = await svc.semanticSearchKnowledge('C-41 temperature Kodak Portra 400');
+    expect(res.embeddingMode).toContain('gemini-pgvector-768d+64d-hybrid');
+    expect(res.results.map((r) => r.sourceId)).toContain('kb-c41-guide');
+    expect(res.results[0]?.sourceId).toBe('kb-c41-guide');
   });
 });
