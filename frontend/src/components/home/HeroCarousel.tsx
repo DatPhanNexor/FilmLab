@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import { EDITORIAL_PHOTOS, type EditorialPhotoAsset } from '../../assets/images';
 
@@ -43,7 +43,7 @@ export const HERO_SLIDES: readonly HeroSlideConfig[] = [
     photo: EDITORIAL_PHOTOS.heroDigitalArchive,
     primaryTo: '/customer/archive',
     secondaryTo: '/community',
-    imageClassName: 'fl-editorial-img fl-hero-img-reveal fl-editorial-img--top',
+    imageClassName: 'fl-editorial-img fl-editorial-img--top',
   },
   {
     key: 'ai',
@@ -53,7 +53,7 @@ export const HERO_SLIDES: readonly HeroSlideConfig[] = [
   },
 ] as const;
 
-const AUTOPLAY_INTERVAL_MS = 7000;
+export const HERO_AUTOPLAY_INTERVAL_MS = 5500;
 const SWIPE_THRESHOLD_PX = 42;
 
 function getPrefersReducedMotion(): boolean {
@@ -67,15 +67,17 @@ export function HeroCarousel() {
   const { t } = useTranslation(['common']);
   const { user } = useAuth();
   const isAuthenticated = Boolean(user);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(getPrefersReducedMotion);
-  const [isAutoplayEnabled, setIsAutoplayEnabled] = useState<boolean>(() => !getPrefersReducedMotion());
+  const [isExplicitlyPaused, setIsExplicitlyPaused] = useState<boolean>(() => getPrefersReducedMotion());
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedInside, setIsFocusedInside] = useState(false);
   const [isDocumentHidden, setIsDocumentHidden] = useState<boolean>(
     () => typeof document !== 'undefined' && document.visibilityState === 'hidden',
   );
   const [announceManualChange, setAnnounceManualChange] = useState(false);
+  const [cycleNonce, setCycleNonce] = useState(0);
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const preloadedSrcsRef = useRef<Set<string>>(new Set([HERO_SLIDES[0].photo.src]));
@@ -83,7 +85,7 @@ export function HeroCarousel() {
   const slideCount = HERO_SLIDES.length;
   const activeSlide = HERO_SLIDES[activeIndex];
   const isActivelyRotating =
-    isAutoplayEnabled && !prefersReducedMotion && !isHovered && !isFocusedInside && !isDocumentHidden;
+    !isExplicitlyPaused && !prefersReducedMotion && !isHovered && !isFocusedInside && !isDocumentHidden;
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -91,7 +93,7 @@ export function HeroCarousel() {
     const onMotionChange = (event: MediaQueryListEvent) => {
       setPrefersReducedMotion(event.matches);
       if (event.matches) {
-        setIsAutoplayEnabled(false);
+        setIsExplicitlyPaused(true);
       }
     };
     if (typeof mq.addEventListener === 'function') {
@@ -115,11 +117,11 @@ export function HeroCarousel() {
     const timer = window.setInterval(() => {
       setAnnounceManualChange(false);
       setActiveIndex((prev) => (prev + 1) % slideCount);
-    }, AUTOPLAY_INTERVAL_MS);
+    }, HERO_AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [isActivelyRotating, slideCount]);
+  }, [isActivelyRotating, slideCount, cycleNonce]);
 
-  // Sensibly preload only the immediate next slide rather than eagerly loading all high-res assets upfront
+  // Preload only the immediate next slide rather than downloading every image upfront
   useEffect(() => {
     if (typeof window === 'undefined' || typeof Image === 'undefined') return;
     const nextSlide = HERO_SLIDES[(activeIndex + 1) % slideCount];
@@ -129,29 +131,22 @@ export function HeroCarousel() {
     preloadedSrcsRef.current.add(nextSlide.photo.src);
   }, [activeIndex, slideCount]);
 
-  const stopAutoplayAndNavigate = useCallback(
+  const navigateToSlide = useCallback(
     (nextIndex: number) => {
-      setIsAutoplayEnabled(false);
       setAnnounceManualChange(true);
       setActiveIndex(((nextIndex % slideCount) + slideCount) % slideCount);
+      setCycleNonce((n) => n + 1);
     },
     [slideCount],
   );
 
-  const handleNext = useCallback(() => {
-    stopAutoplayAndNavigate(activeIndex + 1);
-  }, [activeIndex, stopAutoplayAndNavigate]);
-
-  const handlePrev = useCallback(() => {
-    stopAutoplayAndNavigate(activeIndex - 1);
-  }, [activeIndex, stopAutoplayAndNavigate]);
-
   const handleToggleAutoplay = useCallback(() => {
-    setIsAutoplayEnabled((prev) => {
-      const next = !prev;
-      setAnnounceManualChange(!next);
-      return next;
+    setIsExplicitlyPaused((prev) => {
+      const nextPaused = !prev;
+      setAnnounceManualChange(nextPaused);
+      return nextPaused;
     });
+    setCycleNonce((n) => n + 1);
   }, []);
 
   const handleRegionKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
@@ -159,16 +154,16 @@ export function HeroCarousel() {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      handleNext();
+      navigateToSlide(activeIndex + 1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      handlePrev();
+      navigateToSlide(activeIndex - 1);
     } else if (e.key === 'Home') {
       e.preventDefault();
-      stopAutoplayAndNavigate(0);
+      navigateToSlide(0);
     } else if (e.key === 'End') {
       e.preventDefault();
-      stopAutoplayAndNavigate(slideCount - 1);
+      navigateToSlide(slideCount - 1);
     }
   };
 
@@ -186,11 +181,7 @@ export function HeroCarousel() {
     const dx = pt.clientX - start.x;
     const dy = pt.clientY - start.y;
     if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
+      navigateToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
     }
   };
 
@@ -233,6 +224,7 @@ export function HeroCarousel() {
       aria-label={t('common:home.carousel.regionLabel')}
       className="fl-hero-carousel"
       data-slide-key={activeSlide.key}
+      data-autoplay-active={isActivelyRotating ? 'true' : 'false'}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={handleFocusCapture}
@@ -241,7 +233,6 @@ export function HeroCarousel() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Active Slide Viewport — aria-live stays "off" during auto-rotation to prevent repeated SR interruptions */}
       <div
         role="group"
         aria-roledescription="slide"
@@ -249,7 +240,7 @@ export function HeroCarousel() {
         aria-live={announceManualChange && !isActivelyRotating ? 'polite' : 'off'}
         className="fl-hero-grid"
       >
-        <div className="fl-hero-copy">
+        <div key={activeSlide.key} className="fl-hero-copy">
           <span className="fl-eyebrow">{t(`common:home.carousel.slides.${activeSlide.key}.eyebrow`)}</span>
           <h1 className="fl-hero-title">
             {t(`common:home.carousel.slides.${activeSlide.key}.title`)}
@@ -268,32 +259,40 @@ export function HeroCarousel() {
           </div>
         </div>
 
-        <figure className="fl-editorial-frame" style={{ margin: 0 }}>
-          <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden' }}>
-            <img
-              key={activeSlide.key}
-              src={activeSlide.photo.src}
-              alt={t(`common:home.carousel.slides.${activeSlide.key}.photoAlt`)}
-              width={activeSlide.photo.width}
-              height={activeSlide.photo.height}
-              sizes="(max-width: 1024px) 100vw, 56vw"
-              loading="eager"
-              fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
-              decoding="async"
-              className={activeSlide.imageClassName ?? 'fl-editorial-img fl-hero-img-reveal'}
-            />
-          </div>
-          <figcaption className="fl-caption-bar">
-            <span>{t(`common:home.carousel.slides.${activeSlide.key}.caption`)}</span>
-            <span style={{ color: 'var(--fl-accent-bronze)', fontWeight: 600, flexShrink: 0 }}>
-              {t(`common:home.carousel.slides.${activeSlide.key}.meta`)}
-            </span>
-          </figcaption>
-        </figure>
+        {/* Smooth GPU crossfade & subtle depth stack across all 5 unique photographs */}
+        <div className="fl-hero-stage-media">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isCurrent = idx === activeIndex;
+            const isImmediateNext = idx === (activeIndex + 1) % slideCount;
+            return (
+              <div
+                key={slide.key}
+                aria-hidden={isCurrent ? undefined : 'true'}
+                className={
+                  isCurrent
+                    ? 'fl-hero-slide-layer fl-hero-slide-layer--active'
+                    : 'fl-hero-slide-layer'
+                }
+              >
+                <img
+                  src={slide.photo.src}
+                  alt={isCurrent ? t(`common:home.carousel.slides.${slide.key}.photoAlt`) : ''}
+                  width={slide.photo.width}
+                  height={slide.photo.height}
+                  sizes="(max-width: 1024px) 100vw, 54vw"
+                  loading={idx === 0 || isCurrent || isImmediateNext ? 'eager' : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  decoding="async"
+                  className={slide.imageClassName ?? 'fl-editorial-img'}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Synchronized Carousel Controls: Pagination Dots + Active Pill + Slide Number + Pause/Play + Prev/Next */}
-      <div className="fl-carousel-controls" style={{ position: 'relative', zIndex: 1 }}>
+      {/* Minimal 5 clickable progress pills + discreet Pause/Play control */}
+      <div className="fl-carousel-controls">
         <div
           role="group"
           aria-label={t('common:home.carousel.chooseSlide')}
@@ -310,59 +309,49 @@ export function HeroCarousel() {
                 aria-label={`${t('common:home.carousel.slideOf', { current: idx + 1, total: slideCount })}: ${slideTitle}`}
                 aria-current={isCurrent ? 'true' : undefined}
                 data-active={isCurrent ? 'true' : 'false'}
-                onClick={() => stopAutoplayAndNavigate(idx)}
+                onClick={() => navigateToSlide(idx)}
               >
                 <span
                   aria-hidden="true"
                   className={isCurrent ? 'fl-carousel-dot fl-carousel-dot--active' : 'fl-carousel-dot'}
-                />
+                >
+                  {isCurrent && (
+                    <span
+                      key={`${activeSlide.key}-${cycleNonce}`}
+                      className={
+                        isActivelyRotating
+                          ? 'fl-hero-progress-fill fl-hero-progress-fill--running'
+                          : 'fl-hero-progress-fill'
+                      }
+                    />
+                  )}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <div className="fl-carousel-nav-group">
-          <span className="fl-carousel-counter" data-testid="hero-carousel-counter">
-            {activeIndex + 1} / {slideCount}
-          </span>
-          <button
-            type="button"
-            className="fl-carousel-icon-btn"
-            onClick={handleToggleAutoplay}
-            aria-pressed={!isAutoplayEnabled}
-            aria-label={
-              isAutoplayEnabled
-                ? t('common:home.carousel.pauseAutoplay')
-                : t('common:home.carousel.playAutoplay')
-            }
-            title={
-              isAutoplayEnabled
-                ? t('common:home.carousel.pauseAutoplay')
-                : t('common:home.carousel.playAutoplay')
-            }
-          >
-            {isAutoplayEnabled ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            className="fl-carousel-icon-btn"
-            onClick={handlePrev}
-            aria-label={t('common:home.carousel.prevSlide')}
-            title={t('common:home.carousel.prevSlide')}
-          >
-            <ChevronLeft size={16} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="fl-carousel-icon-btn"
-            onClick={handleNext}
-            aria-label={t('common:home.carousel.nextSlide')}
-            title={t('common:home.carousel.nextSlide')}
-          >
-            <ChevronRight size={16} aria-hidden="true" />
-          </button>
-        </div>
+        <button
+          type="button"
+          className="fl-carousel-icon-btn"
+          onClick={handleToggleAutoplay}
+          aria-pressed={isExplicitlyPaused}
+          aria-label={
+            isExplicitlyPaused
+              ? t('common:home.carousel.playAutoplay')
+              : t('common:home.carousel.pauseAutoplay')
+          }
+          title={
+            isExplicitlyPaused
+              ? t('common:home.carousel.playAutoplay')
+              : t('common:home.carousel.pauseAutoplay')
+          }
+        >
+          {isExplicitlyPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );
 }
+
+export default HeroCarousel;

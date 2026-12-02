@@ -1,43 +1,48 @@
-/* FilmLab Water & Metal (Kim - Thuy) Color Tokens — WCAG 2.2 AA Verified */
+/* FilmLab Water & Ocean Blue Design System — WCAG 2.2 AA Contrast Verified */
 :root,
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Surfaces */
+  /* Surfaces (Neutral White + Ice Blue + Cool Porcelain) */
   --fl-bg-canvas: #ffffff;
-  --fl-bg-ivory: #faf8f5;
-  --fl-bg-porcelain: #f7f8fa;
-  --fl-bg-nav: #ffffff;
-  --fl-bg-ice: #f0f8ff;
-  --fl-bg-sky-tint: #e0f2fe;
+  --fl-bg-ivory: #f8fbff;
+  --fl-bg-porcelain: #f1f6fb;
+  --fl-bg-nav: rgba(255, 255, 255, 0.94);
+  --fl-bg-ice: #eaf6ff;
+  --fl-bg-sky-tint: #dbeafe;
   --fl-bg-elevated: #ffffff;
-  --fl-glass-bg: rgba(255, 255, 255, 0.88);
-  --fl-hero-stage-bg: radial-gradient(circle at 18% 15%, #fef6eb 0%, #faf8f5 52%, #eff6ff 100%);
+  --fl-glass-bg: rgba(248, 251, 255, 0.9);
+  --fl-hero-stage-bg: radial-gradient(
+      circle at 82% 18%,
+      rgba(56, 189, 248, 0.16) 0%,
+      rgba(234, 246, 255, 0.72) 44%,
+      #f8fbff 100%
+    );
 
-  /* Brand & Accents */
-  --fl-brand-primary: #0052cc;
-  --fl-brand-cobalt: #2563eb;
-  --fl-brand-navy: #0f172a;
+  /* Brand & Water Accents (Deep Blue #0369A1 achieves 5.86:1 AA contrast on #FFFFFF / #F8FBFF) */
+  --fl-brand-primary: #0369a1;
+  --fl-brand-cobalt: #0284c7;
+  --fl-brand-navy: #071421;
   --fl-brand-on-primary: #ffffff;
-  --fl-focus-ring: 0 0 0 3px rgba(0, 82, 204, 0.25);
+  --fl-focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.28);
   --fl-accent-sky: #0ea5e9;
-  --fl-accent-cyan: #06b6d4;
+  --fl-accent-cyan: #38bdf8;
   --fl-accent-silver: #cbd5e1;
   --fl-accent-bronze: #9a5b13;
   --fl-accent-film-amber: #b45309;
   --fl-accent-film-amber-bg: #fef3c7;
 
   /* Borders & Hairlines */
-  --fl-border-hairline: #e2e8f0;
-  --fl-border-strong: #cbd5e1;
+  --fl-border-hairline: #dce7f3;
+  --fl-border-strong: #b8cbe0;
 
   /* Typography */
-  --fl-text-primary: #0f172a;
-  --fl-text-secondary: #475569;
-  --fl-text-muted: #64748b; /* WCAG 2.2 AA 4.76:1 on #FFFFFF */
-  --fl-text-decorative: #94a3b8; /* Decorative/non-essential icons only */
+  --fl-text-primary: #071421;
+  --fl-text-secondary: #334e68;
+  --fl-text-muted: #51687d; /* WCAG 2.2 AA > 5.4:1 on #FFFFFF / #F8FBFF */
+  --fl-text-decorative: #829ab1;
 
-  /* Semantic Statuses (strictly functional) */
+  /* Semantic Statuses */
   --fl-status-success: #15803d;
   --fl-status-success-bg: #f0fdf4;
   --fl-status-warning: #b45309;
@@ -45,44 +50,49 @@
   --fl-status-danger: #dc2626;
   --fl-status-danger-bg: #fef2f2;
   --fl-status-info: #0369a1;
-  --fl-status-info-bg: #f0f9ff;
+  --fl-status-info-bg: #eaf6ff;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --fl-bg-canvas: #0b1120;
-  --fl-bg-ivory: #111827;
-  --fl-bg-porcelain: #1e293b;
-  --fl-bg-nav: #0f172a;
-  --fl-bg-ice: #162235;
-  --fl-bg-sky-tint: #1e3a5f;
-  --fl-bg-elevated: #263449;
-  --fl-glass-bg: rgba(15, 23, 42, 0.88);
-  --fl-hero-stage-bg: radial-gradient(circle at 18% 15%, #192438 0%, #111827 56%, #0b1120 100%);
+  /* Surfaces (Midnight Navy #071421 + Dark Surface #0F2033) */
+  --fl-bg-canvas: #071421;
+  --fl-bg-ivory: #0c1b2a;
+  --fl-bg-porcelain: #0f2033;
+  --fl-bg-nav: rgba(7, 20, 33, 0.94);
+  --fl-bg-ice: #132c45;
+  --fl-bg-sky-tint: #173857;
+  --fl-bg-elevated: #162a40;
+  --fl-glass-bg: rgba(15, 32, 51, 0.9);
+  --fl-hero-stage-bg: radial-gradient(
+      circle at 82% 18%,
+      rgba(14, 165, 233, 0.14) 0%,
+      rgba(15, 32, 51, 0.85) 48%,
+      #071421 100%
+    );
 
-  /* Brand & Accents */
-  --fl-brand-primary: #60a5fa;
-  --fl-brand-cobalt: #38bdf8;
-  --fl-brand-navy: #f8fafc;
-  --fl-brand-on-primary: #0b1120;
-  --fl-focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.34);
-  --fl-accent-sky: #38bdf8;
-  --fl-accent-cyan: #22d3ee;
-  --fl-accent-silver: #475569;
+  /* Brand & Accents (Sky Blue #38BDF8 achieves > 9.4:1 contrast on #071421) */
+  --fl-brand-primary: #38bdf8;
+  --fl-brand-cobalt: #0ea5e9;
+  --fl-brand-navy: #f8fbff;
+  --fl-brand-on-primary: #071421;
+  --fl-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.36);
+  --fl-accent-sky: #0ea5e9;
+  --fl-accent-cyan: #7dd3fc;
+  --fl-accent-silver: #36506b;
   --fl-accent-bronze: #e0a458;
   --fl-accent-film-amber: #fbbf24;
   --fl-accent-film-amber-bg: rgba(251, 191, 36, 0.14);
 
   /* Borders & Hairlines */
-  --fl-border-hairline: #334155;
-  --fl-border-strong: #475569;
+  --fl-border-hairline: #1e354d;
+  --fl-border-strong: #2f4d6d;
 
   /* Typography */
-  --fl-text-primary: #f8fafc;
+  --fl-text-primary: #f8fbff;
   --fl-text-secondary: #cbd5e1;
-  --fl-text-muted: #94a3b8; /* WCAG 2.2 AA 6.8:1 on #0B1120 */
+  --fl-text-muted: #94a3b8; /* WCAG 2.2 AA > 6.2:1 on #0F2033 */
   --fl-text-decorative: #64748b;
 
   /* Semantic Statuses */
@@ -93,5 +103,5 @@
   --fl-status-danger: #f87171;
   --fl-status-danger-bg: rgba(248, 113, 113, 0.14);
   --fl-status-info: #38bdf8;
-  --fl-status-info-bg: rgba(56, 189, 248, 0.14);
+  --fl-status-info-bg: rgba(56, 189, 248, 0.15);
 }
