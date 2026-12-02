@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:e193d564-a360-46e4-a431-c481fae9d4f7",
+  "serialNumber": "urn:uuid:0c00d68b-c72c-45d8-b182-61993efcc42c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-28T14:44:25+00:00",
+    "timestamp": "2026-12-02T04:21:05+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "71c3ca24-15b5-4cc1-83fc-d642f2930c40",
+      "bom-ref": "c0cff49b-eee6-4ad5-b6eb-586bb228559c",
       "type": "application",
       "name": "D:/Project/FilmLab",
       "properties": [
@@ -33,215 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "0b72fbae-ec71-4775-9f99-7752264d418d",
-      "type": "application",
-      "name": "backend/package-lock.json",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "40ef20fe-c013-4127-b707-78585ccf6d99",
-      "type": "library",
-      "name": "internmap",
-      "version": "2.0.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ],
-      "purl": "pkg:npm/internmap@2.0.3",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "internmap@2.0.3"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "44f71252-1dd4-493e-87eb-0f1581c14972",
-      "type": "library",
-      "name": "es-toolkit",
-      "version": "1.53.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/es-toolkit@1.53.2",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "es-toolkit@1.53.2"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "54f38331-d247-48ea-8e6c-ce629472aa05",
-      "type": "library",
-      "name": "scheduler",
-      "version": "0.28.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/scheduler@0.28.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "scheduler@0.28.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "575b946d-fad0-4fbc-9e76-144933e02674",
-      "type": "library",
-      "name": "es-toolkit",
-      "version": "1.53.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/es-toolkit@1.53.2",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "es-toolkit@1.53.2"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "61eeee42-db60-47de-8e66-10c16b8fac96",
-      "type": "library",
-      "name": "react-dom",
-      "version": "19.3.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/react-dom@19.3.1",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "react-dom@19.3.1"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "6ab47bc5-872f-41cf-84ee-64e1ef33c412",
-      "type": "library",
-      "name": "typescript",
-      "version": "5.9.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:npm/typescript@5.9.3",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "typescript@5.9.3"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "81b6f084-8f6b-462a-80a0-164c75e90595",
-      "type": "library",
-      "name": "scheduler",
-      "version": "0.28.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/scheduler@0.28.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "scheduler@0.28.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "8fa2ef64-6723-4647-a7ca-189bd25c659d",
-      "type": "library",
-      "group": "@types",
-      "name": "d3-path",
-      "version": "3.1.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/d3-path@3.1.1",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "@types/d3-path@3.1.1"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "9b884e7b-6938-4378-87bc-130d2da136b0",
+      "bom-ref": "0522f95a-cf95-47df-8926-2dfc37542283",
       "type": "application",
       "name": "frontend/package-lock.json",
       "properties": [
@@ -256,10 +48,10 @@
       ]
     },
     {
-      "bom-ref": "a26e4434-e22f-4fd8-bfd8-f534ee7d18ff",
+      "bom-ref": "060f9ead-9abe-414e-8bca-0d8f2e566a2d",
       "type": "library",
-      "name": "zod",
-      "version": "4.6.7",
+      "name": "scheduler",
+      "version": "0.28.0",
       "licenses": [
         {
           "license": {
@@ -267,11 +59,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/zod@4.6.7",
+      "purl": "pkg:npm/scheduler@0.28.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "zod@4.6.7"
+          "value": "scheduler@0.28.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -280,7 +72,7 @@
       ]
     },
     {
-      "bom-ref": "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
+      "bom-ref": "06561589-d491-464a-91d6-19ab27bd896c",
       "type": "library",
       "name": "typescript",
       "version": "5.9.3",
@@ -304,55 +96,7 @@
       ]
     },
     {
-      "bom-ref": "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
-      "type": "library",
-      "name": "react",
-      "version": "19.3.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/react@19.3.1",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "react@19.3.1"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "bcd15200-3cf9-4c67-be7b-a0ba5fcd19d3",
-      "type": "library",
-      "name": "zod",
-      "version": "4.6.7",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/zod@4.6.7",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "zod@4.6.7"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "bf2e710a-a0f9-40af-8a2b-e635625ef2ef",
+      "bom-ref": "066b0fe2-b39e-4e59-86de-06ccd13078ef",
       "type": "library",
       "group": "@types",
       "name": "d3-path",
@@ -377,46 +121,7 @@
       ]
     },
     {
-      "bom-ref": "bfe2ec0c-a6ba-4630-b5dc-afdd345e3f49",
-      "type": "library",
-      "name": "csstype",
-      "version": "3.2.4",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/csstype@3.2.4",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "csstype@3.2.4"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "cc1b19d6-93a9-4989-bf0f-f21c1dc279db",
-      "type": "application",
-      "name": "mobile/pubspec.lock",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "pub"
-        }
-      ]
-    },
-    {
-      "bom-ref": "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
+      "bom-ref": "0a11b20f-566d-4387-849e-1d8506052433",
       "type": "library",
       "name": "react-dom",
       "version": "19.3.1",
@@ -440,23 +145,22 @@
       ]
     },
     {
-      "bom-ref": "d946e650-0e57-4117-9d69-2425ce45891e",
+      "bom-ref": "0f4cbee9-36d3-4267-a32a-26a5dd940414",
       "type": "library",
-      "group": "@standard-schema",
-      "name": "spec",
-      "version": "1.1.0",
+      "name": "internmap",
+      "version": "2.0.3",
       "licenses": [
         {
           "license": {
-            "id": "MIT"
+            "id": "ISC"
           }
         }
       ],
-      "purl": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "purl": "pkg:npm/internmap@2.0.3",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "@standard-schema/spec@1.1.0"
+          "value": "internmap@2.0.3"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -465,10 +169,11 @@
       ]
     },
     {
-      "bom-ref": "ec54878a-a398-4ce0-a681-51e313bec967",
+      "bom-ref": "212f06be-a9e2-4dcd-b19e-b55da7a955a6",
       "type": "library",
-      "name": "csstype",
-      "version": "3.2.4",
+      "group": "@types",
+      "name": "geojson",
+      "version": "7946.0.16",
       "licenses": [
         {
           "license": {
@@ -476,11 +181,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/csstype@3.2.4",
+      "purl": "pkg:npm/%40types/geojson@7946.0.16",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "csstype@3.2.4"
+          "value": "@types/geojson@7946.0.16"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -489,7 +194,7 @@
       ]
     },
     {
-      "bom-ref": "ed301e46-5385-48e1-9049-ca68cb543b12",
+      "bom-ref": "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
       "type": "library",
       "name": "react",
       "version": "19.3.1",
@@ -513,7 +218,216 @@
       ]
     },
     {
-      "bom-ref": "f647a1d3-94c4-4220-8783-efbf7c9284da",
+      "bom-ref": "46f34c77-96f6-4913-9dfb-2d0fa840528a",
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/zod@4.6.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "zod@4.6.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "49d48f43-f04a-4a1b-ac32-b03d388267a2",
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "react-dom@19.3.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "5345d6fb-2fe7-4f53-9238-82220b933520",
+      "type": "library",
+      "name": "csstype",
+      "version": "3.2.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/csstype@3.2.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "csstype@3.2.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "58f500e1-bb06-4926-a39b-646a2470354a",
+      "type": "library",
+      "group": "@types",
+      "name": "d3-path",
+      "version": "3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/d3-path@3.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "@types/d3-path@3.1.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "5afff121-68cb-4715-84a5-b21941bcbda6",
+      "type": "application",
+      "name": "backend/package-lock.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "5e3fec23-cb09-4e8e-ae6b-7c19050a3558",
+      "type": "library",
+      "name": "internmap",
+      "version": "2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/internmap@2.0.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "internmap@2.0.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "67628628-8209-40ba-aebf-af66c1d89eed",
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react@19.3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "react@19.3.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "7fa2e329-e274-4595-b76b-1665f68e7197",
+      "type": "library",
+      "name": "typescript",
+      "version": "5.9.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/typescript@5.9.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "typescript@5.9.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "82bb302d-3b1d-4ad7-b67f-62e278e7afb4",
+      "type": "library",
+      "group": "@types",
+      "name": "geojson",
+      "version": "7946.0.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/geojson@7946.0.16",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "@types/geojson@7946.0.16"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "8a01386e-6447-45ee-b279-cd998752eda7",
       "type": "library",
       "group": "@standard-schema",
       "name": "spec",
@@ -538,26 +452,162 @@
       ]
     },
     {
-      "bom-ref": "f8298718-0c41-46e8-b8ec-38a8532effe7",
+      "bom-ref": "8ed08a83-7dd7-4b4a-9d07-2cfa175856a0",
       "type": "library",
-      "name": "internmap",
-      "version": "2.0.3",
+      "name": "es-toolkit",
+      "version": "1.53.2",
       "licenses": [
         {
           "license": {
-            "id": "ISC"
+            "id": "MIT"
           }
         }
       ],
-      "purl": "pkg:npm/internmap@2.0.3",
+      "purl": "pkg:npm/es-toolkit@1.53.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "internmap@2.0.3"
+          "value": "es-toolkit@1.53.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "8f69135b-bd27-4ac7-af99-5d873f1491bb",
+      "type": "library",
+      "name": "csstype",
+      "version": "3.2.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/csstype@3.2.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "csstype@3.2.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "9d790478-4742-41da-a323-808cef75aa4b",
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "scheduler@0.28.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a75033bd-5bde-4129-b95f-0551acf34cb4",
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/zod@4.6.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "zod@4.6.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "cef64ad3-1b11-4692-97af-9b1855dea117",
+      "type": "library",
+      "name": "es-toolkit",
+      "version": "1.53.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/es-toolkit@1.53.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "es-toolkit@1.53.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ddb8aa39-48e6-4de6-bab3-1b9566ae18b3",
+      "type": "library",
+      "group": "@standard-schema",
+      "name": "spec",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "@standard-schema/spec@1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "feee66b5-2636-48b1-8520-1c5363fcca8a",
+      "type": "application",
+      "name": "mobile/pubspec.lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pub"
         }
       ]
     },
@@ -2112,11 +2162,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/%40types/geojson@7946.0.16",
+      "bom-ref": "pkg:npm/%40types/leaflet@1.9.23",
       "type": "library",
       "group": "@types",
-      "name": "geojson",
-      "version": "7946.0.16",
+      "name": "leaflet",
+      "version": "1.9.23",
       "licenses": [
         {
           "license": {
@@ -2124,11 +2174,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40types/geojson@7946.0.16",
+      "purl": "pkg:npm/%40types/leaflet@1.9.23",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "@types/geojson@7946.0.16"
+          "value": "@types/leaflet@1.9.23"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2583,30 +2633,6 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/amqplib@0.10.9",
-      "type": "library",
-      "name": "amqplib",
-      "version": "0.10.9",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/amqplib@0.10.9",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "amqplib@0.10.9"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
       "bom-ref": "pkg:npm/append-field@1.0.0",
       "type": "library",
       "name": "append-field",
@@ -2719,30 +2745,6 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "body-parser@2.4.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkg:npm/buffer-more-ints@1.0.0",
-      "type": "library",
-      "name": "buffer-more-ints",
-      "version": "1.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/buffer-more-ints@1.0.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "buffer-more-ints@1.0.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -3176,10 +3178,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/cross-spawn@7.0.6",
+      "bom-ref": "pkg:npm/cross-spawn@7.1.2",
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "licenses": [
         {
           "license": {
@@ -3187,11 +3189,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "cross-spawn@7.0.6"
+          "value": "cross-spawn@7.1.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -5288,6 +5290,54 @@
       ]
     },
     {
+      "bom-ref": "pkg:npm/kafkajs@2.2.4",
+      "type": "library",
+      "name": "kafkajs",
+      "version": "2.2.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/kafkajs@2.2.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "kafkajs@2.2.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/leaflet@1.9.4",
+      "type": "library",
+      "name": "leaflet",
+      "version": "1.9.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/leaflet@1.9.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "leaflet@1.9.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:npm/libphonenumber-js@1.13.17",
       "type": "library",
       "name": "libphonenumber-js",
@@ -6464,30 +6514,6 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/querystringify@2.2.0",
-      "type": "library",
-      "name": "querystringify",
-      "version": "2.2.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/querystringify@2.2.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "querystringify@2.2.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
       "bom-ref": "pkg:npm/range-parser@1.3.0",
       "type": "library",
       "name": "range-parser",
@@ -6864,30 +6890,6 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "require-from-string@2.0.2"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkg:npm/requires-port@1.0.0",
-      "type": "library",
-      "name": "requires-port",
-      "version": "1.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/requires-port@1.0.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "requires-port@1.0.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -7769,30 +7771,6 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "unpipe@1.0.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkg:npm/url-parse@1.5.10",
-      "type": "library",
-      "name": "url-parse",
-      "version": "1.5.10",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/url-parse@1.5.10",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "url-parse@1.5.10"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -9207,10 +9185,80 @@
   ],
   "dependencies": [
     {
-      "ref": "0b72fbae-ec71-4775-9f99-7752264d418d",
+      "ref": "0522f95a-cf95-47df-8926-2dfc37542283",
       "dependsOn": [
-        "a26e4434-e22f-4fd8-bfd8-f534ee7d18ff",
-        "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
+        "06561589-d491-464a-91d6-19ab27bd896c",
+        "0a11b20f-566d-4387-849e-1d8506052433",
+        "46f34c77-96f6-4913-9dfb-2d0fa840528a",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
+        "pkg:npm/%40hookform/resolvers@5.2.2",
+        "pkg:npm/%40tanstack/react-query@5.108.4",
+        "pkg:npm/%40types/leaflet@1.9.23",
+        "pkg:npm/%40types/react@19.2.2",
+        "pkg:npm/i18next@27.2.9",
+        "pkg:npm/leaflet@1.9.4",
+        "pkg:npm/lucide-react@1.81.0",
+        "pkg:npm/react-hook-form@7.92.0",
+        "pkg:npm/react-i18next@18.0.3",
+        "pkg:npm/react-router-dom@7.18.7",
+        "pkg:npm/recharts@3.11.1"
+      ]
+    },
+    {
+      "ref": "060f9ead-9abe-414e-8bca-0d8f2e566a2d",
+      "dependsOn": []
+    },
+    {
+      "ref": "06561589-d491-464a-91d6-19ab27bd896c",
+      "dependsOn": []
+    },
+    {
+      "ref": "066b0fe2-b39e-4e59-86de-06ccd13078ef",
+      "dependsOn": []
+    },
+    {
+      "ref": "0a11b20f-566d-4387-849e-1d8506052433",
+      "dependsOn": [
+        "67628628-8209-40ba-aebf-af66c1d89eed",
+        "9d790478-4742-41da-a323-808cef75aa4b"
+      ]
+    },
+    {
+      "ref": "0f4cbee9-36d3-4267-a32a-26a5dd940414",
+      "dependsOn": []
+    },
+    {
+      "ref": "212f06be-a9e2-4dcd-b19e-b55da7a955a6",
+      "dependsOn": []
+    },
+    {
+      "ref": "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
+      "dependsOn": []
+    },
+    {
+      "ref": "46f34c77-96f6-4913-9dfb-2d0fa840528a",
+      "dependsOn": []
+    },
+    {
+      "ref": "49d48f43-f04a-4a1b-ac32-b03d388267a2",
+      "dependsOn": [
+        "060f9ead-9abe-414e-8bca-0d8f2e566a2d",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1"
+      ]
+    },
+    {
+      "ref": "5345d6fb-2fe7-4f53-9238-82220b933520",
+      "dependsOn": []
+    },
+    {
+      "ref": "58f500e1-bb06-4926-a39b-646a2470354a",
+      "dependsOn": []
+    },
+    {
+      "ref": "5afff121-68cb-4715-84a5-b21941bcbda6",
+      "dependsOn": [
+        "7fa2e329-e274-4595-b76b-1665f68e7197",
+        "a75033bd-5bde-4129-b95f-0551acf34cb4",
         "pkg:npm/%40nestjs/common@12.6.3",
         "pkg:npm/%40nestjs/core@12.6.3",
         "pkg:npm/%40nestjs/platform-express@12.6.3",
@@ -9220,11 +9268,11 @@
         "pkg:npm/%40prisma/client@7.10.1",
         "pkg:npm/%40types/node@24.0.0",
         "pkg:npm/%40types/pg@8.20.0",
-        "pkg:npm/amqplib@0.10.9",
         "pkg:npm/class-transformer@0.5.1",
         "pkg:npm/class-validator@0.15.1",
         "pkg:npm/helmet@8.3.0",
         "pkg:npm/jose@6.2.18",
+        "pkg:npm/kafkajs@2.2.4",
         "pkg:npm/pg@8.23.1",
         "pkg:npm/prisma@7.10.1",
         "pkg:npm/reflect-metadata@0.2.2",
@@ -9232,92 +9280,59 @@
       ]
     },
     {
-      "ref": "40ef20fe-c013-4127-b707-78585ccf6d99",
+      "ref": "5e3fec23-cb09-4e8e-ae6b-7c19050a3558",
       "dependsOn": []
     },
     {
-      "ref": "44f71252-1dd4-493e-87eb-0f1581c14972",
+      "ref": "67628628-8209-40ba-aebf-af66c1d89eed",
       "dependsOn": []
     },
     {
-      "ref": "54f38331-d247-48ea-8e6c-ce629472aa05",
+      "ref": "7fa2e329-e274-4595-b76b-1665f68e7197",
       "dependsOn": []
     },
     {
-      "ref": "575b946d-fad0-4fbc-9e76-144933e02674",
+      "ref": "82bb302d-3b1d-4ad7-b67f-62e278e7afb4",
       "dependsOn": []
     },
     {
-      "ref": "61eeee42-db60-47de-8e66-10c16b8fac96",
+      "ref": "8a01386e-6447-45ee-b279-cd998752eda7",
+      "dependsOn": []
+    },
+    {
+      "ref": "8ed08a83-7dd7-4b4a-9d07-2cfa175856a0",
+      "dependsOn": []
+    },
+    {
+      "ref": "8f69135b-bd27-4ac7-af99-5d873f1491bb",
+      "dependsOn": []
+    },
+    {
+      "ref": "9d790478-4742-41da-a323-808cef75aa4b",
+      "dependsOn": []
+    },
+    {
+      "ref": "a75033bd-5bde-4129-b95f-0551acf34cb4",
+      "dependsOn": []
+    },
+    {
+      "ref": "c0cff49b-eee6-4ad5-b6eb-586bb228559c",
       "dependsOn": [
-        "81b6f084-8f6b-462a-80a0-164c75e90595",
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114"
+        "0522f95a-cf95-47df-8926-2dfc37542283",
+        "5afff121-68cb-4715-84a5-b21941bcbda6",
+        "feee66b5-2636-48b1-8520-1c5363fcca8a"
       ]
     },
     {
-      "ref": "6ab47bc5-872f-41cf-84ee-64e1ef33c412",
+      "ref": "cef64ad3-1b11-4692-97af-9b1855dea117",
       "dependsOn": []
     },
     {
-      "ref": "71c3ca24-15b5-4cc1-83fc-d642f2930c40",
-      "dependsOn": [
-        "0b72fbae-ec71-4775-9f99-7752264d418d",
-        "9b884e7b-6938-4378-87bc-130d2da136b0",
-        "cc1b19d6-93a9-4989-bf0f-f21c1dc279db"
-      ]
-    },
-    {
-      "ref": "81b6f084-8f6b-462a-80a0-164c75e90595",
+      "ref": "ddb8aa39-48e6-4de6-bab3-1b9566ae18b3",
       "dependsOn": []
     },
     {
-      "ref": "8fa2ef64-6723-4647-a7ca-189bd25c659d",
-      "dependsOn": []
-    },
-    {
-      "ref": "9b884e7b-6938-4378-87bc-130d2da136b0",
-      "dependsOn": [
-        "6ab47bc5-872f-41cf-84ee-64e1ef33c412",
-        "bcd15200-3cf9-4c67-be7b-a0ba5fcd19d3",
-        "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
-        "pkg:npm/%40hookform/resolvers@5.2.2",
-        "pkg:npm/%40tanstack/react-query@5.108.4",
-        "pkg:npm/%40types/react@19.2.2",
-        "pkg:npm/i18next@27.2.9",
-        "pkg:npm/lucide-react@1.81.0",
-        "pkg:npm/react-hook-form@7.92.0",
-        "pkg:npm/react-i18next@18.0.3",
-        "pkg:npm/react-router-dom@7.18.7",
-        "pkg:npm/recharts@3.11.1"
-      ]
-    },
-    {
-      "ref": "a26e4434-e22f-4fd8-bfd8-f534ee7d18ff",
-      "dependsOn": []
-    },
-    {
-      "ref": "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
-      "dependsOn": []
-    },
-    {
-      "ref": "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
-      "dependsOn": []
-    },
-    {
-      "ref": "bcd15200-3cf9-4c67-be7b-a0ba5fcd19d3",
-      "dependsOn": []
-    },
-    {
-      "ref": "bf2e710a-a0f9-40af-8a2b-e635625ef2ef",
-      "dependsOn": []
-    },
-    {
-      "ref": "bfe2ec0c-a6ba-4630-b5dc-afdd345e3f49",
-      "dependsOn": []
-    },
-    {
-      "ref": "cc1b19d6-93a9-4989-bf0f-f21c1dc279db",
+      "ref": "feee66b5-2636-48b1-8520-1c5363fcca8a",
       "dependsOn": [
         "pkg:pub/characters@1.4.0",
         "pkg:pub/dio@5.11.1",
@@ -9335,33 +9350,6 @@
         "pkg:pub/sky_engine@0.0.0",
         "pkg:pub/vector_math@2.2.0"
       ]
-    },
-    {
-      "ref": "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
-      "dependsOn": [
-        "54f38331-d247-48ea-8e6c-ce629472aa05",
-        "ed301e46-5385-48e1-9049-ca68cb543b12"
-      ]
-    },
-    {
-      "ref": "d946e650-0e57-4117-9d69-2425ce45891e",
-      "dependsOn": []
-    },
-    {
-      "ref": "ec54878a-a398-4ce0-a681-51e313bec967",
-      "dependsOn": []
-    },
-    {
-      "ref": "ed301e46-5385-48e1-9049-ca68cb543b12",
-      "dependsOn": []
-    },
-    {
-      "ref": "f647a1d3-94c4-4220-8783-efbf7c9284da",
-      "dependsOn": []
-    },
-    {
-      "ref": "f8298718-0c41-46e8-b8ec-38a8532effe7",
-      "dependsOn": []
     },
     {
       "ref": "pkg:npm/%40borewit/text-codec@0.2.3",
@@ -9401,7 +9389,7 @@
     {
       "ref": "pkg:npm/%40nestjs/common@12.6.3",
       "dependsOn": [
-        "f647a1d3-94c4-4220-8783-efbf7c9284da",
+        "8a01386e-6447-45ee-b279-cd998752eda7",
         "pkg:npm/class-transformer@0.5.1",
         "pkg:npm/class-validator@0.15.1",
         "pkg:npm/file-type@22.3.0",
@@ -9452,9 +9440,9 @@
     {
       "ref": "pkg:npm/%40nestjs/swagger@12.1.3",
       "dependsOn": [
-        "575b946d-fad0-4fbc-9e76-144933e02674",
-        "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
-        "f647a1d3-94c4-4220-8783-efbf7c9284da",
+        "7fa2e329-e274-4595-b76b-1665f68e7197",
+        "8a01386e-6447-45ee-b279-cd998752eda7",
+        "cef64ad3-1b11-4692-97af-9b1855dea117",
         "pkg:npm/%40microsoft/tsdoc@0.17.1",
         "pkg:npm/%40nestjs/common@12.6.3",
         "pkg:npm/%40nestjs/core@12.6.3",
@@ -9491,7 +9479,7 @@
     {
       "ref": "pkg:npm/%40prisma/client@7.10.1",
       "dependsOn": [
-        "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
+        "7fa2e329-e274-4595-b76b-1665f68e7197",
         "pkg:npm/%40prisma/client-runtime-utils@7.10.1",
         "pkg:npm/prisma@7.10.1"
       ]
@@ -9588,8 +9576,8 @@
     {
       "ref": "pkg:npm/%40prisma/studio-core@0.33.0",
       "dependsOn": [
-        "61eeee42-db60-47de-8e66-10c16b8fac96",
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
+        "49d48f43-f04a-4a1b-ac32-b03d388267a2",
         "pkg:npm/%40radix-ui/react-toggle@1.1.10",
         "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/%40visx/curve@4.0.1-alpha.0",
@@ -9611,15 +9599,15 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-compose-refs@1.1.2",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/react@19.3.3"
       ]
     },
     {
       "ref": "pkg:npm/%40radix-ui/react-primitive@2.1.3",
       "dependsOn": [
-        "61eeee42-db60-47de-8e66-10c16b8fac96",
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
+        "49d48f43-f04a-4a1b-ac32-b03d388267a2",
         "pkg:npm/%40radix-ui/react-slot@1.2.3",
         "pkg:npm/%40types/react@19.3.3"
       ]
@@ -9627,7 +9615,7 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-slot@1.2.3",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40radix-ui/react-compose-refs@1.1.2",
         "pkg:npm/%40types/react@19.3.3"
       ]
@@ -9635,8 +9623,8 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-toggle@1.1.10",
       "dependsOn": [
-        "61eeee42-db60-47de-8e66-10c16b8fac96",
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
+        "49d48f43-f04a-4a1b-ac32-b03d388267a2",
         "pkg:npm/%40radix-ui/primitive@1.1.3",
         "pkg:npm/%40radix-ui/react-primitive@2.1.3",
         "pkg:npm/%40radix-ui/react-use-controllable-state@1.2.2",
@@ -9646,7 +9634,7 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-use-controllable-state@1.2.2",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40radix-ui/react-use-effect-event@0.0.2",
         "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.1",
         "pkg:npm/%40types/react@19.3.3"
@@ -9655,7 +9643,7 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-use-effect-event@0.0.2",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.1",
         "pkg:npm/%40types/react@19.3.3"
       ]
@@ -9663,15 +9651,15 @@
     {
       "ref": "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.1",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/react@19.3.3"
       ]
     },
     {
       "ref": "pkg:npm/%40reduxjs/toolkit@2.15.0",
       "dependsOn": [
-        "d946e650-0e57-4117-9d69-2425ce45891e",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
+        "ddb8aa39-48e6-4de6-bab3-1b9566ae18b3",
         "pkg:npm/%40standard-schema/utils@0.3.0",
         "pkg:npm/%40types/react@19.2.2",
         "pkg:npm/immer@11.2.10",
@@ -9696,7 +9684,7 @@
     {
       "ref": "pkg:npm/%40tanstack/react-query@5.108.4",
       "dependsOn": [
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40tanstack/query-core@5.108.4",
         "pkg:npm/%40types/react@19.2.2"
       ]
@@ -9744,7 +9732,7 @@
     {
       "ref": "pkg:npm/%40types/d3-geo@3.1.0",
       "dependsOn": [
-        "pkg:npm/%40types/geojson@7946.0.16"
+        "212f06be-a9e2-4dcd-b19e-b55da7a955a6"
       ]
     },
     {
@@ -9774,13 +9762,13 @@
     {
       "ref": "pkg:npm/%40types/d3-shape@3.1.7",
       "dependsOn": [
-        "bf2e710a-a0f9-40af-8a2b-e635625ef2ef"
+        "58f500e1-bb06-4926-a39b-646a2470354a"
       ]
     },
     {
       "ref": "pkg:npm/%40types/d3-shape@3.2.0",
       "dependsOn": [
-        "8fa2ef64-6723-4647-a7ca-189bd25c659d"
+        "066b0fe2-b39e-4e59-86de-06ccd13078ef"
       ]
     },
     {
@@ -9800,8 +9788,10 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/geojson@7946.0.16",
-      "dependsOn": []
+      "ref": "pkg:npm/%40types/leaflet@1.9.23",
+      "dependsOn": [
+        "82bb302d-3b1d-4ad7-b67f-62e278e7afb4"
+      ]
     },
     {
       "ref": "pkg:npm/%40types/lodash@4.17.27",
@@ -9824,13 +9814,13 @@
     {
       "ref": "pkg:npm/%40types/react@19.2.2",
       "dependsOn": [
-        "ec54878a-a398-4ce0-a681-51e313bec967"
+        "5345d6fb-2fe7-4f53-9238-82220b933520"
       ]
     },
     {
       "ref": "pkg:npm/%40types/react@19.3.3",
       "dependsOn": [
-        "bfe2ec0c-a6ba-4630-b5dc-afdd345e3f49"
+        "8f69135b-bd27-4ac7-af99-5d873f1491bb"
       ]
     },
     {
@@ -9857,7 +9847,7 @@
     {
       "ref": "pkg:npm/%40visx/grid@4.0.1-alpha.0",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/%40visx/curve@4.0.1-alpha.0",
         "pkg:npm/%40visx/group@4.0.1-alpha.0",
@@ -9870,7 +9860,7 @@
     {
       "ref": "pkg:npm/%40visx/group@4.0.1-alpha.0",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/classnames@2.5.1"
       ]
@@ -9882,7 +9872,7 @@
     {
       "ref": "pkg:npm/%40visx/responsive@4.0.1-alpha.0",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/lodash@4.17.27",
         "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/lodash@4.18.1"
@@ -9897,7 +9887,7 @@
     {
       "ref": "pkg:npm/%40visx/shape@4.0.1-alpha.0",
       "dependsOn": [
-        "b7b53ed3-f028-40ec-8f63-0fc40e59c114",
+        "239f85ff-8a99-4146-81bd-7e93d5d2c5d1",
         "pkg:npm/%40types/lodash@4.17.27",
         "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/%40visx/curve@4.0.1-alpha.0",
@@ -9911,8 +9901,8 @@
     {
       "ref": "pkg:npm/%40visx/vendor@4.0.0-alpha.0",
       "dependsOn": [
-        "40ef20fe-c013-4127-b707-78585ccf6d99",
-        "bf2e710a-a0f9-40af-8a2b-e635625ef2ef",
+        "58f500e1-bb06-4926-a39b-646a2470354a",
+        "5e3fec23-cb09-4e8e-ae6b-7c19050a3558",
         "pkg:npm/%40types/d3-array@3.0.3",
         "pkg:npm/%40types/d3-color@3.1.0",
         "pkg:npm/%40types/d3-delaunay@6.0.1",
@@ -9953,13 +9943,6 @@
       ]
     },
     {
-      "ref": "pkg:npm/amqplib@0.10.9",
-      "dependsOn": [
-        "pkg:npm/buffer-more-ints@1.0.0",
-        "pkg:npm/url-parse@1.5.10"
-      ]
-    },
-    {
       "ref": "pkg:npm/append-field@1.0.0",
       "dependsOn": []
     },
@@ -9988,10 +9971,6 @@
         "pkg:npm/raw-body@3.0.2",
         "pkg:npm/type-is@2.1.0"
       ]
-    },
-    {
-      "ref": "pkg:npm/buffer-more-ints@1.0.0",
-      "dependsOn": []
     },
     {
       "ref": "pkg:npm/busboy@1.6.0",
@@ -10096,7 +10075,7 @@
       ]
     },
     {
-      "ref": "pkg:npm/cross-spawn@7.0.6",
+      "ref": "pkg:npm/cross-spawn@7.1.2",
       "dependsOn": [
         "pkg:npm/path-key@3.1.1",
         "pkg:npm/shebang-command@2.0.0",
@@ -10106,19 +10085,19 @@
     {
       "ref": "pkg:npm/d3-array@3.2.1",
       "dependsOn": [
-        "40ef20fe-c013-4127-b707-78585ccf6d99"
+        "5e3fec23-cb09-4e8e-ae6b-7c19050a3558"
       ]
     },
     {
       "ref": "pkg:npm/d3-array@3.2.4",
       "dependsOn": [
-        "40ef20fe-c013-4127-b707-78585ccf6d99"
+        "5e3fec23-cb09-4e8e-ae6b-7c19050a3558"
       ]
     },
     {
       "ref": "pkg:npm/d3-array@3.2.5",
       "dependsOn": [
-        "f8298718-0c41-46e8-b8ec-38a8532effe7"
+        "0f4cbee9-36d3-4267-a32a-26a5dd940414"
       ]
     },
     {
@@ -10284,7 +10263,7 @@
     {
       "ref": "pkg:npm/effect@3.22.5",
       "dependsOn": [
-        "f647a1d3-94c4-4220-8783-efbf7c9284da",
+        "8a01386e-6447-45ee-b279-cd998752eda7",
         "pkg:npm/fast-check@3.23.2"
       ]
     },
@@ -10426,7 +10405,7 @@
     {
       "ref": "pkg:npm/foreground-child@3.3.1",
       "dependsOn": [
-        "pkg:npm/cross-spawn@7.0.6",
+        "pkg:npm/cross-spawn@7.1.2",
         "pkg:npm/signal-exit@4.1.0"
       ]
     },
@@ -10525,7 +10504,7 @@
     {
       "ref": "pkg:npm/i18next@27.2.9",
       "dependsOn": [
-        "6ab47bc5-872f-41cf-84ee-64e1ef33c412"
+        "06561589-d491-464a-91d6-19ab27bd896c"
       ]
     },
     {
@@ -10585,6 +10564,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/kafkajs@2.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/leaflet@1.9.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/libphonenumber-js@1.13.17",
       "dependsOn": []
     },
@@ -10607,7 +10594,7 @@
     {
       "ref": "pkg:npm/lucide-react@1.81.0",
       "dependsOn": [
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40types/react@19.2.2"
       ]
     },
@@ -10814,7 +10801,7 @@
     {
       "ref": "pkg:npm/prisma@7.10.1",
       "dependsOn": [
-        "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c",
+        "7fa2e329-e274-4595-b76b-1665f68e7197",
         "pkg:npm/%40prisma/config@7.10.1",
         "pkg:npm/%40prisma/dev@0.24.17",
         "pkg:npm/%40prisma/engines@7.10.1",
@@ -10850,10 +10837,6 @@
       ]
     },
     {
-      "ref": "pkg:npm/querystringify@2.2.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/range-parser@1.3.0",
       "dependsOn": []
     },
@@ -10876,15 +10859,15 @@
     {
       "ref": "pkg:npm/react-hook-form@7.92.0",
       "dependsOn": [
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40types/react@19.2.2"
       ]
     },
     {
       "ref": "pkg:npm/react-i18next@18.0.3",
       "dependsOn": [
-        "6ab47bc5-872f-41cf-84ee-64e1ef33c412",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "06561589-d491-464a-91d6-19ab27bd896c",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40types/react@19.2.2",
         "pkg:npm/html-parse-stringify@4.0.1",
         "pkg:npm/i18next@27.2.9"
@@ -10897,7 +10880,7 @@
     {
       "ref": "pkg:npm/react-redux@9.3.1",
       "dependsOn": [
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40types/react@19.2.2",
         "pkg:npm/%40types/use-sync-external-store@0.0.6",
         "pkg:npm/redux@5.0.1",
@@ -10907,16 +10890,16 @@
     {
       "ref": "pkg:npm/react-router-dom@7.18.7",
       "dependsOn": [
-        "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "0a11b20f-566d-4387-849e-1d8506052433",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/react-router@7.18.7"
       ]
     },
     {
       "ref": "pkg:npm/react-router@7.18.7",
       "dependsOn": [
-        "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "0a11b20f-566d-4387-849e-1d8506052433",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
         "pkg:npm/%40types/react@19.2.2",
         "pkg:npm/cookie@1.1.1",
         "pkg:npm/set-cookie-parser@2.7.3"
@@ -10929,9 +10912,9 @@
     {
       "ref": "pkg:npm/recharts@3.11.1",
       "dependsOn": [
-        "44f71252-1dd4-493e-87eb-0f1581c14972",
-        "d8ddca36-6dd8-4a6d-938d-6139fb7d0069",
-        "ed301e46-5385-48e1-9049-ca68cb543b12",
+        "0a11b20f-566d-4387-849e-1d8506052433",
+        "67628628-8209-40ba-aebf-af66c1d89eed",
+        "8ed08a83-7dd7-4b4a-9d07-2cfa175856a0",
         "pkg:npm/%40reduxjs/toolkit@2.15.0",
         "pkg:npm/%40types/react@19.2.2",
         "pkg:npm/clsx@2.1.1",
@@ -10966,10 +10949,6 @@
     },
     {
       "ref": "pkg:npm/require-from-string@2.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/requires-port@1.0.0",
       "dependsOn": []
     },
     {
@@ -11187,22 +11166,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/url-parse@1.5.10",
-      "dependsOn": [
-        "pkg:npm/querystringify@2.2.0",
-        "pkg:npm/requires-port@1.0.0"
-      ]
-    },
-    {
       "ref": "pkg:npm/use-sync-external-store@1.7.0",
       "dependsOn": [
-        "ed301e46-5385-48e1-9049-ca68cb543b12"
+        "67628628-8209-40ba-aebf-af66c1d89eed"
       ]
     },
     {
       "ref": "pkg:npm/valibot@1.4.2",
       "dependsOn": [
-        "b0e8c427-9bbb-4eea-8529-5a7d15ebef8c"
+        "7fa2e329-e274-4595-b76b-1665f68e7197"
       ]
     },
     {

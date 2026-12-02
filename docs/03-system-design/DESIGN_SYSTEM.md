@@ -1,7 +1,7 @@
-# FILMLAB DESIGN SYSTEM — WATER & METAL (V11 RC)
+# FILMLAB DESIGN SYSTEM — WATER & METAL
 
-**Version:** 3.0 (V11 Editorial Photography Extension — Synchronized with root [DESIGN.md](../../DESIGN.md))
-**Accessibility Standard:** WCAG 2.2 AA Contrast Verified (`>= 4.5:1` body text, `>= 3:1` UI components & focus outlines)
+**Version:** 4.0 (5-Slide Editorial Hero Carousel + Complete Asset Uniqueness + Dynamic Token Map Markers — Synchronized with root [DESIGN.md](../../DESIGN.md) & [UI_UX_DESIGN_SYSTEM.md](./UI_UX_DESIGN_SYSTEM.md))
+**Accessibility Standard:** WCAG 2.2 AA Contrast Verified (`>= 4.5:1` body text, `>= 3:1` UI components & focus outlines, Skip-to-Content `#main-content`)
 **Token Source of Truth:** `frontend/src/theme/colors.css`, `typography.css`, `spacing.css`, `shadows.css`, `motion.css`, `frontend/src/styles/global.css`
 
 ---
@@ -57,13 +57,13 @@ FilmLab pairs **analog film craft** with **modern enterprise SaaS clarity**:
 
 ## 4. Responsive Breakpoints & Bilingual Typography
 
-- **Tested Viewports:** `1920×1080` (Desktop XL), `1440×900` (Desktop), `1024×768` (Laptop), `768×1024` (Tablet), `390×844` (Mobile), `360×800` (Compact Mobile) — all verified `<= 2px` horizontal overflow.
+- **Tested Viewports:** `1920×1080`, `1440×900`, `1280×800`, `1024×768`, `768×1024`, `430×932`, `390×844`, and `360×800` — all verified `0px` horizontal overflow in Playwright.
 - **Vietnamese & English Diacritics:** Inter / Roboto system stack renders Vietnamese glyphs cleanly without clipping across all weights (`400`–`700`).
 - **Localization Coverage:** `18` VI + `18` EN namespaces verified for 100% recursive key parity (`frontend/tests/i18n-parity.test.ts`).
 
 ---
 
-## 5. V11 Editorial Photography System & Asset Governance
+## 5. Editorial Photography System & Asset Governance
 
-- **Editorial Layout Primitives (`frontend/src/styles/global.css`):** `.fl-hero-grid` (45/55 desktop split stacking cleanly below `1024px`), `.fl-editorial-frame` & `.fl-photo-card` (aspect-locked `3:2` frames with subtle hover zoom respecting `prefers-reduced-motion: reduce`), `.fl-service-grid` (4/2/1 responsive darkroom services), `.fl-editorial-split`, and `.fl-editorial-banner` (used selectively on consumer-facing pages while keeping operational dashboards data-driven).
-- **Licensed Local WebP Registry:** All `10` web photography assets (`694.1 KB` / `0.678 MB`) and the `18.2 KB` mobile hero are bundled locally via `frontend/src/assets/images/index.ts` and documented in [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json) under Pexels and Unsplash free licenses. Stock imagery is explicitly labeled as neutral editorial/category photography and never represented as verified lab interiors, seller products, or private customer scans.
+- **Editorial Layout Primitives (`frontend/src/styles/global.css`):** `.fl-hero-carousel` (`5` unique Hero slides with `.fl-hero-stage-bg` gradient & `opacity: 0.03` pure-CSS grain), `.fl-hero-grid`, `.fl-editorial-frame` & `.fl-photo-card` (aspect-locked `3:2` frames respecting `prefers-reduced-motion: reduce`), `.fl-service-grid`, `.fl-editorial-split`, `.fl-skip-link`, and `.fl-editorial-banner`.
+- **Licensed Local WebP Registry:** All `18` unique local photography assets (`17` Web assets + `1` dedicated Mobile Hero = `1.547 MiB` total, minimum 64-bit dHash distance = `17`, zero Hero reuse) are bundled via `frontend/src/assets/images/index.ts` and documented in [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json) and root [ASSET_LICENSES.md](../../ASSET_LICENSES.md), enforced continuously by `testing/scripts/audit-image-assets.mjs`.

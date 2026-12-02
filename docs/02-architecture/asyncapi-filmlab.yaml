@@ -1,0 +1,191 @@
+asyncapi: 3.0.0
+info:
+  title: FilmLab Event-Driven Backbone (Apache Kafka KRaft)
+  version: 2.0.0
+  description: >-
+    Event catalog for the 13 FilmLab business microservices communicating over Apache Kafka 4.4.0 (KRaft)
+    using Transactional Outbox, Idempotent Consumer Inbox (`processed_events`), and scrubbed `.dlq` dead-letter topics.
+defaultContentType: application/json
+servers:
+  localDocker:
+    host: kafka:29092
+    protocol: kafka
+    description: Internal Docker Compose bridge listener (3-partition domain topics)
+  localDebug:
+    host: 127.0.0.1:9092
+    protocol: kafka
+    description: Loopback debug listener exposed only when infrastructure/compose/debug.yml is active
+channels:
+  orderEvents:
+    address: filmlab.order.events.v1
+    description: Order lifecycle events partitioned by orderId (3 partitions, paired filmlab.order.events.v1.dlq)
+    messages:
+      orderCreated:
+        $ref: '#/components/messages/OrderCreated'
+      orderConfirmed:
+        $ref: '#/components/messages/OrderConfirmed'
+      orderCancelled:
+        $ref: '#/components/messages/OrderCancelled'
+  workflowEvents:
+    address: filmlab.workflow.events.v1
+    description: Film job 8-stage workflow progression and completion events (3 partitions, paired .dlq)
+    messages:
+      workflowStageChanged:
+        $ref: '#/components/messages/WorkflowStageChanged'
+      workflowCompleted:
+        $ref: '#/components/messages/WorkflowCompleted'
+  mediaEvents:
+    address: filmlab.media.events.v1
+    description: Scan asset upload and readiness events (3 partitions, paired .dlq)
+    messages:
+      mediaUploaded:
+        $ref: '#/components/messages/MediaUploaded'
+      mediaReady:
+        $ref: '#/components/messages/MediaReady'
+  paymentEvents:
+    address: filmlab.payment.events.v1
+    description: Sandbox payment and HMAC settlement notifications (3 partitions, 14d retention, paired .dlq)
+    messages:
+      paymentCompleted:
+        $ref: '#/components/messages/PaymentCompleted'
+      paymentFailed:
+        $ref: '#/components/messages/PaymentFailed'
+  logisticsEvents:
+    address: filmlab.logistics.events.v1
+    description: Roll pickup and return shipping milestone events (3 partitions, paired .dlq)
+    messages:
+      logisticsStatusChanged:
+        $ref: '#/components/messages/LogisticsStatusChanged'
+  reviewEvents:
+    address: filmlab.review.events.v1
+    description: Verified Film Lab and seller review publication events (3 partitions, paired .dlq)
+    messages:
+      reviewCreated:
+        $ref: '#/components/messages/ReviewCreated'
+  aiKnowledgeEvents:
+    address: filmlab.ai.knowledge.events.v1
+    description: Approved photography tutorials ingested into FilmLab AI RAG knowledge base and scan CV quality events (3 partitions, 14d retention, paired .dlq)
+    messages:
+      communityKnowledgePublished:
+        $ref: '#/components/messages/CommunityKnowledgePublished'
+      aiScanQualityChecked:
+        $ref: '#/components/messages/AiScanQualityChecked'
+operations:
+  publishOrderEvents:
+    action: send
+    channel:
+      $ref: '#/channels/orderEvents'
+    summary: Order Service Outbox Relay publishes order lifecycle events keyed by orderId
+  consumeOrderConfirmedInWorkflow:
+    action: receive
+    channel:
+      $ref: '#/channels/orderEvents'
+    summary: Workflow consumer group `filmlab.workflow.cg` spawns film jobs on `order.confirmed.v1`
+  publishWorkflowEvents:
+    action: send
+    channel:
+      $ref: '#/channels/workflowEvents'
+    summary: Workflow Service Outbox Relay publishes stage & completion events keyed by orderId
+  consumeWorkflowCompletedInOrder:
+    action: receive
+    channel:
+      $ref: '#/channels/workflowEvents'
+    summary: Order consumer group `filmlab.order.cg` completes order on `workflow.completed.v1`
+  publishAiKnowledgeEvents:
+    action: send
+    channel:
+      $ref: '#/channels/aiKnowledgeEvents'
+    summary: Community & AI Services publish approved KB guides and CV quality diagnostics
+  consumeCommunityKnowledgeInAi:
+    action: receive
+    channel:
+      $ref: '#/channels/aiKnowledgeEvents'
+    summary: AI consumer group `filmlab.ai.cg` embeds and indexes published knowledge documents
+components:
+  messages:
+    OrderCreated:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    OrderConfirmed:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    OrderCancelled:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    WorkflowStageChanged:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    WorkflowCompleted:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    MediaUploaded:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    MediaReady:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    PaymentCompleted:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    PaymentFailed:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    LogisticsStatusChanged:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    CommunityKnowledgePublished:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    ReviewCreated:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+    AiScanQualityChecked:
+      payload:
+        $ref: '#/components/schemas/DomainEventEnvelope'
+  schemas:
+    DomainEventEnvelope:
+      type: object
+      required:
+        - eventId
+        - eventType
+        - schemaVersion
+        - timestamp
+        - producer
+        - correlationId
+        - aggregateId
+        - payload
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        eventType:
+          type: string
+        schemaVersion:
+          type: string
+          example: "1.0"
+        eventVersion:
+          type: string
+          example: "1.0"
+        timestamp:
+          type: string
+          format: date-time
+        occurredAt:
+          type: string
+          format: date-time
+        producer:
+          type: string
+        correlationId:
+          type: string
+        causationId:
+          type: string
+        traceId:
+          type: string
+        tenantId:
+          type: string
+        partitionKey:
+          type: string
+        aggregateId:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true

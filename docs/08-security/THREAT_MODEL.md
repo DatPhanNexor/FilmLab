@@ -15,9 +15,9 @@
 | **API5: BFLA** | Customer calls `PATCH /admin/labs/:id/approve` or `PATCH /admin/users/:id/role`; Staff approves Lab | `@Roles()` + `RolesGuard` enforced independently in every microservice (defense in depth) | **PASS** (Automated E2E negative tests) |
 | **API6: Unrestricted Business Flow** | Duplicate order confirmation creating duplicate `film_jobs`, or skipping darkroom stages | Strict `OrderStatus` and `FilmJobStage` state machines (`409 Conflict`), `Idempotency-Key`, Inbox `processed_events` deduplication | **PASS** (Automated E2E negative tests) |
 | **API7: SSRF** | User-supplied URL fetched by server | No user-supplied URLs fetched; internal service URLs configured strictly via env | **PASS** (Code audit) |
-| **API8: Security Misconfiguration** | Stack trace leakage, open CORS, public DB/RabbitMQ ports | `helmet()`, strict `CORS_ALLOWED_ORIGINS`, RFC 9457 `ProblemDetailsExceptionFilter` without stack traces, Docker binds Postgres/RabbitMQ to `127.0.0.1` only | **PASS** (Code & Compose audit) |
+| **API8: Security Misconfiguration** | Stack trace leakage, open CORS, public DB/Kafka ports | `helmet()`, strict `CORS_ALLOWED_ORIGINS`, RFC 9457 `ProblemDetailsExceptionFilter` without stack traces, Docker binds Postgres/Kafka to `127.0.0.1` in `debug.yml` only | **PASS** (Code & Compose audit) |
 | **API9: Improper Inventory** | Shadow/unversioned endpoints | Versioned `/api/v1/*` routes only; internal endpoints under `/internal/*` protected by HMAC `x-internal-service-token` | **PASS** |
-| **API10: Unsafe Consumption** | Compromised downstream payload or AI prompt injection | Timeout-bounded `fetch`, JSON schema validation on RabbitMQ events (malformed -> DLQ), Phase 2 AI prompt-injection & approved-KB-only controls | **PASS** (P1) / **PLANNED** (P2 AI) |
+| **API10: Unsafe Consumption** | Compromised downstream payload or AI prompt injection | Timeout-bounded `fetch`, JSON schema validation on Apache Kafka events (malformed -> redacted `.dlq`), AI prompt-injection (`detectPromptInjection`) & approved-KB-only controls | **PASS** |
 
 ---
 

@@ -1,30 +1,28 @@
-# FilmLab — Cloud & Production Deployment Architecture Guide
+# FilmLab — Cloud, Production Deployment & Incident Runbook Guide
 
-**Target Platform:** FilmLab v1.0.0 (13 Business Microservices + 1 API Gateway + React Web + Flutter Mobile)
+**Target Platform:** FilmLab Enterprise AI Platform (`13` Business Microservices + `1` API Gateway + React Web + Flutter Mobile + Apache Kafka `4.4.0` KRaft)
 
 ---
 
 ## 1. Deployment Topologies
 
 ### Topology 1 — Cloud Hybrid (`infrastructure/compose/cloud.yml`)
-- **Launch Command (after configuring `.env` with real Supabase & Gemini secrets):**
+- **Launch Command (after configuring `.env` with Supabase & Gemini credentials):**
   ```powershell
   docker compose --project-directory . -p film-lab `
     -f docker-compose.yml -f infrastructure/compose/full.yml -f infrastructure/compose/cloud.yml `
-    up -d --no-deps api-gateway frontend profile lab order workflow media payment logistics marketplace community review ai notification platform-operations rabbitmq
+    up -d --no-deps api-gateway frontend profile lab order workflow media payment logistics marketplace community review ai notification platform-operations kafka
   ```
-- **Managed Data & Auth:** Supabase Cloud (PostgreSQL 16 + `pgvector` + Auth JWKS + Private Storage); `ALLOW_DEV_JWT_FALLBACK=false` enforced in production mode.
-- **Managed AI:** Google Gemini API (`gemini-2.5-flash` + `text-embedding-004`).
+- **Managed Data & Auth:** Supabase Cloud (PostgreSQL 16 + `pgvector` + Auth `ES256` JWKS + Private Storage `film-scans-private`); `ALLOW_DEV_JWT_FALLBACK=false` enforced in production mode.
+- **Managed AI:** Google Gemini API (`GEMINI_MODEL_ID` and `GEMINI_EMBEDDING_MODEL_ID` configured via environment variables).
 - **Connection Budget:** `PG_POOL_MAX=3` × `13` business services = `39` max connections.
 
 ### Topology 2 — Full Cloud Production & Scaling Roadmap
-- **Demo / Capstone Tier:** Cloudflare Pages (React Web) + Render/Fly.io (selected Core services) + CloudAMQP + Supabase Free/Pro. *(Note: Free tiers sleep on idle and do NOT guarantee 24/7 uptime for all 13 microservices.)*
-- **Enterprise Cloud Production (Microsoft Azure / Cloud Run / Kubernetes):**
-  - Edge / TLS 1.3 reverse proxy (Cloudflare / ALB / Azure Front Door) routing `/` -> React SPA CDN and `/api/v1/*` -> `api-gateway` (`:3000`).
-  - Azure Container Apps / ECS / Cloud Run running the 13 NestJS services (`:3001`–`:3013`) in a **private VPC/mesh** with zero public IP exposure.
-  - Azure Database for PostgreSQL Flexible Server / Supabase Pro with `pgvector`, PITR backups, and Supavisor/PgBouncer pooling.
-  - Managed RabbitMQ (CloudAMQP / Amazon MQ over `amqps://`) preserving topic exchange `filmlab.events`, publisher confirms, durable queues, and `.dlq` dead-letter queues.
-  - Azure Key Vault / Cloud Secret Manager, OpenTelemetry, and Sentry / Application Insights.
+- **Edge Routing & TLS:** Cloudflare / AWS ALB / Azure Front Door routing `/` -> React SPA CDN and `/api/v1/*` -> `api-gateway` (`:3000`) over TLS 1.3.
+- **Compute Tier:** Kubernetes / Azure Container Apps / Cloud Run running the `13` NestJS microservices (`:3001`–`:3013`) in an internal VPC/mesh with zero public IPs.
+- **Data Tier:** Managed Supabase PostgreSQL / Azure Flexible Server with `pgvector`, PITR backups, and Supavisor/PgBouncer pooling.
+- **Streaming Tier:** Managed Apache Kafka cluster (`>= 3` KRaft brokers, `replicationFactor >= 3`, `min.insync.replicas = 2`, TLS + SASL/SCRAM-SHA-512) preserving the `7` domain topics (`filmlab.*.events.v1`) and `.dlq` dead-letter topics.
+- **Observability:** Structured JSON logs (`pino`/JSON redaction with `correlationId`, `traceId`, `requestId`), `/health` + `/ready` probes, OpenTelemetry collectors, and alerts on Kafka consumer lag & `.dlq` message rate.
 
 ---
 
@@ -32,18 +30,22 @@
 
 | Gate | Requirement | Verification Command / Evidence |
 |---|---|---|
-| **Auth Hardening** | `NODE_ENV=production`, `ALLOW_DEV_JWT_FALLBACK=false`, real `SUPABASE_JWKS_URL` | `POST /api/v1/auth/dev-token` rejected; valid Supabase JWT accepted |
-| **Secret Rotation** | Generate unique 64-hex `INTERNAL_SERVICE_SECRET` and live payment webhook secret | `scripts/check-config.ps1` shows zero default dev secrets |
-| **Network Exposure** | Only Gateway (`:3000`) and Frontend (`:8080`) reachable behind HTTPS; Postgres/RabbitMQ internal-only | Base `docker-compose.yml` has zero host bindings for DB/RMQ |
-| **Container Security** | Non-root user (`filmlab` / `nginx`), pruned devDependencies (`0` prod CVEs), log rotation (`10m` × `3`) | `npm audit --omit=dev` = `0` vulnerabilities |
-| **Database Safety** | Tested `pg_dump` / `pg_restore` drill + automated cloud backups | `testing/reports/database/backup-restore-report.json` = `PASS` |
-| **Messaging Safety** | Verified DLQ routing + broker restart consumer reconnect | `testing/reports/messaging/rabbitmq-resilience-report.json` = `PASS` |
+| **Auth Hardening** | `NODE_ENV=production`, `ALLOW_DEV_JWT_FALLBACK=false`, real `SUPABASE_JWKS_URL` | `POST /api/v1/auth/dev-token` rejected (`403`); valid Supabase `ES256` JWT accepted |
+| **Secret Rotation** | Generate unique CSPRNG `INTERNAL_SERVICE_SECRET` (>= 32 chars) and live payment webhook secret | `scripts/check-config.ps1` shows zero placeholder secrets |
+| **Network Exposure** | Only Gateway (`:3000`) and Frontend (`:5173`/`8080`) reachable behind HTTPS; Postgres/Kafka internal-only | Base `docker-compose.yml` exposes zero host ports for `postgres` or `kafka` |
+| **Container Security** | Non-root user (`filmlab` / `nginx` / `appuser`), pruned devDependencies, `read_only: true`, `cap_drop: [ALL]` | `npm audit --omit=dev` = `0` vulnerabilities |
+| **Database Safety** | Verified `pg_dump` / `pg_restore` drill across all 13 schemas + non-destructive additive migrations `001–008` | `testing/reports/database/backup-restore-report.json` = `PASS` |
+| **Messaging Safety** | Verified 7 domain topics (`3` partitions), consumer groups, retry -> scrubbed `.dlq`, and broker restart rebalance | [kafka-resilience-report.json](../../testing/reports/messaging/kafka-resilience-report.json) = `PASS` |
 | **Mobile Config** | Build Flutter release with HTTPS gateway (`--dart-define=API_BASE_URL=https://api.<domain>/api/v1`) and zero embedded backend/AI secrets | Release APK/AAB/IPA without cleartext HTTP |
 
 ---
 
-## 3. Rollback & Disaster Recovery Procedure
+## 3. Incident Response, Rollback & DLQ Replay Runbook
 
-1. **Application Rollback:** Tag immutable Docker images (`ghcr.io/<org>/filmlab-<service>:v1.0.0`); revert by deploying the previous digest tag.
-2. **Database Recovery:** Restore latest custom-format dump (`pg_restore --clean --if-exists --no-owner`) or trigger Supabase Point-in-Time Recovery (PITR) to a staging branch first, verify row counts across all 13 schemas, then promote.
-3. **Message Replay:** Inspect `.dlq` queues in RabbitMQ Management UI (over VPN/Mode 3 loopback tunnel), fix poison payload or downstream bug, and shovel messages back to `filmlab.events` (safe because every consumer maintains an idempotent `processed_events` inbox).
+1. **Application Rollback:** Pin immutable digest tags (`ghcr.io/<org>/filmlab-<service>:<version>`); revert cleanly by redeploying the last verified digest tag without touching schemas.
+2. **Database Recovery:** Restore custom-format dump (`pg_restore --clean --if-exists --no-owner`) or Supabase PITR onto an isolated staging branch, verify schema row counts across all `13` schemas (`001–008`), then promote.
+3. **Kafka Consumer Lag or `.dlq` Alert Runbook:**
+   - **Inspect DLQ Topics:** Connect via loopback debug listener (`debug.yml` -> `127.0.0.1:9092`) or internal Pod tooling using Kafka CLI tools (`kafka-console-consumer.sh --topic filmlab.order.events.v1.dlq --from-beginning`) and inspect `platform_operations.kafka_dlq_events`. Notice secrets are already scrubbed (`redactSensitiveData`) before `.dlq` write.
+   - **Inspect Consumer Group Lag:** Run `kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group filmlab.workflow.cg` (`order.cg`, `notification.cg`, `ai.cg`) to identify stalled partitions or offline workers.
+   - **Outbox Pending Backlog:** Query `orders.outbox_events` and `workflows.outbox_events` (`WHERE published_at IS NULL`); the built-in `15s` self-healing outbox sweepers automatically re-drain backlog once Kafka resumes accepting writes (`acks: -1`).
+   - **Safe Replay:** Because all consuming services enforce transactional `processed_events` Inbox deduplication (`orders`, `workflows`, `notifications`, `ai`), replaying remediated messages onto the primary topic is safe and idempotent.

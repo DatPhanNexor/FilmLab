@@ -1,0 +1,121 @@
+{
+  "timestamp": "2026-12-02T04:41:05.258Z",
+  "status": "PASS",
+  "assetCount": 18,
+  "diskAssetCount": 18,
+  "liveDhashVerified": true,
+  "minPairwiseHammingDistance": 17,
+  "closestPair": "HERO-05 <-> LAB-02",
+  "heroSlideAssets": [
+    "heroAnalogStory",
+    "heroLabDiscovery",
+    "heroDarkroomJourney",
+    "heroDigitalArchive",
+    "heroAiStudio"
+  ],
+  "usageSummary": {
+    "heroAnalogStory": [
+      {
+        "file": "frontend/src/components/home/HeroCarousel.tsx",
+        "line": 23
+      }
+    ],
+    "heroLabDiscovery": [
+      {
+        "file": "frontend/src/components/home/HeroCarousel.tsx",
+        "line": 29
+      }
+    ],
+    "heroDarkroomJourney": [
+      {
+        "file": "frontend/src/components/home/HeroCarousel.tsx",
+        "line": 35
+      }
+    ],
+    "heroDigitalArchive": [
+      {
+        "file": "frontend/src/components/home/HeroCarousel.tsx",
+        "line": 43
+      }
+    ],
+    "heroAiStudio": [
+      {
+        "file": "frontend/src/components/home/HeroCarousel.tsx",
+        "line": 50
+      }
+    ],
+    "archiveReels": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 52
+      }
+    ],
+    "serviceDeveloping": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 37
+      }
+    ],
+    "serviceScanning": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 42
+      }
+    ],
+    "servicePrinting": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 47
+      }
+    ],
+    "serviceArchiveRolls": [
+      {
+        "file": "frontend/src/features/media/DigitalArchivePage.tsx",
+        "line": 305
+      }
+    ],
+    "labRolls": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 220
+      }
+    ],
+    "labGoldAgfa": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 220
+      }
+    ],
+    "aiStudioCamera": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 351
+      }
+    ],
+    "marketplaceCameras": [
+      {
+        "file": "frontend/src/features/marketplace/MarketplacePage.tsx",
+        "line": 279
+      }
+    ],
+    "marketplaceFilmRolls": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 375
+      }
+    ],
+    "communityEditorial": [
+      {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 197
+      }
+    ],
+    "communityWorkshops": [
+      {
+        "file": "frontend/src/pages/HomePage.tsx",
+        "line": 417
+      }
+    ]
+  },
+  "errors": []
+}

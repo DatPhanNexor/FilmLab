@@ -1,6 +1,6 @@
 {
     "mode":  "Container",
-    "timestamp":  "2026-11-28T22:08:38.7948125+07:00",
+    "timestamp":  "2026-12-02T11:33:50.3051569+07:00",
     "results":  [
                     {
                         "check":  "trivy-iac-config",
@@ -31,6 +31,12 @@
                         "status":  "PASS",
                         "detail":  "HIGH/CRITICAL=0",
                         "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-frontend.json"
+                    },
+                    {
+                        "check":  "trivy-image-filmlab-kafka_4.4.0-patched",
+                        "status":  "PASS",
+                        "detail":  "HIGH/CRITICAL=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-kafka_4.4.0-patched.json"
                     },
                     {
                         "check":  "trivy-image-film-lab-lab",
@@ -91,12 +97,6 @@
                         "status":  "PASS",
                         "detail":  "HIGH/CRITICAL=0",
                         "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-profile.json"
-                    },
-                    {
-                        "check":  "trivy-image-filmlab-rabbitmq_3.13-alpine-patched",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-rabbitmq_3.13-alpine-patched.json"
                     },
                     {
                         "check":  "trivy-image-film-lab-review",

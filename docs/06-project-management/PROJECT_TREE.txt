@@ -1,9 +1,14 @@
 FilmLab/
 |-- .github
+|   |-- ISSUE_TEMPLATE
+|   |   |-- bug_report.md
+|   |   |-- config.yml
+|   |   \-- feature_request.md
 |   |-- workflows
 |   |   |-- ci.yml
 |   |   \-- devsecops-2026.yml
-|   \-- dependabot.yml
+|   |-- dependabot.yml
+|   \-- PULL_REQUEST_TEMPLATE.md
 |-- .vscode
 |   |-- extensions.json
 |   |-- launch.json
@@ -133,7 +138,8 @@ FilmLab/
 |   |   |   |-- 004_security_least_privilege.sql
 |   |   |   |-- 005_service_runtime_users.sql
 |   |   |   |-- 006_supabase_cloud_least_privilege.sql
-|   |   |   \-- 007_v10_geo_and_product_extensions.sql
+|   |   |   |-- 007_v10_geo_and_product_extensions.sql
+|   |   |   \-- 008_vnext_kafka_and_idempotency.sql
 |   |   \-- seeds
 |   |       \-- seed-core.ts
 |   |-- libs
@@ -173,6 +179,7 @@ FilmLab/
 |   |   |   \-- v11-six-flows.spec.ts
 |   |   \-- unit
 |   |       |-- domain-rules.spec.ts
+|   |       |-- kafka-messaging.spec.ts
 |   |       |-- v10-product-extensions.spec.ts
 |   |       \-- v6-cloud-integration.spec.ts
 |   |-- .dockerignore
@@ -193,19 +200,25 @@ FilmLab/
 |   |   \-- SOURCE_AUDIT.md
 |   |-- 02-architecture
 |   |   |-- ARCHITECTURE_DECISIONS.md
+|   |   |-- asyncapi-filmlab.yaml
 |   |   |-- EVENT_CATALOG.md
+|   |   |-- KAFKA_FAILURE_RECOVERY_REPORT.md
+|   |   |-- KAFKA_MIGRATION_REPORT.md
 |   |   \-- SYSTEM_ARCHITECTURE.md
 |   |-- 03-api
 |   |   \-- API_REFERENCE.md
 |   |-- 03-system-design
 |   |   |-- DESIGN_SYSTEM.md
 |   |   |-- FRONTEND_INFORMATION_ARCHITECTURE.md
-|   |   \-- ROLE_PERMISSION_MATRIX.md
+|   |   |-- ROLE_PERMISSION_MATRIX.md
+|   |   \-- UI_UX_DESIGN_SYSTEM.md
 |   |-- 04-database
 |   |   \-- DATABASE_DESIGN.md
 |   |-- 05-ui-ux
 |   |   \-- ALJAZEERA_REFERENCE.md
 |   |-- 06-project-management
+|   |   |-- ENGINEERING_HARDENING_REPORT.md
+|   |   |-- FINAL_ENGINEERING_REPORT.md
 |   |   |-- IMPLEMENTATION_PLAN.md
 |   |   |-- PROJECT_STATUS.md
 |   |   |-- PROJECT_TREE.txt
@@ -226,16 +239,21 @@ FilmLab/
 |   |   |-- DEVSECOPS_GUIDE.md
 |   |   |-- OWASP_ASVS_MATRIX.md
 |   |   |-- SECURITY_TEST_REPORT.md
+|   |   |-- SECURITY_VALIDATION_REPORT.md
 |   |   \-- THREAT_MODEL.md
 |   |-- 09-testing
 |   |   |-- BROWSER_TEST_REPORT.md
 |   |   |-- DOCKER_RUNTIME_REPORT.md
+|   |   |-- FULL_BUSINESS_FLOW_TEST_REPORT.md
 |   |   |-- MICROSERVICES_VERIFICATION_MATRIX.md
+|   |   |-- PERFORMANCE_COMPARISON_REPORT.md
 |   |   |-- PERFORMANCE_REPORT.md
 |   |   |-- RELEASE_ACCEPTANCE_REPORT.md
+|   |   |-- RELEASE_READINESS_REPORT.md
 |   |   |-- TEST_PLAN.md
 |   |   \-- TEST_REPORT.md
 |   \-- 10-ai-research
+|       |-- AI_VALIDATION_REPORT.md
 |       \-- RESEARCH_METHODOLOGY.md
 |-- frontend
 |   |-- mobile
@@ -249,13 +267,22 @@ FilmLab/
 |   |   |   \-- App.tsx
 |   |   |-- assets
 |   |   |   \-- images
+|   |   |       |-- ai
+|   |   |       |   \-- editorial-leica-m6-studio.webp
 |   |   |       |-- archive
 |   |   |       |   \-- film-reels-wooden-surface.webp
 |   |   |       |-- community
 |   |   |       |   |-- analog-editorial-film.webp
 |   |   |       |   \-- darkroom-monochrome-workshop.webp
 |   |   |       |-- hero
-|   |   |       |   \-- analog-camera-wooden-table.webp
+|   |   |       |   |-- slide-01-analog-story.webp
+|   |   |       |   |-- slide-02-lab-discovery.webp
+|   |   |       |   |-- slide-03-darkroom-journey.webp
+|   |   |       |   |-- slide-04-digital-archive.webp
+|   |   |       |   \-- slide-05-ai-studio.webp
+|   |   |       |-- labs
+|   |   |       |   |-- editorial-135-rolls.webp
+|   |   |       |   \-- editorial-gold-agfa.webp
 |   |   |       |-- marketplace
 |   |   |       |   |-- film-rolls-collection.webp
 |   |   |       |   \-- retro-cameras-collection.webp
@@ -269,6 +296,8 @@ FilmLab/
 |   |   |-- auth
 |   |   |   \-- AuthContext.tsx
 |   |   |-- components
+|   |   |   |-- home
+|   |   |   |   \-- HeroCarousel.tsx
 |   |   |   \-- shared
 |   |   |       |-- FilmLabLogo.tsx
 |   |   |       |-- Footer.tsx
@@ -373,6 +402,7 @@ FilmLab/
 |   |   \-- vite-env.d.ts
 |   |-- tests
 |   |   |-- auth-supabase.test.tsx
+|   |   |-- hero-carousel.test.tsx
 |   |   |-- i18n-parity.test.ts
 |   |   |-- navigation-active.test.tsx
 |   |   |-- setup.ts
@@ -397,8 +427,8 @@ FilmLab/
 |   |   \-- full.yml
 |   \-- docker
 |       |-- backend.Dockerfile
+|       |-- kafka.Dockerfile
 |       |-- postgres.Dockerfile
-|       |-- rabbitmq.Dockerfile
 |       \-- web.Dockerfile
 |-- mobile
 |   |-- android
@@ -526,6 +556,8 @@ FilmLab/
 |   |-- reports
 |   |   |-- ai
 |   |   |   \-- synthetic-eval-results.json
+|   |   |-- assets
+|   |   |   \-- image-asset-audit.json
 |   |   |-- backend
 |   |   |-- database
 |   |   |   |-- backups
@@ -539,7 +571,13 @@ FilmLab/
 |   |   |   |   |   |-- 01-home-desktop.png
 |   |   |   |   |   |-- 03-home-dark.png
 |   |   |   |   |   \-- 04-labs-map-discovery.png
+|   |   |   |   |-- 01a-hero-slide1.png
 |   |   |   |   |-- 01-home-desktop.png
+|   |   |   |   |-- 01-slide-1.png
+|   |   |   |   |-- 01-slide-2.png
+|   |   |   |   |-- 01-slide-3.png
+|   |   |   |   |-- 01-slide-4.png
+|   |   |   |   |-- 01-slide-5.png
 |   |   |   |   |-- 02-home-en.png
 |   |   |   |   |-- 03-home-dark.png
 |   |   |   |   |-- 04-labs-map-discovery.png
@@ -554,10 +592,12 @@ FilmLab/
 |   |   |   |   |-- 13-help-faq.png
 |   |   |   |   |-- 14-login.png
 |   |   |   |   |-- 15-ai-mobile-390.png
-|   |   |   |   \-- 16-mobile-drawer.png
-|   |   |   \-- playwright-report.json
+|   |   |   |   |-- 16-mobile-drawer.png
+|   |   |   |   \-- 17-home-carousel-mobile-390.png
+|   |   |   |-- playwright-report.json
+|   |   |   \-- web-vitals-report.json
 |   |   |-- messaging
-|   |   |   \-- rabbitmq-resilience-report.json
+|   |   |   \-- kafka-resilience-report.json
 |   |   |-- mobile
 |   |   |-- performance
 |   |   |   |-- k6-baseline-summary.json
@@ -569,8 +609,8 @@ FilmLab/
 |   |       |   |-- filmlab-fs-cyclonedx.json
 |   |       |   |-- sbom-film-lab-api-gateway.cdx.json
 |   |       |   |-- sbom-film-lab-frontend.cdx.json
-|   |       |   |-- sbom-filmlab-postgres_pg16-patched.cdx.json
-|   |       |   \-- sbom-filmlab-rabbitmq_3.13-alpine-patched.cdx.json
+|   |       |   |-- sbom-filmlab-kafka_4.4.0-patched.cdx.json
+|   |       |   \-- sbom-filmlab-postgres_pg16-patched.cdx.json
 |   |       |-- backend-audit-prod.json
 |   |       |-- frontend-audit-prod.json
 |   |       |-- gitleaks-dir.sarif
@@ -583,6 +623,7 @@ FilmLab/
 |   |       |-- trivy-img-film-lab-api-gateway.json
 |   |       |-- trivy-img-film-lab-community.json
 |   |       |-- trivy-img-film-lab-frontend.json
+|   |       |-- trivy-img-filmlab-kafka_4.4.0-patched.json
 |   |       |-- trivy-img-film-lab-lab.json
 |   |       |-- trivy-img-film-lab-logistics.json
 |   |       |-- trivy-img-film-lab-marketplace.json
@@ -593,19 +634,19 @@ FilmLab/
 |   |       |-- trivy-img-film-lab-platform-operations.json
 |   |       |-- trivy-img-filmlab-postgres_pg16-patched.json
 |   |       |-- trivy-img-film-lab-profile.json
-|   |       |-- trivy-img-filmlab-rabbitmq_3.13-alpine-patched.json
 |   |       |-- trivy-img-film-lab-review.json
 |   |       |-- trivy-img-film-lab-workflow.json
 |   |       |-- zap.yaml
 |   |       |-- zap-frontend-baseline.json
 |   |       \-- zap-gateway-baseline.json
 |   |-- scripts
+|   |   |-- audit-image-assets.mjs
 |   |   |-- precommit-ggshield.ps1
 |   |   |-- precommit-semgrep.ps1
 |   |   |-- run-newman.ps1
 |   |   |-- verify-db-backup-restore.ps1
-|   |   |-- verify-live-runtime.mjs
-|   |   \-- verify-rabbitmq-resilience.mjs
+|   |   |-- verify-kafka-resilience.mjs
+|   |   \-- verify-live-runtime.mjs
 |   \-- security
 |       \-- semgrep
 |           |-- filmlab-security-rules.yml
@@ -619,7 +660,10 @@ FilmLab/
 |-- .semgrepignore
 |-- .snyk
 |-- AGENTS.md
+|-- ASSET_LICENSES.md
 |-- CHANGELOG.md
+|-- CODE_OF_CONDUCT.md
+|-- CONTRIBUTING.md
 |-- DESIGN.md
 |-- docker-compose.yml
 |-- README.md
