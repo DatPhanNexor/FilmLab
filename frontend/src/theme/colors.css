@@ -11,12 +11,15 @@
   --fl-bg-ice: #f0f8ff;
   --fl-bg-sky-tint: #e0f2fe;
   --fl-bg-elevated: #ffffff;
+  --fl-glass-bg: rgba(255, 255, 255, 0.88);
+  --fl-hero-stage-bg: radial-gradient(circle at 18% 15%, #fef6eb 0%, #faf8f5 52%, #eff6ff 100%);
 
   /* Brand & Accents */
   --fl-brand-primary: #0052cc;
   --fl-brand-cobalt: #2563eb;
   --fl-brand-navy: #0f172a;
   --fl-brand-on-primary: #ffffff;
+  --fl-focus-ring: 0 0 0 3px rgba(0, 82, 204, 0.25);
   --fl-accent-sky: #0ea5e9;
   --fl-accent-cyan: #06b6d4;
   --fl-accent-silver: #cbd5e1;
@@ -56,12 +59,15 @@
   --fl-bg-ice: #162235;
   --fl-bg-sky-tint: #1e3a5f;
   --fl-bg-elevated: #263449;
+  --fl-glass-bg: rgba(15, 23, 42, 0.88);
+  --fl-hero-stage-bg: radial-gradient(circle at 18% 15%, #192438 0%, #111827 56%, #0b1120 100%);
 
   /* Brand & Accents */
   --fl-brand-primary: #60a5fa;
   --fl-brand-cobalt: #38bdf8;
   --fl-brand-navy: #f8fafc;
   --fl-brand-on-primary: #0b1120;
+  --fl-focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.34);
   --fl-accent-sky: #38bdf8;
   --fl-accent-cyan: #22d3ee;
   --fl-accent-silver: #475569;

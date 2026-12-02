@@ -33,7 +33,9 @@
     "aiConsentOn": "AI Consent: Đã cho phép",
     "aiConsentOff": "AI Consent: Đang tắt",
     "toggleConsent": "Đổi quyền AI",
-    "deleteScan": "Xóa ảnh scan"
+    "deleteScan": "Xóa ảnh scan",
+    "prevScan": "Ảnh scan trước",
+    "nextScan": "Ảnh scan tiếp theo"
   },
   "viewerTitle": "Chi tiết ảnh phim scan",
   "viewerPrivateNote": "Tệp gốc được bảo vệ tại kho riêng tư ({{provider}}). Sử dụng liên kết ký tạm thời để tải ảnh gốc đầy đủ độ phân giải."

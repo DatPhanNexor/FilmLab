@@ -40,6 +40,69 @@
     "en": "English"
   },
   "home": {
+    "carousel": {
+      "regionLabel": "Điểm nhấn hệ sinh thái FilmLab",
+      "prevSlide": "Slide trước",
+      "nextSlide": "Slide tiếp theo",
+      "pauseAutoplay": "Tạm dừng chuyển slide tự động",
+      "playAutoplay": "Tiếp tục chuyển slide tự động",
+      "chooseSlide": "Chọn slide",
+      "slideOf": "Slide {{current}} trên {{total}}",
+      "slides": {
+        "analog": {
+          "eyebrow": "TINH HOA NHIẾP ẢNH PHIM",
+          "title": "Mỗi cuộn phim, một câu chuyện.",
+          "subtitle": "Kết nối với các phòng tối uy tín tại Việt Nam, nâng niu từng dải âm bản qua quy trình tráng chuẩn xác và lưu giữ trọn vẹn ký ức analog.",
+          "primaryCta": "Khám phá Film Lab",
+          "secondaryCta": "Trải nghiệm FilmLab AI",
+          "photoAlt": "Máy ảnh phim cổ điển cùng cuộn phim 35mm trên mặt gỗ tự nhiên",
+          "caption": "Hóa chất chuẩn nhiệt • Scan sắc nét • Phòng Lab xác thực",
+          "meta": "Slide 01 · Analog"
+        },
+        "discovery": {
+          "eyebrow": "KHÁM PHÁ PHÒNG LAB",
+          "title": "Tìm Film Lab dành riêng cho bạn.",
+          "subtitle": "Khám phá hệ thống phòng Lab tại TP.HCM và Hà Nội trên bản đồ, so sánh thời gian hoàn thành cùng bảng giá VND theo chuẩn C-41, B&W, ECN-2 và E-6.",
+          "primaryCta": "Tìm phòng Lab trên bản đồ",
+          "secondaryCta": "So sánh Film Lab",
+          "photoAlt": "Kiểm tra dải phim màu trung bình Kodak Ektar 100 cùng kính lúp trên bàn đèn sáng",
+          "caption": "Bản đồ TP.HCM & Hà Nội • Đơn giá VND minh bạch • Đánh giá thực tế",
+          "meta": "Slide 02 · Phòng Lab"
+        },
+        "processing": {
+          "eyebrow": "TRÁNG & THEO DÕI ĐƠN HÀNG",
+          "title": "Theo dõi từng khoảnh khắc phim được hồi sinh.",
+          "subtitle": "Theo dõi minh bạch từng công đoạn của cuộn phim từ lúc nhận tại Lab, vào hóa chất, scan trên Frontier/Noritsu đến bước kiểm tra cuối.",
+          "primaryCta": "Đặt tráng theo cuộn",
+          "secondaryCta": "Tìm Lab tráng C-41",
+          "authenticatedPrimaryCta": "Theo dõi đơn của tôi",
+          "authenticatedSecondaryCta": "Đặt cuộn phim mới",
+          "photoAlt": "Kiểm tra dải âm bản sau tráng dưới ánh đèn đỏ trong phòng tối",
+          "caption": "Trạng thái từng cuộn phim • C-41 · B&W · ECN-2 · E-6 • Đồng bộ tức thì",
+          "meta": "Slide 03 · Tiến trình"
+        },
+        "archive": {
+          "eyebrow": "LƯU TRỮ SỐ & CỘNG ĐỒNG",
+          "title": "Lưu giữ những điều không thể chụp lại.",
+          "subtitle": "Sắp xếp album phim riêng tư theo dòng phim và máy ảnh với liên kết tải bảo mật, đồng thời kết nối tri thức và workshop cùng cộng đồng yêu phim.",
+          "primaryCta": "Mở kho lưu trữ số",
+          "secondaryCta": "Khám phá Cộng đồng",
+          "photoAlt": "Bản contact sheet Kodak Portra 400 với đánh dấu khung hình chọn lọc trên bàn đèn",
+          "caption": "Album cuộn phim riêng tư • Tải ảnh qua liên kết ký • Workshop phòng tối",
+          "meta": "Slide 04 · Lưu trữ"
+        },
+        "ai": {
+          "eyebrow": "PHÒNG LAB AI FILMLAB",
+          "title": "Khám phá nhiếp ảnh cùng trí tuệ nhân tạo.",
+          "subtitle": "Đặt câu hỏi kỹ thuật có trích dẫn, gợi ý Lab khớp đúng khổ phim và quy trình hóa chất, tra cứu đồ thị tri thức và kiểm tra ảnh scan khi cho phép.",
+          "primaryCta": "Mở không gian FilmLab AI",
+          "secondaryCta": "Gợi ý Lab tương thích",
+          "photoAlt": "Cận cảnh máy ảnh phim Leica M6 titanium đại diện cho không gian FilmLab AI",
+          "caption": "Trả lời có nguồn • Gợi ý đúng chuẩn • Kiểm tra ảnh theo quyền",
+          "meta": "Slide 05 · AI Studio"
+        }
+      }
+    },
     "heroEyebrow": "HỆ SINH THÁI NHIẾP ẢNH PHIM TÍCH HỢP AI",
     "heroTitle": "Mỗi cuộn phim, một câu chuyện.",
     "heroSubtitle": "Tìm phòng Film Lab uy tín trên bản đồ TP.HCM và Hà Nội, đặt tráng scan minh bạch theo từng cuộn, lưu trữ ảnh phim riêng tư và đồng hành cùng FilmLab AI.",
@@ -86,7 +149,7 @@
     "aiSectionEyebrow": "TRỢ LÝ FILMLAB AI",
     "aiSectionTitle": "Đồng hành thông minh cho người chơi phim",
     "aiSectionSubtitle": "Nhận tư vấn chọn phim, tìm phòng lab tương thích khổ phim, tra cứu tri thức nhiếp ảnh và kiểm tra chất lượng ảnh scan khi bạn cho phép.",
-    "aiPhotoAlt": "Kiểm tra các dải phim âm bản màu và đen trắng trên bàn đèn soi phim",
+    "aiPhotoAlt": "Máy ảnh phim rangefinder Leica M6 cổ điển màu bạc trong studio",
     "aiOpenWorkspace": "Mở không gian AI",
     "aiHighlights": {
       "assistant": "Hỏi đáp kỹ thuật tráng phim và xử lý phòng tối có trích dẫn rõ ràng",
@@ -102,19 +165,20 @@
     "archiveCardBody": "Quản lý album theo cuộn phim, gắn thông số máy, ống kính và tải ảnh scan qua liên kết ký tạm thời.",
     "marketplaceCardTitle": "Chợ thiết bị & phim analog",
     "marketplaceCardBody": "Khám phá máy ảnh phim, ống kính cổ điển, cuộn phim mới và dụng cụ phòng tối trong môi trường giao dịch mô phỏng an toàn.",
-    "marketplacePhotoAlt": "Bộ sưu tập máy ảnh phim SLR cổ điển, ống kính và cuộn phim trên bàn gỗ",
+    "marketplacePhotoAlt": "Máy ảnh phim cùng các cuộn phim 35mm trên mặt bàn",
     "marketplaceEditorialNote": "Ảnh minh họa danh mục thiết bị — tin đăng thực tế hiển thị từ cộng đồng.",
     "communityCardTitle": "Tri thức, workshop & photowalk",
     "communityCardBody": "Đọc hướng dẫn thực hành từ chuyên gia, đặt câu hỏi kỹ thuật và đăng ký tham gia các buổi workshop, photowalk.",
-    "communityPhotoAlt": "Cận cảnh máy ảnh phim cơ cổ điển trong ánh sáng tự nhiên ấm áp",
+    "communityPhotoAlt": "Những chiếc máy ảnh phim cổ điển sắp xếp trên bàn gỗ trong buổi chia sẻ kỹ thuật",
     "communityEditorialNote": "Ảnh minh họa chủ đề nhiếp ảnh phim — bài viết và sự kiện tải trực tiếp từ hệ thống.",
     "featuredLabsTitle": "Phòng Film Lab nổi bật",
     "featuredLabsSubtitle": "Khám phá phòng lab trên bản đồ TP.HCM và Hà Nội, so sánh bảng giá công khai và chọn nơi gửi phim tin cậy.",
     "compareLabsCta": "So sánh Lab",
     "neutralLabPhotoCaption": "Ảnh minh họa danh mục phòng tối — không đại diện cơ sở vật chất của phòng lab.",
-    "neutralLabPhotoAlt": "Cuộn phim và máy ảnh phim minh họa cho danh mục phòng lab",
+    "neutralLabPhotoAlt": "Các cuộn phim 35mm minh họa dịch vụ tráng phim tại Film Lab",
     "demoDataNote": "Hiển thị các phòng lab đã phê duyệt từ danh mục hiện hành. Dữ liệu mẫu được gắn nhãn [Demo] minh bạch."
   },
+  "skipToContent": "Chuyển thẳng đến nội dung chính",
   "tables": {
     "spec": "Tiêu chí",
     "package": "Gói dịch vụ",

@@ -15,6 +15,7 @@ import { usePlatformStore } from '../api/PlatformStoreContext';
 import { formatCurrencyVnd } from '../utils/format';
 import { StatusBadge } from '../components/shared/StatusBadge';
 import { EDITORIAL_PHOTOS } from '../assets/images';
+import { HeroCarousel } from '../components/home/HeroCarousel';
 
 export function HomePage() {
   const { t, i18n } = useTranslation(['common', 'navigation', 'labs', 'ai']);
@@ -63,110 +64,76 @@ export function HomePage() {
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '3.25rem' }}>
-      {/* 1. Editorial 45/55 Hero with Real Analog Photography */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+      {/* 1. Editorial 4-Slide Accessible Hero Carousel */}
+      <HeroCarousel />
+
+      {/* 1b. Integrated Quick Lab Discovery & City Presets Strip */}
       <section
-        className="fl-hero-grid"
+        aria-label={t('navigation:discoverLabs')}
+        className="fl-card"
         style={{
-          paddingBottom: '2.5rem',
-          borderBottom: '1px solid var(--fl-border-hairline)',
+          padding: '1.1rem 1.25rem',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.85rem',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-          <span className="fl-eyebrow">{t('common:home.heroEyebrow')}</span>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: 'clamp(2.1rem, 3.8vw, 3rem)',
-              lineHeight: 1.12,
-              letterSpacing: '-0.025em',
-            }}
-          >
-            {t('common:home.heroTitle')}
-          </h1>
-          <p style={{ margin: 0, color: 'var(--fl-text-secondary)', fontSize: '1.03rem', lineHeight: 1.65 }}>
-            {t('common:home.heroSubtitle')}
-          </p>
-
-          {/* Integrated Search */}
-          <form onSubmit={handleQuickSearch} style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative', flex: '1 1 240px' }}>
-              <Search
-                size={16}
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: '12px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--fl-text-muted)',
-                }}
-              />
-              <input
-                type="search"
-                className="fl-input"
-                style={{ paddingLeft: '2.25rem' }}
-                placeholder={t('common:home.quickSearchPlaceholder')}
-                aria-label={t('common:home.quickSearchPlaceholder')}
-                value={quickQuery}
-                onChange={(e) => setQuickQuery(e.target.value)}
-              />
-            </div>
-            <button type="submit" className="fl-btn-primary">
-              {t('navigation:discoverLabs')} <ArrowRight size={16} />
-            </button>
-          </form>
-
-          {/* Focused Actions: HCMC / Hanoi / Ask FilmLab AI */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <Link
-              to="/labs?city=Ho%20Chi%20Minh%20City"
-              className="fl-btn-secondary"
-              style={{ padding: '0.4rem 0.9rem', fontSize: '0.8125rem' }}
-            >
-              <MapPin size={14} aria-hidden="true" /> {t('common:home.quickHcmc')}
-            </Link>
-            <Link
-              to="/labs?city=Hanoi"
-              className="fl-btn-secondary"
-              style={{ padding: '0.4rem 0.9rem', fontSize: '0.8125rem' }}
-            >
-              <MapPin size={14} aria-hidden="true" /> {t('common:home.quickHanoi')}
-            </Link>
-            <Link
-              to="/ai"
-              className="fl-btn-secondary"
+        <form onSubmit={handleQuickSearch} style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ position: 'relative', flex: '1 1 260px' }}>
+            <Search
+              size={16}
+              aria-hidden="true"
               style={{
-                padding: '0.4rem 0.9rem',
-                fontSize: '0.8125rem',
-                borderColor: 'var(--fl-brand-primary)',
-                color: 'var(--fl-brand-primary)',
+                position: 'absolute',
+                left: '12px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: 'var(--fl-text-muted)',
               }}
-            >
-              <Sparkles size={14} aria-hidden="true" /> {t('common:home.heroSecondaryCta')}
-            </Link>
-          </div>
-        </div>
-
-        {/* Hero LCP Photography Frame */}
-        <figure className="fl-editorial-frame" style={{ margin: 0 }}>
-          <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden' }}>
-            <img
-              src={EDITORIAL_PHOTOS.heroCamera.src}
-              alt={t('common:home.heroPhotoAlt')}
-              width={EDITORIAL_PHOTOS.heroCamera.width}
-              height={EDITORIAL_PHOTOS.heroCamera.height}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="fl-editorial-img"
+            />
+            <input
+              type="search"
+              className="fl-input"
+              style={{ paddingLeft: '2.25rem' }}
+              placeholder={t('common:home.quickSearchPlaceholder')}
+              aria-label={t('common:home.quickSearchPlaceholder')}
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
             />
           </div>
-          <figcaption className="fl-caption-bar">
-            <span>{t('common:home.heroPhotoCaption')}</span>
-            <span style={{ color: 'var(--fl-accent-bronze)', fontWeight: 600 }}>35mm · 120</span>
-          </figcaption>
-        </figure>
+          <button type="submit" className="fl-btn-primary">
+            {t('navigation:discoverLabs')} <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <Link
+            to="/labs?city=Ho%20Chi%20Minh%20City"
+            className="fl-btn-secondary"
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.8125rem' }}
+          >
+            <MapPin size={14} aria-hidden="true" /> {t('common:home.quickHcmc')}
+          </Link>
+          <Link
+            to="/labs?city=Hanoi"
+            className="fl-btn-secondary"
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.8125rem' }}
+          >
+            <MapPin size={14} aria-hidden="true" /> {t('common:home.quickHanoi')}
+          </Link>
+          <Link
+            to="/labs/compare"
+            className="fl-btn-secondary"
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.8125rem' }}
+          >
+            {t('common:home.compareLabsCta')}
+          </Link>
+          <Link
+            to="/customer/archive"
+            className="fl-btn-secondary"
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.8125rem' }}
+          >
+            <Compass size={14} aria-hidden="true" /> {t('navigation:archive')}
+          </Link>
+        </form>
       </section>
 
       {/* 2. Visually Rich Darkroom Service Discovery (4 Categories) */}
@@ -250,7 +217,7 @@ export function HomePage() {
           {approvedLabs.map((lab, idx) => {
             const prices = lab.services.map((s) => s.priceVnd);
             const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
-            const categoryPhoto = idx % 2 === 0 ? EDITORIAL_PHOTOS.communityWorkshops : EDITORIAL_PHOTOS.archiveReels;
+            const categoryPhoto = idx % 2 === 0 ? EDITORIAL_PHOTOS.labRolls : EDITORIAL_PHOTOS.labGoldAgfa;
             const isDirectoryOnly = lab.directoryType === 'DIRECTORY_ONLY';
             return (
               <article key={lab.id} className="fl-photo-card">
@@ -381,10 +348,10 @@ export function HomePage() {
         <figure className="fl-editorial-frame" style={{ margin: 0 }}>
           <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden' }}>
             <img
-              src={EDITORIAL_PHOTOS.serviceScanning.src}
+              src={EDITORIAL_PHOTOS.aiStudioCamera.src}
               alt={t('common:home.aiPhotoAlt')}
-              width={EDITORIAL_PHOTOS.serviceScanning.width}
-              height={EDITORIAL_PHOTOS.serviceScanning.height}
+              width={EDITORIAL_PHOTOS.aiStudioCamera.width}
+              height={EDITORIAL_PHOTOS.aiStudioCamera.height}
               loading="lazy"
               decoding="async"
               className="fl-editorial-img"
@@ -405,10 +372,10 @@ export function HomePage() {
           <article className="fl-photo-card">
             <div className="fl-photo-card-media">
               <img
-                src={EDITORIAL_PHOTOS.marketplaceCameras.src}
+                src={EDITORIAL_PHOTOS.marketplaceFilmRolls.src}
                 alt={t('common:home.marketplacePhotoAlt')}
-                width={EDITORIAL_PHOTOS.marketplaceCameras.width}
-                height={EDITORIAL_PHOTOS.marketplaceCameras.height}
+                width={EDITORIAL_PHOTOS.marketplaceFilmRolls.width}
+                height={EDITORIAL_PHOTOS.marketplaceFilmRolls.height}
                 loading="lazy"
                 decoding="async"
                 className="fl-editorial-img"
@@ -447,10 +414,10 @@ export function HomePage() {
           <article className="fl-photo-card">
             <div className="fl-photo-card-media">
               <img
-                src={EDITORIAL_PHOTOS.communityEditorial.src}
+                src={EDITORIAL_PHOTOS.communityWorkshops.src}
                 alt={t('common:home.communityPhotoAlt')}
-                width={EDITORIAL_PHOTOS.communityEditorial.width}
-                height={EDITORIAL_PHOTOS.communityEditorial.height}
+                width={EDITORIAL_PHOTOS.communityWorkshops.width}
+                height={EDITORIAL_PHOTOS.communityWorkshops.height}
                 loading="lazy"
                 decoding="async"
                 className="fl-editorial-img"

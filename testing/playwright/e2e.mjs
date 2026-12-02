@@ -42,7 +42,7 @@ function assert(cond, msg) {
   if (!cond) throw new Error(`BROWSER ASSERTION FAILED: ${msg}`);
 }
 
-const ACADEMIC_LEAK_RE = /13\s*Microservices|API\s*Gateway|PostgreSQL\s*schemas|RabbitMQ|Docker\s*Compose|Phase\s*[12]\b|Giai đoạn\s*[12]\b|768d|pgvector|ONNX\s*pipeline|RAG\s*architecture/i;
+const ACADEMIC_LEAK_RE = /13\s*Microservices|API\s*Gateway|PostgreSQL\s*schemas|RabbitMQ|Apache\s*Kafka|Docker\s*Compose|Phase\s*[12]\b|Giai đoạn\s*[12]\b|768d|pgvector|ONNX\s*pipeline|RAG\s*architecture/i;
 
 async function main() {
   const executablePath = findBrowserExecutable();
@@ -139,8 +139,46 @@ async function main() {
       assert(footerText.includes('FilmLab. Bảo lưu mọi quyền.'), 'Missing timeless Vietnamese footer notice');
       assert(!/\b202\d\b/.test(footerText), `Copyright year leaked into footer: ${footerText}`);
       assert(!ACADEMIC_LEAK_RE.test(await page.locator('body').innerText()), 'Academic or internal technical jargon leaked onto homepage');
+      const cwvMetrics = await page.evaluate(() => {
+        const nav = performance.getEntriesByType('navigation')[0];
+        const paints = performance.getEntriesByType('paint');
+        const fcp = paints.find((p) => p.name === 'first-contentful-paint')?.startTime ?? null;
+        return {
+          domContentLoadedMs: nav ? Math.round(nav.domContentLoadedEventEnd) : null,
+          loadEventMs: nav ? Math.round(nav.loadEventEnd) : null,
+          firstContentfulPaintMs: fcp !== null ? Math.round(fcp) : null,
+        };
+      });
+      await page.screenshot({ path: join(SCREENSHOT_DIR, '01a-hero-slide1.png'), fullPage: false });
+      await page.getByTestId('hero-carousel-counter').waitFor({ state: 'visible', timeout: 5000 });
+      assert((await page.getByTestId('hero-carousel-counter').innerText()).trim() === '1 / 5', 'Expected initial carousel slide 1 / 5');
+
+      const expectedSlideTitles = [
+        'Mỗi cuộn phim, một câu chuyện.',
+        'Tìm Film Lab dành riêng cho bạn.',
+        'Theo dõi từng khoảnh khắc phim được hồi sinh.',
+        'Lưu giữ những điều không thể chụp lại.',
+        'Khám phá nhiếp ảnh cùng trí tuệ nhân tạo.',
+      ];
+      const slideImageSrcs = new Set();
+      for (let i = 0; i < expectedSlideTitles.length; i++) {
+        if (i > 0) {
+          await page.locator('.fl-carousel-dot-hit').nth(i).click();
+        }
+        await page.getByText(expectedSlideTitles[i]).waitFor({ state: 'visible', timeout: 5000 });
+        assert(
+          (await page.getByTestId('hero-carousel-counter').innerText()).trim() === `${i + 1} / 5`,
+          `Expected carousel counter ${i + 1} / 5`,
+        );
+        const src = await page.locator('.fl-hero-carousel figure img').getAttribute('src');
+        assert(Boolean(src) && !slideImageSrcs.has(src), `Duplicate or missing Hero slide image on slide ${i + 1}: ${src}`);
+        slideImageSrcs.add(src);
+        await page.screenshot({ path: join(SCREENSHOT_DIR, `01-slide-${i + 1}.png`), fullPage: false });
+      }
+      await page.locator('.fl-carousel-dot-hit').nth(0).click();
+      await page.getByText(expectedSlideTitles[0]).waitFor({ state: 'visible', timeout: 5000 });
       await page.screenshot({ path: join(SCREENSHOT_DIR, '01-home-desktop.png'), fullPage: false });
-      return { title: await page.title(), timelessFooter: true, verifiedImages: imgAudit.total, brokenImages: 0 };
+      return { title: await page.title(), timelessFooter: true, verifiedImages: imgAudit.total, brokenImages: 0, carouselSlidesVerified: 5, uniqueHeroImages: slideImageSrcs.size, cwvMetrics };
     });
 
     // 2. Language Switcher VI <-> EN + Reload Persistence
@@ -300,8 +338,10 @@ async function main() {
     await step('09. Zero horizontal overflow across Desktop, Laptop, Tablet, and Mobile viewports', async () => {
       const viewports = [
         { width: 1920, height: 1080, name: 'desktop-xl' },
+        { width: 1280, height: 800, name: 'desktop-1280' },
         { width: 1024, height: 768, name: 'laptop' },
         { width: 768, height: 1024, name: 'tablet' },
+        { width: 430, height: 932, name: 'mobile-430' },
         { width: 390, height: 844, name: 'mobile-390' },
         { width: 360, height: 800, name: 'mobile-360' },
       ];
@@ -312,6 +352,9 @@ async function main() {
         await page.waitForTimeout(250);
         const homeOv = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         assert(homeOv <= 2, `Overflow on / at ${vp.name}: ${homeOv}px`);
+        if (vp.name === 'mobile-390') {
+          await page.screenshot({ path: join(SCREENSHOT_DIR, '17-home-carousel-mobile-390.png'), fullPage: false });
+        }
 
         await page.goto(`${FRONTEND_URL}/labs`, { waitUntil: 'load' });
         await page.waitForTimeout(300);

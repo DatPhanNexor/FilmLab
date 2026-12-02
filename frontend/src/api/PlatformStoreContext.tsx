@@ -316,18 +316,8 @@ export function PlatformStoreProvider({ children }: { children: React.ReactNode 
   // In Full Runtime (VITE_DEMO_MODE=false), hydrate directly from API Gateway — zero fake fallback!
   const syncLiveBackend = useCallback(async () => {
     if (IS_DEMO_MODE) return;
-    const labsRes = await apiRequest<{ data: FilmLab[] }>('/labs?limit=50');
-    const enrichedLabs = await Promise.all(
-      labsRes.data.map(async (lab) => {
-        try {
-          const services = await apiRequest<FilmLab['services']>(`/labs/${lab.id}/services`);
-          return { ...lab, services };
-        } catch {
-          return { ...lab, services: [] };
-        }
-      }),
-    );
-    setLabs(enrichedLabs);
+    const labsRes = await apiRequest<{ data: FilmLab[] }>('/labs?limit=50&includeServices=true');
+    setLabs(labsRes.data.map((lab) => ({ ...lab, services: lab.services ?? [] })));
 
     if (user) {
       const isLabMember = user.role === 'LAB_OWNER' || user.role === 'STAFF';

@@ -40,6 +40,69 @@
     "en": "English"
   },
   "home": {
+    "carousel": {
+      "regionLabel": "Featured FilmLab highlights",
+      "prevSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "pauseAutoplay": "Pause automatic slide rotation",
+      "playAutoplay": "Start automatic slide rotation",
+      "chooseSlide": "Select slide",
+      "slideOf": "Slide {{current}} of {{total}}",
+      "slides": {
+        "analog": {
+          "eyebrow": "ANALOG CRAFT & TRUST",
+          "title": "Every roll tells a story.",
+          "subtitle": "Connect with verified artisan darkrooms across Vietnam, safeguard fragile negatives through calibrated processing, and keep your memories intact.",
+          "primaryCta": "Explore Film Labs",
+          "secondaryCta": "Discover FilmLab AI",
+          "photoAlt": "Classic analog SLR film camera paired with a 35mm film canister on warm wooden planks",
+          "caption": "Precision chemistry • Calibrated scans • Verified labs",
+          "meta": "Slide 01 · Analog"
+        },
+        "discovery": {
+          "eyebrow": "FILM LAB DISCOVERY",
+          "title": "Find your perfect Film Lab.",
+          "subtitle": "Explore partner labs across Ho Chi Minh City and Hanoi on the map, compare turnaround and VND pricing transparently, and match C-41, B&W, ECN-2, or E-6 formats.",
+          "primaryCta": "Search Labs on Map",
+          "secondaryCta": "Compare Film Labs",
+          "photoAlt": "Hands inspecting Kodak Ektar 100 medium-format negative strips with a loupe over an illuminated light table",
+          "caption": "Interactive HCMC & Hanoi map • Live pricing snapshots • Verified reviews",
+          "meta": "Slide 02 · Labs"
+        },
+        "processing": {
+          "eyebrow": "DARKROOM PROCESSING",
+          "title": "Follow your film's journey.",
+          "subtitle": "Track every roll through clear lab checkpoints from film drop-off, temperature-controlled developing, and Frontier/Noritsu scanning to final quality check.",
+          "primaryCta": "Book roll processing",
+          "secondaryCta": "Browse C-41 labs",
+          "authenticatedPrimaryCta": "Track my orders",
+          "authenticatedSecondaryCta": "Book a new roll",
+          "photoAlt": "Inspecting processed color negative strips under crimson darkroom safelight",
+          "caption": "Roll-by-roll milestones • C-41 · B&W · ECN-2 · E-6 • Kafka live sync",
+          "meta": "Slide 03 · Tracking"
+        },
+        "archive": {
+          "eyebrow": "PRIVATE ARCHIVE & COMMUNITY",
+          "title": "Preserve the moments that matter.",
+          "subtitle": "Organize roll albums with film stock and camera notes backed by signed download access, then share guides and photowalks with local film enthusiasts.",
+          "primaryCta": "Open Digital Archive",
+          "secondaryCta": "Explore Community",
+          "photoAlt": "Kodak Portra 400 archival contact sheet marked with editing notes on light table",
+          "caption": "Private roll albums • Signed scan links • Darkroom workshops",
+          "meta": "Slide 04 · Archive"
+        },
+        "ai": {
+          "eyebrow": "FILMLAB AI STUDIO",
+          "title": "A new perspective on analog photography.",
+          "subtitle": "Ask grounded darkroom questions, match labs strictly to your film format and process, inspect photography knowledge graphs, and run opt-in scan diagnostics.",
+          "primaryCta": "Open AI Workspace",
+          "secondaryCta": "Match a compatible Lab",
+          "photoAlt": "Titanium Leica M6 35mm rangefinder camera close-up representing FilmLab AI precision studio",
+          "caption": "Cited darkroom RAG • Hard-constraint recommender • Consent-gated CV",
+          "meta": "Slide 05 · AI Studio"
+        }
+      }
+    },
     "heroEyebrow": "AI-POWERED ANALOG PHOTOGRAPHY ECOSYSTEM",
     "heroTitle": "Every roll tells a story.",
     "heroSubtitle": "Discover trusted Film Labs on the Ho Chi Minh City and Hanoi map, book roll-by-roll developing with transparent VND totals, preserve your private digital film archive, and explore FilmLab AI.",
@@ -86,7 +149,7 @@
     "aiSectionEyebrow": "FILMLAB AI STUDIO",
     "aiSectionTitle": "Thoughtful AI guidance built for film photographers",
     "aiSectionSubtitle": "Ask darkroom questions, match your roll with compatible labs, explore film relationships, and run opt-in scan quality checks.",
-    "aiPhotoAlt": "Inspecting orange color negatives and monochrome medium-format strips on a light table",
+    "aiPhotoAlt": "Silver-chrome Leica M6 rangefinder camera beside classic mechanical optics",
     "aiOpenWorkspace": "Open AI Workspace",
     "aiHighlights": {
       "assistant": "Cited answers for film developing, push processing, and exposure care",
@@ -102,19 +165,20 @@
     "archiveCardBody": "Organize scans into roll albums with film stock, camera, and lens metadata, protected by signed download links.",
     "marketplaceCardTitle": "Analog Gear Marketplace",
     "marketplaceCardBody": "Discover film cameras, vintage lenses, fresh film stocks, and darkroom tools in a transparent Sandbox environment.",
-    "marketplacePhotoAlt": "Classic SLR film cameras, vintage wide-angle lens, and 35mm film rolls on dark timber",
+    "marketplacePhotoAlt": "Analog camera body paired with 35mm film rolls on textured workspace",
     "marketplaceEditorialNote": "Category editorial photo — actual listings load directly from the community.",
     "communityCardTitle": "Guides, Workshops & Photowalks",
     "communityCardBody": "Read hands-on darkroom tutorials from experts, ask technical questions, and register for local workshops and photowalks.",
-    "communityPhotoAlt": "Close-up of a classic mechanical SLR film camera in warm natural studio light",
+    "communityPhotoAlt": "Classic analog film cameras arranged on a warm wooden workshop table",
     "communityEditorialNote": "Editorial category photography — articles and events load live from FilmLab.",
     "featuredLabsTitle": "Featured Film Labs",
     "featuredLabsSubtitle": "Explore labs across Ho Chi Minh City and Hanoi, compare transparent VND packages, and pick the right darkroom.",
     "compareLabsCta": "Compare Labs",
     "neutralLabPhotoCaption": "Neutral category photography — does not depict a specific lab interior.",
-    "neutralLabPhotoAlt": "Vintage cameras representing the analog lab directory category",
+    "neutralLabPhotoAlt": "35mm film cartridges representing neutral Film Lab developing services",
     "demoDataNote": "Showing approved labs from the active directory. Sample records are explicitly labeled [Demo]."
   },
+  "skipToContent": "Skip to main content",
   "tables": {
     "spec": "Specification",
     "package": "Service package",
