@@ -48,6 +48,9 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <a href="#main-content" className="fl-skip-link">
+        {t('common:skipToContent')}
+      </a>
       <Header />
       {isDemoMode && (
         <div
@@ -80,7 +83,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main style={{ flex: '1 0 auto', padding: '1.75rem 0 2.5rem' }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: '1 0 auto', padding: '1.75rem 0 2.5rem' }}>
         <div className="fl-container">{children}</div>
       </main>
 

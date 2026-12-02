@@ -1,0 +1,368 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { useAuth } from '../../auth/AuthContext';
+import { EDITORIAL_PHOTOS, type EditorialPhotoAsset } from '../../assets/images';
+
+export type HeroSlideKey = 'analog' | 'discovery' | 'processing' | 'archive' | 'ai';
+
+export interface HeroSlideConfig {
+  key: HeroSlideKey;
+  photo: EditorialPhotoAsset;
+  primaryTo: string;
+  secondaryTo: string;
+  authenticatedPrimaryTo?: string;
+  authenticatedSecondaryTo?: string;
+  imageClassName?: string;
+}
+
+export const HERO_SLIDES: readonly HeroSlideConfig[] = [
+  {
+    key: 'analog',
+    photo: EDITORIAL_PHOTOS.heroAnalogStory,
+    primaryTo: '/labs',
+    secondaryTo: '/ai',
+  },
+  {
+    key: 'discovery',
+    photo: EDITORIAL_PHOTOS.heroLabDiscovery,
+    primaryTo: '/labs',
+    secondaryTo: '/labs/compare',
+  },
+  {
+    key: 'processing',
+    photo: EDITORIAL_PHOTOS.heroDarkroomJourney,
+    primaryTo: '/customer/orders/new',
+    secondaryTo: '/labs?process=C-41',
+    authenticatedPrimaryTo: '/customer/orders',
+    authenticatedSecondaryTo: '/customer/orders/new',
+  },
+  {
+    key: 'archive',
+    photo: EDITORIAL_PHOTOS.heroDigitalArchive,
+    primaryTo: '/customer/archive',
+    secondaryTo: '/community',
+    imageClassName: 'fl-editorial-img fl-hero-img-reveal fl-editorial-img--top',
+  },
+  {
+    key: 'ai',
+    photo: EDITORIAL_PHOTOS.heroAiStudio,
+    primaryTo: '/ai',
+    secondaryTo: '/ai?tab=recommender',
+  },
+] as const;
+
+const AUTOPLAY_INTERVAL_MS = 7000;
+const SWIPE_THRESHOLD_PX = 42;
+
+function getPrefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function HeroCarousel() {
+  const { t } = useTranslation(['common']);
+  const { user } = useAuth();
+  const isAuthenticated = Boolean(user);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(getPrefersReducedMotion);
+  const [isAutoplayEnabled, setIsAutoplayEnabled] = useState<boolean>(() => !getPrefersReducedMotion());
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocusedInside, setIsFocusedInside] = useState(false);
+  const [isDocumentHidden, setIsDocumentHidden] = useState<boolean>(
+    () => typeof document !== 'undefined' && document.visibilityState === 'hidden',
+  );
+  const [announceManualChange, setAnnounceManualChange] = useState(false);
+
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const preloadedSrcsRef = useRef<Set<string>>(new Set([HERO_SLIDES[0].photo.src]));
+
+  const slideCount = HERO_SLIDES.length;
+  const activeSlide = HERO_SLIDES[activeIndex];
+  const isActivelyRotating =
+    isAutoplayEnabled && !prefersReducedMotion && !isHovered && !isFocusedInside && !isDocumentHidden;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+      if (event.matches) {
+        setIsAutoplayEnabled(false);
+      }
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onMotionChange);
+      return () => mq.removeEventListener('change', onMotionChange);
+    }
+    return undefined;
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const onVisibilityChange = () => {
+      setIsDocumentHidden(document.visibilityState === 'hidden');
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    if (!isActivelyRotating) return;
+    const timer = window.setInterval(() => {
+      setAnnounceManualChange(false);
+      setActiveIndex((prev) => (prev + 1) % slideCount);
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isActivelyRotating, slideCount]);
+
+  // Sensibly preload only the immediate next slide rather than eagerly loading all high-res assets upfront
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof Image === 'undefined') return;
+    const nextSlide = HERO_SLIDES[(activeIndex + 1) % slideCount];
+    if (preloadedSrcsRef.current.has(nextSlide.photo.src)) return;
+    const loader = new window.Image();
+    loader.src = nextSlide.photo.src;
+    preloadedSrcsRef.current.add(nextSlide.photo.src);
+  }, [activeIndex, slideCount]);
+
+  const stopAutoplayAndNavigate = useCallback(
+    (nextIndex: number) => {
+      setIsAutoplayEnabled(false);
+      setAnnounceManualChange(true);
+      setActiveIndex(((nextIndex % slideCount) + slideCount) % slideCount);
+    },
+    [slideCount],
+  );
+
+  const handleNext = useCallback(() => {
+    stopAutoplayAndNavigate(activeIndex + 1);
+  }, [activeIndex, stopAutoplayAndNavigate]);
+
+  const handlePrev = useCallback(() => {
+    stopAutoplayAndNavigate(activeIndex - 1);
+  }, [activeIndex, stopAutoplayAndNavigate]);
+
+  const handleToggleAutoplay = useCallback(() => {
+    setIsAutoplayEnabled((prev) => {
+      const next = !prev;
+      setAnnounceManualChange(!next);
+      return next;
+    });
+  }, []);
+
+  const handleRegionKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      stopAutoplayAndNavigate(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      stopAutoplayAndNavigate(slideCount - 1);
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    const pt = e.touches[0];
+    if (!pt) return;
+    touchStartRef.current = { x: pt.clientX, y: pt.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const pt = e.changedTouches[0];
+    if (!start || !pt) return;
+    const dx = pt.clientX - start.x;
+    const dy = pt.clientY - start.y;
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
+  const handleFocusCapture = () => {
+    setIsFocusedInside(true);
+  };
+
+  const handleBlurCapture = (e: React.FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setIsFocusedInside(false);
+    }
+  };
+
+  const slideLabel = useMemo(
+    () => t('common:home.carousel.slideOf', { current: activeIndex + 1, total: slideCount }),
+    [activeIndex, slideCount, t],
+  );
+
+  const primaryHref =
+    isAuthenticated && activeSlide.authenticatedPrimaryTo
+      ? activeSlide.authenticatedPrimaryTo
+      : activeSlide.primaryTo;
+  const secondaryHref =
+    isAuthenticated && activeSlide.authenticatedSecondaryTo
+      ? activeSlide.authenticatedSecondaryTo
+      : activeSlide.secondaryTo;
+
+  const primaryCtaLabel =
+    isAuthenticated && activeSlide.authenticatedPrimaryTo
+      ? t(`common:home.carousel.slides.${activeSlide.key}.authenticatedPrimaryCta`)
+      : t(`common:home.carousel.slides.${activeSlide.key}.primaryCta`);
+  const secondaryCtaLabel =
+    isAuthenticated && activeSlide.authenticatedSecondaryTo
+      ? t(`common:home.carousel.slides.${activeSlide.key}.authenticatedSecondaryCta`)
+      : t(`common:home.carousel.slides.${activeSlide.key}.secondaryCta`);
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label={t('common:home.carousel.regionLabel')}
+      className="fl-hero-carousel"
+      data-slide-key={activeSlide.key}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={handleFocusCapture}
+      onBlurCapture={handleBlurCapture}
+      onKeyDown={handleRegionKeyDown}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Active Slide Viewport — aria-live stays "off" during auto-rotation to prevent repeated SR interruptions */}
+      <div
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${slideLabel}: ${t(`common:home.carousel.slides.${activeSlide.key}.title`)}`}
+        aria-live={announceManualChange && !isActivelyRotating ? 'polite' : 'off'}
+        className="fl-hero-grid"
+      >
+        <div className="fl-hero-copy">
+          <span className="fl-eyebrow">{t(`common:home.carousel.slides.${activeSlide.key}.eyebrow`)}</span>
+          <h1 className="fl-hero-title">
+            {t(`common:home.carousel.slides.${activeSlide.key}.title`)}
+          </h1>
+          <p className="fl-hero-subtitle">
+            {t(`common:home.carousel.slides.${activeSlide.key}.subtitle`)}
+          </p>
+          <div className="fl-hero-actions">
+            <Link to={primaryHref} className="fl-btn-primary">
+              {primaryCtaLabel}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to={secondaryHref} className="fl-btn-secondary">
+              {secondaryCtaLabel}
+            </Link>
+          </div>
+        </div>
+
+        <figure className="fl-editorial-frame" style={{ margin: 0 }}>
+          <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden' }}>
+            <img
+              key={activeSlide.key}
+              src={activeSlide.photo.src}
+              alt={t(`common:home.carousel.slides.${activeSlide.key}.photoAlt`)}
+              width={activeSlide.photo.width}
+              height={activeSlide.photo.height}
+              sizes="(max-width: 1024px) 100vw, 56vw"
+              loading="eager"
+              fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              className={activeSlide.imageClassName ?? 'fl-editorial-img fl-hero-img-reveal'}
+            />
+          </div>
+          <figcaption className="fl-caption-bar">
+            <span>{t(`common:home.carousel.slides.${activeSlide.key}.caption`)}</span>
+            <span style={{ color: 'var(--fl-accent-bronze)', fontWeight: 600, flexShrink: 0 }}>
+              {t(`common:home.carousel.slides.${activeSlide.key}.meta`)}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      {/* Synchronized Carousel Controls: Pagination Dots + Active Pill + Slide Number + Pause/Play + Prev/Next */}
+      <div className="fl-carousel-controls" style={{ position: 'relative', zIndex: 1 }}>
+        <div
+          role="group"
+          aria-label={t('common:home.carousel.chooseSlide')}
+          className="fl-carousel-dots"
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isCurrent = idx === activeIndex;
+            const slideTitle = t(`common:home.carousel.slides.${slide.key}.title`);
+            return (
+              <button
+                key={slide.key}
+                type="button"
+                className="fl-carousel-dot-hit"
+                aria-label={`${t('common:home.carousel.slideOf', { current: idx + 1, total: slideCount })}: ${slideTitle}`}
+                aria-current={isCurrent ? 'true' : undefined}
+                data-active={isCurrent ? 'true' : 'false'}
+                onClick={() => stopAutoplayAndNavigate(idx)}
+              >
+                <span
+                  aria-hidden="true"
+                  className={isCurrent ? 'fl-carousel-dot fl-carousel-dot--active' : 'fl-carousel-dot'}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="fl-carousel-nav-group">
+          <span className="fl-carousel-counter" data-testid="hero-carousel-counter">
+            {activeIndex + 1} / {slideCount}
+          </span>
+          <button
+            type="button"
+            className="fl-carousel-icon-btn"
+            onClick={handleToggleAutoplay}
+            aria-pressed={!isAutoplayEnabled}
+            aria-label={
+              isAutoplayEnabled
+                ? t('common:home.carousel.pauseAutoplay')
+                : t('common:home.carousel.playAutoplay')
+            }
+            title={
+              isAutoplayEnabled
+                ? t('common:home.carousel.pauseAutoplay')
+                : t('common:home.carousel.playAutoplay')
+            }
+          >
+            {isAutoplayEnabled ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            className="fl-carousel-icon-btn"
+            onClick={handlePrev}
+            aria-label={t('common:home.carousel.prevSlide')}
+            title={t('common:home.carousel.prevSlide')}
+          >
+            <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="fl-carousel-icon-btn"
+            onClick={handleNext}
+            aria-label={t('common:home.carousel.nextSlide')}
+            title={t('common:home.carousel.nextSlide')}
+          >
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

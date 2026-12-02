@@ -2,7 +2,19 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useTheme } from '../../theme/ThemeContext';
 import type { FilmLab } from '../../types/domain';
+
+function readCssColorToken(name: string, fallbackVar?: string): string {
+  if (typeof window === 'undefined') return 'currentColor';
+  const value = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (value) return value;
+  if (fallbackVar) {
+    const fb = window.getComputedStyle(document.documentElement).getPropertyValue(fallbackVar).trim();
+    if (fb) return fb;
+  }
+  return 'currentColor';
+}
 
 interface LabMapPanelProps {
   labs: FilmLab[];
@@ -27,6 +39,7 @@ export function LabMapPanel({
   userCoords,
 }: LabMapPanelProps) {
   const { t } = useTranslation(['labs']);
+  const { resolved } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -77,11 +90,18 @@ export function LabMapPanel({
     if (!group) return;
     group.clearLayers();
 
+    const textPrimary = readCssColorToken('--fl-text-primary');
+    const accentSky = readCssColorToken('--fl-accent-sky');
+    const onPrimary = readCssColorToken('--fl-brand-on-primary');
+    const brandPrimary = readCssColorToken('--fl-brand-primary');
+    const accentAmber = readCssColorToken('--fl-accent-film-amber');
+    const textMuted = readCssColorToken('--fl-text-muted');
+
     if (userCoords) {
       L.circleMarker([userCoords.lat, userCoords.lng], {
         radius: 7,
-        color: '#0f172a',
-        fillColor: '#0ea5e9',
+        color: textPrimary,
+        fillColor: accentSky,
         fillOpacity: 0.95,
         weight: 2,
       })
@@ -95,8 +115,8 @@ export function LabMapPanel({
       const isDirectoryOnly = lab.directoryType === 'DIRECTORY_ONLY';
       const marker = L.circleMarker([lab.latitude, lab.longitude], {
         radius: isSelected ? 11 : 8,
-        color: isSelected ? '#0f172a' : '#ffffff',
-        fillColor: isSelected ? '#b45309' : isDirectoryOnly ? '#64748b' : '#0052cc',
+        color: isSelected ? textPrimary : onPrimary,
+        fillColor: isSelected ? accentAmber : isDirectoryOnly ? textMuted : brandPrimary,
         fillOpacity: 0.92,
         weight: isSelected ? 3 : 2,
       });
@@ -109,7 +129,7 @@ export function LabMapPanel({
       marker.on('click', () => onSelectLab(lab.id));
       marker.addTo(group);
     }
-  }, [labs, selectedLabId, userCoords, onSelectLab]);
+  }, [labs, selectedLabId, userCoords, onSelectLab, resolved]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>

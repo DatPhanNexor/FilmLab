@@ -33,7 +33,9 @@
     "aiConsentOn": "AI Consent: Enabled",
     "aiConsentOff": "AI Consent: Disabled",
     "toggleConsent": "Toggle AI Consent",
-    "deleteScan": "Delete scan"
+    "deleteScan": "Delete scan",
+    "prevScan": "Previous scan",
+    "nextScan": "Next scan"
   },
   "viewerTitle": "Film Scan Details",
   "viewerPrivateNote": "Original asset is protected in private storage ({{provider}}). Generate a temporary signed URL to access the full-resolution master file."

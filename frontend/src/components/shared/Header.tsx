@@ -123,7 +123,7 @@ export function Header() {
         </nav>
 
         {/* Right Controls: Workspace (role-scoped) + Notifications + [ VI | EN ] + [ ☀ | ☾ | ◐ ] + Account */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="fl-header-controls">
           {workspaceEntry && (
             <Link
               to={workspaceEntry.to}
