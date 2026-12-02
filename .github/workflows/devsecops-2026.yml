@@ -85,7 +85,7 @@ jobs:
             '
 
       - name: Upload Secret Scan SARIF Artifacts
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('.ci-reports/secrets/*.sarif') != '' }}
         with:
           name: secret-scan-reports
@@ -160,7 +160,7 @@ jobs:
           category: semgrep
 
       - name: Upload Semgrep SARIF Artifact
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('.ci-reports/sast/semgrep.sarif') != '' }}
         with:
           name: semgrep-sarif-report
@@ -273,7 +273,7 @@ jobs:
           category: trivy-fs
 
       - name: Upload SCA & SBOM Artifacts
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('.ci-reports/sca/*') != '' }}
         with:
           name: sca-and-sbom-reports
@@ -415,7 +415,7 @@ jobs:
           category: trivy-container-kafka
 
       - name: Upload Container Security Artifacts
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('.ci-reports/container/*.sarif') != '' }}
         with:
           name: trivy-container-reports
