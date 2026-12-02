@@ -40,13 +40,39 @@ jobs:
           (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_PUSH_BASE_SHA: ${{ github.event.before }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ -z "${GITGUARDIAN_API_KEY:-}" ]; then
             echo "GITGUARDIAN_API_KEY secret not configured; skipping GitGuardian cloud scan."
             exit 0
           fi
-          docker run --rm -e GITGUARDIAN_API_KEY -v "${{ github.workspace }}:/data" -w /data gitguardian/ggshield:v1.57.0 \
-            secret scan ci --show-secrets=false
+          docker run --rm --entrypoint sh \
+            -e GITGUARDIAN_API_KEY \
+            -e GITHUB_ACTIONS \
+            -e GITHUB_SHA \
+            -e GITHUB_BASE_REF \
+            -e GITHUB_EVENT_NAME \
+            -e GITHUB_PUSH_BASE_SHA \
+            -e GITHUB_DEFAULT_BRANCH \
+            -v "${{ github.workspace }}:/data" \
+            -w /data \
+            gitguardian/ggshield:v1.57.0 -c '
+              set -eu
+              git config --global --add safe.directory /data
+              if [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+                exec ggshield secret scan ci
+              fi
+              if [ "${GITHUB_EVENT_NAME:-}" = "push" ] \
+                && [ -n "${GITHUB_PUSH_BASE_SHA:-}" ] \
+                && [ "${GITHUB_PUSH_BASE_SHA}" != "0000000000000000000000000000000000000000" ] \
+                && git rev-list --count "${GITHUB_PUSH_BASE_SHA}..${GITHUB_SHA:-HEAD}" >/dev/null 2>&1 \
+                && [ "$(git rev-list --count "${GITHUB_PUSH_BASE_SHA}..${GITHUB_SHA:-HEAD}")" -gt 0 ]; then
+                exec ggshield secret scan ci
+              fi
+              exec ggshield secret scan repo .
+            '
 
       - name: Upload Secret Scan SARIF Artifacts
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -159,22 +185,30 @@ jobs:
           (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          ENABLE_SNYK_CODE: ${{ vars.ENABLE_SNYK_CODE }}
         run: |
           if [ -z "${SNYK_TOKEN:-}" ]; then
             echo "SNYK_TOKEN secret not configured; skipping Snyk Cloud SCA/Code."
             exit 0
           fi
-          npm install --no-save snyk@1.1309.0
-          npx snyk test backend/package.json --severity-threshold=high --prune-repeated-subdependencies
-          npx snyk test frontend/package.json --severity-threshold=high --prune-repeated-subdependencies
-          if [ "${{ vars.ENABLE_SNYK_CODE }}" = "true" ]; then
-            npx snyk code test --severity-threshold=high backend/apps backend/libs frontend/src
+          SNYK_CLI_DIR="${RUNNER_TEMP:-/tmp}/snyk-cli"
+          mkdir -p "$SNYK_CLI_DIR"
+          printf '{"name":"ci-snyk-runner","private":true,"allowScripts":{"snyk@1.1309.0":true}}\n' > "$SNYK_CLI_DIR/package.json"
+          npm --prefix "$SNYK_CLI_DIR" install --no-save --no-audit --no-fund snyk@1.1309.0
+          SNYK_BIN="$SNYK_CLI_DIR/node_modules/.bin/snyk"
+          "$SNYK_BIN" --version
+          (cd backend && "$SNYK_BIN" test --file=package.json --policy-path=../.snyk --severity-threshold=high --prune-repeated-subdependencies)
+          (cd frontend && "$SNYK_BIN" test --file=package.json --policy-path=../.snyk --severity-threshold=high --prune-repeated-subdependencies)
+          if [ "${ENABLE_SNYK_CODE:-}" = "true" ]; then
+            for target in backend/apps backend/libs frontend/src; do
+              "$SNYK_BIN" code test --severity-threshold=high "$target"
+            done
           else
             echo "ENABLE_SNYK_CODE != true; skipping Snyk Code (enable in Snyk Org settings -> set repo variable ENABLE_SNYK_CODE=true)."
           fi
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            npx snyk monitor backend/package.json --project-name=filmlab-backend
-            npx snyk monitor frontend/package.json --project-name=filmlab-frontend
+            (cd backend && "$SNYK_BIN" monitor --file=package.json --policy-path=../.snyk --project-name=filmlab-backend)
+            (cd frontend && "$SNYK_BIN" monitor --file=package.json --policy-path=../.snyk --project-name=filmlab-frontend)
           fi
 
       - name: Upload Trivy FS SARIF to GitHub Security (when GHAS / Public Repo available)
@@ -256,9 +290,13 @@ jobs:
             echo "SNYK_TOKEN secret not configured; skipping Snyk Container scan."
             exit 0
           fi
-          npm install --no-save snyk@1.1309.0
-          npx snyk container test filmlab-api-gateway:ci --file=infrastructure/docker/backend.Dockerfile --severity-threshold=high --exclude-app-vulns
-          npx snyk container test filmlab-frontend:ci --file=infrastructure/docker/web.Dockerfile --severity-threshold=high --exclude-app-vulns
+          SNYK_CLI_DIR="${RUNNER_TEMP:-/tmp}/snyk-cli"
+          mkdir -p "$SNYK_CLI_DIR"
+          printf '{"name":"ci-snyk-runner","private":true,"allowScripts":{"snyk@1.1309.0":true}}\n' > "$SNYK_CLI_DIR/package.json"
+          npm --prefix "$SNYK_CLI_DIR" install --no-save --no-audit --no-fund snyk@1.1309.0
+          SNYK_BIN="$SNYK_CLI_DIR/node_modules/.bin/snyk"
+          "$SNYK_BIN" container test filmlab-api-gateway:ci --file=infrastructure/docker/backend.Dockerfile --severity-threshold=high --exclude-app-vulns
+          "$SNYK_BIN" container test filmlab-frontend:ci --file=infrastructure/docker/web.Dockerfile --severity-threshold=high --exclude-app-vulns
 
       - name: Upload Trivy Container SARIF (when GHAS / Public Repo available)
         if: >-

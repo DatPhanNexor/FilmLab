@@ -262,7 +262,7 @@ function Invoke-CloudScanners {
       if ($ggCmd) {
         & ggshield secret scan path $RepoRoot --recursive --yes --json --output $ggOut 2>&1 | Out-Host
       } else {
-        & docker run --rm -e GITGUARDIAN_API_KEY -v "${RepoRoot}:/data" -w /data gitguardian/ggshield:latest secret scan path . --recursive --yes --json | Out-File -FilePath $ggOut -Encoding utf8
+        & docker run --rm --entrypoint ggshield -e GITGUARDIAN_API_KEY -v "${RepoRoot}:/data" -w /data gitguardian/ggshield:latest secret scan path . --recursive --yes --json | Out-File -FilePath $ggOut -Encoding utf8
       }
     }
     Record-Check 'gitguardian-ggshield' ($(if ($ggExit -eq 0) { 'PASS' } else { 'FAIL' })) "exit=$ggExit" $ggOut
