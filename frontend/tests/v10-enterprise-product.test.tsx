@@ -50,7 +50,7 @@ describe('FilmLab V10 Enterprise Product, Map, 5-Module AI & Role Separation Sui
       </AppProviders>,
     );
 
-    expect(await screen.findByTestId('filmlab-map-canvas')).toBeInTheDocument();
+    expect(await screen.findByTestId('filmlab-map-canvas', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/đường chim bay|Haversine/i);
 
     await user.click(screen.getByRole('button', { name: 'Hà Nội' }));

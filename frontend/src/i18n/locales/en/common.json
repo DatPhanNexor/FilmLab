@@ -55,9 +55,7 @@
           "subtitle": "Connect with verified artisan darkrooms across Vietnam, safeguard fragile negatives through calibrated processing, and keep your memories intact.",
           "primaryCta": "Explore Film Labs",
           "secondaryCta": "Discover FilmLab AI",
-          "photoAlt": "Classic analog SLR film camera paired with a 35mm film canister on warm wooden planks",
-          "caption": "Precision chemistry • Calibrated scans • Verified labs",
-          "meta": "Slide 01 · Analog"
+          "photoAlt": "Classic analog SLR film camera paired with a 35mm film canister on warm wooden planks"
         },
         "discovery": {
           "eyebrow": "FILM LAB DISCOVERY",
@@ -65,9 +63,7 @@
           "subtitle": "Explore partner labs across Ho Chi Minh City and Hanoi on the map, compare turnaround and VND pricing transparently, and match C-41, B&W, ECN-2, or E-6 formats.",
           "primaryCta": "Search Labs on Map",
           "secondaryCta": "Compare Film Labs",
-          "photoAlt": "Hands inspecting Kodak Ektar 100 medium-format negative strips with a loupe over an illuminated light table",
-          "caption": "Interactive HCMC & Hanoi map • Live pricing snapshots • Verified reviews",
-          "meta": "Slide 02 · Labs"
+          "photoAlt": "Hands inspecting Kodak Ektar 100 medium-format negative strips with a loupe over an illuminated light table"
         },
         "processing": {
           "eyebrow": "DARKROOM PROCESSING",
@@ -77,9 +73,7 @@
           "secondaryCta": "Browse C-41 labs",
           "authenticatedPrimaryCta": "Track my orders",
           "authenticatedSecondaryCta": "Book a new roll",
-          "photoAlt": "Inspecting processed color negative strips under crimson darkroom safelight",
-          "caption": "Roll-by-roll milestones • C-41 · B&W · ECN-2 · E-6 • Kafka live sync",
-          "meta": "Slide 03 · Tracking"
+          "photoAlt": "Modern boutique film processing lab with stainless-steel spiral processor and drying cabinet"
         },
         "archive": {
           "eyebrow": "PRIVATE ARCHIVE & COMMUNITY",
@@ -87,9 +81,7 @@
           "subtitle": "Organize roll albums with film stock and camera notes backed by signed download access, then share guides and photowalks with local film enthusiasts.",
           "primaryCta": "Open Digital Archive",
           "secondaryCta": "Explore Community",
-          "photoAlt": "Kodak Portra 400 archival contact sheet marked with editing notes on light table",
-          "caption": "Private roll albums • Signed scan links • Darkroom workshops",
-          "meta": "Slide 04 · Archive"
+          "photoAlt": "Kodak Portra 400 archival contact sheet marked with editing notes on light table"
         },
         "ai": {
           "eyebrow": "FILMLAB AI STUDIO",
@@ -97,9 +89,7 @@
           "subtitle": "Ask grounded darkroom questions, match labs strictly to your film format and process, inspect photography knowledge graphs, and run opt-in scan diagnostics.",
           "primaryCta": "Open AI Workspace",
           "secondaryCta": "Match a compatible Lab",
-          "photoAlt": "Titanium Leica M6 35mm rangefinder camera close-up representing FilmLab AI precision studio",
-          "caption": "Cited darkroom RAG • Hard-constraint recommender • Consent-gated CV",
-          "meta": "Slide 05 · AI Studio"
+          "photoAlt": "Titanium Leica M6 35mm rangefinder camera close-up representing FilmLab AI precision studio"
         }
       }
     },
@@ -120,19 +110,19 @@
         "title": "Film Developing",
         "body": "Temperature-controlled C-41 color, hand-processed B&W, motion-picture ECN-2, and slide E-6 chemistry.",
         "cta": "Find developing labs",
-        "alt": "Photographic print developing under crimson safelight inside an analog darkroom"
+        "alt": "35mm and 120 film rolls alongside stainless-steel developing reels and amber chemistry bottles on a slate-blue counter"
       },
       "scanning": {
         "title": "Film Scanning",
-        "body": "Careful light-table inspection and faithful grain rendition on Frontier, Noritsu, and dedicated film scanners.",
+        "body": "Careful light-table inspection and faithful grain rendition on Frontier, Noritsu, and optical film scanners.",
         "cta": "Explore scanning labs",
-        "alt": "Hands inspecting 35mm color and 120 monochrome film negatives on an illuminated light table"
+        "alt": "Precision optical Lasergraphics ScanStation film scanner in darkroom workflow studio"
       },
       "printing": {
         "title": "Photo Printing",
-        "body": "Optical darkroom prints and color-calibrated enlargements from original negatives for exhibitions and keepsakes.",
+        "body": "Optical darkroom prints and color-calibrated proofing from original negatives for exhibitions and keepsakes.",
         "cta": "Browse Film Labs",
-        "alt": "Analog photographic portrait emerging in a crimson darkroom tray"
+        "alt": "Hands inspecting 35mm color and 120 film negative proof strips on an illuminated studio light table"
       },
       "archive": {
         "title": "Digital Film Archive",
@@ -169,7 +159,7 @@
     "marketplaceEditorialNote": "Category editorial photo — actual listings load directly from the community.",
     "communityCardTitle": "Guides, Workshops & Photowalks",
     "communityCardBody": "Read hands-on darkroom tutorials from experts, ask technical questions, and register for local workshops and photowalks.",
-    "communityPhotoAlt": "Classic analog film cameras arranged on a warm wooden workshop table",
+    "communityPhotoAlt": "Classic Petri ES Auto 35mm film camera surrounded by Fujicolor and Kodak 35mm film rolls",
     "communityEditorialNote": "Editorial category photography — articles and events load live from FilmLab.",
     "featuredLabsTitle": "Featured Film Labs",
     "featuredLabsSubtitle": "Explore labs across Ho Chi Minh City and Hanoi, compare transparent VND packages, and pick the right darkroom.",

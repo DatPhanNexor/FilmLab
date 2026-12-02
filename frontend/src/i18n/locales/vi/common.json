@@ -55,9 +55,7 @@
           "subtitle": "Kết nối với các phòng tối uy tín tại Việt Nam, nâng niu từng dải âm bản qua quy trình tráng chuẩn xác và lưu giữ trọn vẹn ký ức analog.",
           "primaryCta": "Khám phá Film Lab",
           "secondaryCta": "Trải nghiệm FilmLab AI",
-          "photoAlt": "Máy ảnh phim cổ điển cùng cuộn phim 35mm trên mặt gỗ tự nhiên",
-          "caption": "Hóa chất chuẩn nhiệt • Scan sắc nét • Phòng Lab xác thực",
-          "meta": "Slide 01 · Analog"
+          "photoAlt": "Máy ảnh phim cổ điển cùng cuộn phim 35mm trên mặt gỗ tự nhiên"
         },
         "discovery": {
           "eyebrow": "KHÁM PHÁ PHÒNG LAB",
@@ -65,31 +63,25 @@
           "subtitle": "Khám phá hệ thống phòng Lab tại TP.HCM và Hà Nội trên bản đồ, so sánh thời gian hoàn thành cùng bảng giá VND theo chuẩn C-41, B&W, ECN-2 và E-6.",
           "primaryCta": "Tìm phòng Lab trên bản đồ",
           "secondaryCta": "So sánh Film Lab",
-          "photoAlt": "Kiểm tra dải phim màu trung bình Kodak Ektar 100 cùng kính lúp trên bàn đèn sáng",
-          "caption": "Bản đồ TP.HCM & Hà Nội • Đơn giá VND minh bạch • Đánh giá thực tế",
-          "meta": "Slide 02 · Phòng Lab"
+          "photoAlt": "Kiểm tra dải phim màu trung bình Kodak Ektar 100 cùng kính lúp trên bàn đèn sáng"
         },
         "processing": {
           "eyebrow": "TRÁNG & THEO DÕI ĐƠN HÀNG",
-          "title": "Theo dõi từng khoảnh khắc phim được hồi sinh.",
+          "title": "Theo dõi hành trình từng cuộn phim.",
           "subtitle": "Theo dõi minh bạch từng công đoạn của cuộn phim từ lúc nhận tại Lab, vào hóa chất, scan trên Frontier/Noritsu đến bước kiểm tra cuối.",
           "primaryCta": "Đặt tráng theo cuộn",
           "secondaryCta": "Tìm Lab tráng C-41",
           "authenticatedPrimaryCta": "Theo dõi đơn của tôi",
           "authenticatedSecondaryCta": "Đặt cuộn phim mới",
-          "photoAlt": "Kiểm tra dải âm bản sau tráng dưới ánh đèn đỏ trong phòng tối",
-          "caption": "Trạng thái từng cuộn phim • C-41 · B&W · ECN-2 · E-6 • Đồng bộ tức thì",
-          "meta": "Slide 03 · Tiến trình"
+          "photoAlt": "Phòng lab tráng phim hiện đại với giàn spiral thép không gỉ và tủ sấy âm bản ánh sáng studio"
         },
         "archive": {
           "eyebrow": "LƯU TRỮ SỐ & CỘNG ĐỒNG",
-          "title": "Lưu giữ những điều không thể chụp lại.",
+          "title": "Lưu giữ những khoảnh khắc vô giá.",
           "subtitle": "Sắp xếp album phim riêng tư theo dòng phim và máy ảnh với liên kết tải bảo mật, đồng thời kết nối tri thức và workshop cùng cộng đồng yêu phim.",
           "primaryCta": "Mở kho lưu trữ số",
           "secondaryCta": "Khám phá Cộng đồng",
-          "photoAlt": "Bản contact sheet Kodak Portra 400 với đánh dấu khung hình chọn lọc trên bàn đèn",
-          "caption": "Album cuộn phim riêng tư • Tải ảnh qua liên kết ký • Workshop phòng tối",
-          "meta": "Slide 04 · Lưu trữ"
+          "photoAlt": "Bản contact sheet Kodak Portra 400 với đánh dấu khung hình chọn lọc trên bàn đèn"
         },
         "ai": {
           "eyebrow": "PHÒNG LAB AI FILMLAB",
@@ -97,9 +89,7 @@
           "subtitle": "Đặt câu hỏi kỹ thuật có trích dẫn, gợi ý Lab khớp đúng khổ phim và quy trình hóa chất, tra cứu đồ thị tri thức và kiểm tra ảnh scan khi cho phép.",
           "primaryCta": "Mở không gian FilmLab AI",
           "secondaryCta": "Gợi ý Lab tương thích",
-          "photoAlt": "Cận cảnh máy ảnh phim Leica M6 titanium đại diện cho không gian FilmLab AI",
-          "caption": "Trả lời có nguồn • Gợi ý đúng chuẩn • Kiểm tra ảnh theo quyền",
-          "meta": "Slide 05 · AI Studio"
+          "photoAlt": "Cận cảnh máy ảnh phim Leica M6 titanium đại diện cho không gian FilmLab AI"
         }
       }
     },
@@ -120,19 +110,19 @@
         "title": "Tráng phim chuyên nghiệp",
         "body": "Quy trình C-41, đen trắng thủ công B&W, phim điện ảnh ECN-2 và dương bản E-6 kiểm soát nhiệt độ chuẩn.",
         "cta": "Tìm phòng tráng phim",
-        "alt": "Ảnh phim đang được xử lý dưới ánh đèn đỏ trong phòng tối"
+        "alt": "Cuộn phim 35mm và 120 bên lồng spiral thép không gỉ, nhiệt kế thủy tinh và chai hóa chất hổ phách"
       },
       "scanning": {
         "title": "Scan phim độ phân giải cao",
-        "body": "Soi kiểm âm bản tỉ mỉ và scan giữ trọn hạt phim tự nhiên trên máy Frontier, Noritsu hoặc máy scan phẳng.",
+        "body": "Soi kiểm âm bản tỉ mỉ và scan giữ trọn hạt phim tự nhiên trên máy Frontier, Noritsu và máy scan quang học.",
         "cta": "So sánh chất lượng scan",
-        "alt": "Đôi tay kiểm tra dải âm bản 35mm và 120 trên bàn đèn sáng"
+        "alt": "Máy scan phim quang học chuyên nghiệp Lasergraphics ScanStation trong phòng lab studio"
       },
       "printing": {
         "title": "In ảnh & hoàn thiện tác phẩm",
-        "body": "In ảnh phòng tối và in màu chuẩn sắc từ âm bản gốc cho triển lãm, photobook và bộ sưu tập cá nhân.",
+        "body": "In ảnh phòng tối và kiểm bản proof chuẩn sắc từ âm bản gốc cho triển lãm, photobook và bộ sưu tập cá nhân.",
         "cta": "Khám phá phòng Lab",
-        "alt": "Bản in ảnh nghệ thuật hiện hình dưới ánh đèn đỏ phòng tối"
+        "alt": "Đôi tay kiểm tra dải âm bản 35mm và 120 trên bàn đèn sáng"
       },
       "archive": {
         "title": "Kho lưu trữ ảnh phim số",
@@ -169,7 +159,7 @@
     "marketplaceEditorialNote": "Ảnh minh họa danh mục thiết bị — tin đăng thực tế hiển thị từ cộng đồng.",
     "communityCardTitle": "Tri thức, workshop & photowalk",
     "communityCardBody": "Đọc hướng dẫn thực hành từ chuyên gia, đặt câu hỏi kỹ thuật và đăng ký tham gia các buổi workshop, photowalk.",
-    "communityPhotoAlt": "Những chiếc máy ảnh phim cổ điển sắp xếp trên bàn gỗ trong buổi chia sẻ kỹ thuật",
+    "communityPhotoAlt": "Máy ảnh phim Petri ES Auto 35mm cổ điển cùng các cuộn phim Fujicolor và Kodak",
     "communityEditorialNote": "Ảnh minh họa chủ đề nhiếp ảnh phim — bài viết và sự kiện tải trực tiếp từ hệ thống.",
     "featuredLabsTitle": "Phòng Film Lab nổi bật",
     "featuredLabsSubtitle": "Khám phá phòng lab trên bản đồ TP.HCM và Hà Nội, so sánh bảng giá công khai và chọn nơi gửi phim tin cậy.",

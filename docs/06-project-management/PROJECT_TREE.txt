@@ -195,8 +195,6 @@ FilmLab/
 |   |-- 00-source-materials
 |   |   \-- README.md
 |   |-- 01-requirements
-|   |   |-- REQUIREMENTS_TRACEABILITY_MATRIX.md
-|   |   |-- ROLE_PERMISSION_MATRIX.md
 |   |   \-- SOURCE_AUDIT.md
 |   |-- 02-architecture
 |   |   |-- ARCHITECTURE_DECISIONS.md
@@ -208,7 +206,6 @@ FilmLab/
 |   |-- 03-api
 |   |   \-- API_REFERENCE.md
 |   |-- 03-system-design
-|   |   |-- DESIGN_SYSTEM.md
 |   |   |-- FRONTEND_INFORMATION_ARCHITECTURE.md
 |   |   |-- ROLE_PERMISSION_MATRIX.md
 |   |   \-- UI_UX_DESIGN_SYSTEM.md
@@ -217,18 +214,10 @@ FilmLab/
 |   |-- 05-ui-ux
 |   |   \-- ALJAZEERA_REFERENCE.md
 |   |-- 06-project-management
-|   |   |-- ENGINEERING_HARDENING_REPORT.md
 |   |   |-- FINAL_ENGINEERING_REPORT.md
-|   |   |-- IMPLEMENTATION_PLAN.md
 |   |   |-- PROJECT_STATUS.md
 |   |   |-- PROJECT_TREE.txt
-|   |   |-- REPOSITORY_CLEANUP_REPORT.md
-|   |   |-- REQUIREMENTS_TRACEABILITY_MATRIX.md
-|   |   |-- V10_ENTERPRISE_PRODUCT_REPORT.md
-|   |   |-- V11_RELEASE_CANDIDATE_REPORT.md
-|   |   |-- V7_FINAL_ACCEPTANCE_REPORT.md
-|   |   |-- V8_CLOSURE_REPORT.md
-|   |   \-- V9_PRODUCT_EXPERIENCE_REPORT.md
+|   |   \-- REQUIREMENTS_TRACEABILITY_MATRIX.md
 |   |-- 07-devops
 |   |   |-- CLOUD_DEPLOYMENT.md
 |   |   |-- EXTERNAL_ACCOUNTS_AND_CREDENTIALS.md
@@ -247,16 +236,11 @@ FilmLab/
 |   |   |-- FULL_BUSINESS_FLOW_TEST_REPORT.md
 |   |   |-- MICROSERVICES_VERIFICATION_MATRIX.md
 |   |   |-- PERFORMANCE_COMPARISON_REPORT.md
-|   |   |-- PERFORMANCE_REPORT.md
-|   |   |-- RELEASE_ACCEPTANCE_REPORT.md
-|   |   |-- RELEASE_READINESS_REPORT.md
-|   |   |-- TEST_PLAN.md
-|   |   \-- TEST_REPORT.md
+|   |   \-- RELEASE_READINESS_REPORT.md
 |   \-- 10-ai-research
 |       |-- AI_VALIDATION_REPORT.md
 |       \-- RESEARCH_METHODOLOGY.md
 |-- frontend
-|   |-- mobile
 |   |-- public
 |   |   \-- theme-init.js
 |   |-- src
@@ -315,6 +299,7 @@ FilmLab/
 |   |   |   |-- expert
 |   |   |   |   \-- ExpertPortalPage.tsx
 |   |   |   |-- labs
+|   |   |   |   |-- geoUtils.ts
 |   |   |   |   |-- LabComparePage.tsx
 |   |   |   |   |-- LabDetailPage.tsx
 |   |   |   |   |-- LabDiscoveryPage.tsx
@@ -402,6 +387,7 @@ FilmLab/
 |   |   \-- vite-env.d.ts
 |   |-- tests
 |   |   |-- auth-supabase.test.tsx
+|   |   |-- geo-utils.test.ts
 |   |   |-- hero-carousel.test.tsx
 |   |   |-- i18n-parity.test.ts
 |   |   |-- navigation-active.test.tsx
@@ -425,11 +411,25 @@ FilmLab/
 |   |   |-- cloud.yml
 |   |   |-- debug.yml
 |   |   \-- full.yml
-|   \-- docker
-|       |-- backend.Dockerfile
-|       |-- kafka.Dockerfile
-|       |-- postgres.Dockerfile
-|       \-- web.Dockerfile
+|   |-- docker
+|   |   |-- backend.Dockerfile
+|   |   |-- kafka.Dockerfile
+|   |   |-- postgres.Dockerfile
+|   |   \-- web.Dockerfile
+|   \-- maps
+|       |-- sprites
+|       |   \-- v4
+|       |       |-- dark.json
+|       |       |-- dark.png
+|       |       |-- dark@2x.json
+|       |       |-- dark@2x.png
+|       |       |-- light.json
+|       |       |-- light.png
+|       |       |-- light@2x.json
+|       |       \-- light@2x.png
+|       |-- LICENSE.md
+|       |-- MANIFEST.json
+|       \-- region-vn-metro.geojson
 |-- mobile
 |   |-- android
 |   |   |-- .kotlin
@@ -531,6 +531,7 @@ FilmLab/
 |   |-- security-scan.ps1
 |   |-- seed.ps1
 |   |-- setup.ps1
+|   |-- setup-map-assets.ps1
 |   |-- start-core.ps1
 |   |-- start-full.ps1
 |   |-- start-mobile.ps1
@@ -558,7 +559,6 @@ FilmLab/
 |   |   |   \-- synthetic-eval-results.json
 |   |   |-- assets
 |   |   |   \-- image-asset-audit.json
-|   |   |-- backend
 |   |   |-- database
 |   |   |   |-- backups
 |   |   |   |   \-- filmlab_backup_20261128-125949.dump
@@ -567,11 +567,6 @@ FilmLab/
 |   |   |   \-- live-runtime-report.json
 |   |   |-- frontend
 |   |   |   |-- screenshots
-|   |   |   |   |-- before-v11
-|   |   |   |   |   |-- 01-home-desktop.png
-|   |   |   |   |   |-- 03-home-dark.png
-|   |   |   |   |   \-- 04-labs-map-discovery.png
-|   |   |   |   |-- 01a-hero-slide1.png
 |   |   |   |   |-- 01-home-desktop.png
 |   |   |   |   |-- 01-slide-1.png
 |   |   |   |   |-- 01-slide-2.png
@@ -580,6 +575,7 @@ FilmLab/
 |   |   |   |   |-- 01-slide-5.png
 |   |   |   |   |-- 02-home-en.png
 |   |   |   |   |-- 03-home-dark.png
+|   |   |   |   |-- 04b-labs-map-dark.png
 |   |   |   |   |-- 04-labs-map-discovery.png
 |   |   |   |   |-- 05-labs-compare.png
 |   |   |   |   |-- 06-lab-detail.png
@@ -598,7 +594,6 @@ FilmLab/
 |   |   |   \-- web-vitals-report.json
 |   |   |-- messaging
 |   |   |   \-- kafka-resilience-report.json
-|   |   |-- mobile
 |   |   |-- performance
 |   |   |   |-- k6-baseline-summary.json
 |   |   |   \-- k6-burst-ratelimit-summary.json
@@ -654,6 +649,7 @@ FilmLab/
 |-- .editorconfig
 |-- .env
 |-- .env.example
+|-- .gitattributes
 |-- .gitguardian.yaml
 |-- .gitignore
 |-- .pre-commit-config.yaml

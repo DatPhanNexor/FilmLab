@@ -45,6 +45,8 @@ services:
     cap_drop:
       - ALL
     read_only: true
+    volumes:
+      - ./infrastructure/maps:/usr/share/nginx/html/maps:ro
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
       - /var/cache/nginx:rw,noexec,nosuid,uid=101,gid=102,size=32m

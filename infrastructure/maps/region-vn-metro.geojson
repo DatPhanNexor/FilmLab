@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Ho Chi Minh City Metro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[106.56, 10.66], [106.84, 10.66], [106.84, 10.90], [106.56, 10.90], [106.56, 10.66]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Hanoi Metro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[105.72, 20.92], [105.98, 20.92], [105.98, 21.14], [105.72, 21.14], [105.72, 20.92]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Da Nang Metro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[108.12, 16.00], [108.30, 16.00], [108.30, 16.12], [108.12, 16.12], [108.12, 16.00]]]
+      }
+    }
+  ]
+}

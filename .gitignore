@@ -51,6 +51,11 @@ research/ai/datasets/raw/
 *.sql.gz
 *.dump
 
+# Regional map binary extracts & downloaded glyphs (reproducible via scripts/setup-map-assets.ps1)
+infrastructure/maps/data/*.pmtiles
+infrastructure/maps/fonts/
+infrastructure/maps/.tools/
+
 # IDE / OS
 .idea/
 .DS_Store

@@ -1,7 +1,43 @@
 {
-    "mode":  "Container",
-    "timestamp":  "2026-12-02T11:33:50.3051569+07:00",
+    "mode":  "CI",
+    "timestamp":  "2026-12-02T14:01:37.4843334+07:00",
     "results":  [
+                    {
+                        "check":  "npm-audit-backend-prod",
+                        "status":  "PASS",
+                        "detail":  "crit=0 high=0 mod=0 low=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\backend-audit-prod.json"
+                    },
+                    {
+                        "check":  "npm-audit-frontend-prod",
+                        "status":  "PASS",
+                        "detail":  "crit=0 high=0 mod=0 low=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\frontend-audit-prod.json"
+                    },
+                    {
+                        "check":  "gitleaks-dir",
+                        "status":  "FAIL",
+                        "detail":  "exit=1",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\gitleaks-dir.sarif"
+                    },
+                    {
+                        "check":  "gitleaks-git-history",
+                        "status":  "PASS",
+                        "detail":  "exit=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\gitleaks-history.sarif"
+                    },
+                    {
+                        "check":  "semgrep-custom-rule-tests",
+                        "status":  "PASS",
+                        "detail":  "exit=0",
+                        "artifact":  "testing/security/semgrep/filmlab-security-rules.yml"
+                    },
+                    {
+                        "check":  "semgrep-sast",
+                        "status":  "PASS",
+                        "detail":  "findings=0 exit=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\semgrep.sarif"
+                    },
                     {
                         "check":  "trivy-iac-config",
                         "status":  "PASS",
@@ -9,106 +45,16 @@
                         "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-config.json"
                     },
                     {
-                        "check":  "trivy-image-film-lab-ai",
+                        "check":  "trivy-fs",
                         "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-ai.json"
+                        "detail":  "HIGH/CRITICAL gate exit=0",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-fs.json"
                     },
                     {
-                        "check":  "trivy-image-film-lab-api-gateway",
+                        "check":  "sbom-fs-cyclonedx",
                         "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-api-gateway.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-community",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-community.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-frontend",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-frontend.json"
-                    },
-                    {
-                        "check":  "trivy-image-filmlab-kafka_4.4.0-patched",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-kafka_4.4.0-patched.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-lab",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-lab.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-logistics",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-logistics.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-marketplace",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-marketplace.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-media",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-media.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-notification",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-notification.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-order",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-order.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-payment",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-payment.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-platform-operations",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-platform-operations.json"
-                    },
-                    {
-                        "check":  "trivy-image-filmlab-postgres_pg16-patched",
-                        "status":  "WARN",
-                        "detail":  "HIGH/CRITICAL=113",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-filmlab-postgres_pg16-patched.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-profile",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-profile.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-review",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-review.json"
-                    },
-                    {
-                        "check":  "trivy-image-film-lab-workflow",
-                        "status":  "PASS",
-                        "detail":  "HIGH/CRITICAL=0",
-                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\trivy-img-film-lab-workflow.json"
+                        "detail":  "CycloneDX repo SBOM generated",
+                        "artifact":  "D:\\Project\\FilmLab\\testing\\reports\\security\\sbom\\filmlab-fs-cyclonedx.json"
                     }
                 ]
 }

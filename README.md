@@ -5,7 +5,7 @@
 [![CI Pipeline](https://github.com/DatPhanNexor/FilmLab/actions/workflows/ci.yml/badge.svg)](https://github.com/DatPhanNexor/FilmLab/actions/workflows/ci.yml)
 [![DevSecOps 2026](https://github.com/DatPhanNexor/FilmLab/actions/workflows/devsecops-2026.yml/badge.svg)](https://github.com/DatPhanNexor/FilmLab/actions/workflows/devsecops-2026.yml)
 
-FilmLab unifies **film lab discovery on interactive HCMC & Hanoi maps**, **roll-by-roll darkroom booking & live workflow tracking**, **private signed digital film archives**, **curated analog marketplace & community tutorials**, and a **5-module FilmLab AI Studio** backed by a 13-microservice NestJS backend, schema-isolated PostgreSQL 16 + `pgvector`, **Apache Kafka 4.4.0 (KRaft)** event backbone, React 19 Web portal (5-slide editorial Hero, `VI | EN`, `Light | Dark | System`), and Flutter mobile companion.
+FilmLab unifies **film lab discovery on self-hosted MapLibre + Protomaps PMTiles ocean-blue vector maps (HCMC, Hanoi & Da Nang)**, **roll-by-roll darkroom booking & live workflow tracking**, **private signed digital film archives**, **curated analog marketplace & community tutorials**, and a **5-module FilmLab AI Studio** backed by a 13-microservice NestJS backend, schema-isolated PostgreSQL 16 + `pgvector`, **Apache Kafka 4.4.0 (KRaft)** event backbone, React 19 Web portal (autoplay 5-slide editorial Hero, `VI | EN`, `Light | Dark | System`), and Flutter mobile companion.
 
 ---
 
@@ -16,12 +16,12 @@ FilmLab/
 ├── .github/          # GitHub Actions CI & DevSecOps pipelines (Backend, Frontend, Flutter, Kafka, Trivy, Semgrep, Snyk, Gitleaks)
 ├── .vscode/          # Standardized VS Code settings, ESLint/TS SDK, launch & debug tasks
 ├── backend/          # NestJS 12 Monorepo: 1 API Gateway (:3000) + 13 Business Microservices (:3001-:3013) + KafkaJS bus
-├── frontend/         # React 19 + Vite 8 + TypeScript + Tailwind v4 (Water & Metal tokens, 5-slide Hero, VI|EN, Light/Dark/System)
+├── frontend/         # React 19 + Vite 8 + TypeScript + MapLibre GL JS (Ocean Blue tokens, autoplay 5-slide Hero, VI|EN, Light/Dark)
 ├── mobile/           # Independent Flutter 3.38.5 Android/iOS companion app (Riverpod + Dio + Secure Storage + VI|EN)
-├── infrastructure/   # Hardened multi-stage Dockerfiles (`docker/`) + Compose overrides (`compose/{full,debug,cloud}.yml`)
+├── infrastructure/   # Hardened multi-stage Dockerfiles (`docker/`), Compose overrides (`compose/`), & PMTiles map assets (`maps/`)
 ├── research/         # Reproducible AI evaluation harness, dataset manifests & model cards
 ├── testing/          # Postman/Newman, Playwright E2E, k6 performance, Apache Kafka fault-injection & asset audits
-├── scripts/          # PowerShell ops, config checks, DB migrations, seeding & verification scripts
+├── scripts/          # PowerShell ops, map extract setup, config checks, DB migrations, seeding & verification scripts
 ├── ASSET_LICENSES.md # Complete licensing, SHA-256 & perceptual dHash ledger for all 18 Web/Mobile photos
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
@@ -56,6 +56,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\check-config.ps1
 # Run full Enterprise DevSecOps security scan (npm audit, Gitleaks, Semgrep SAST, Trivy FS/IaC/Image, SBOM)
 powershell -ExecutionPolicy Bypass -File .\scripts\security-scan.ps1 -Mode Quick
 powershell -ExecutionPolicy Bypass -File .\scripts\security-scan.ps1 -Mode Full
+
+# Provision local self-hosted regional PMTiles map archive & OFL Noto Sans fonts (once before first Docker startup)
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-map-assets.ps1
 
 # Run PostgreSQL migrations & idempotent demo data seed
 powershell -ExecutionPolicy Bypass -File .\scripts\migrate.ps1

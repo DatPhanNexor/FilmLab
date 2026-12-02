@@ -1,16 +1,16 @@
 :root {
   --fl-shadow-none: none;
-  --fl-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --fl-shadow-card-hover: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --fl-shadow-frame: 0 14px 36px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.05);
-  --fl-shadow-dropdown: 0 8px 24px rgba(15, 23, 42, 0.12);
-  --fl-shadow-modal: 0 16px 40px rgba(15, 23, 42, 0.2);
+  --fl-shadow-card: 0 2px 6px rgba(7, 20, 33, 0.04), 0 1px 2px rgba(7, 20, 33, 0.03);
+  --fl-shadow-card-hover: 0 12px 30px rgba(3, 105, 161, 0.10), 0 2px 8px rgba(7, 20, 33, 0.04);
+  --fl-shadow-frame: 0 24px 54px rgba(7, 20, 33, 0.16), 0 4px 14px rgba(3, 105, 161, 0.08);
+  --fl-shadow-dropdown: 0 10px 28px rgba(7, 20, 33, 0.14);
+  --fl-shadow-modal: 0 20px 48px rgba(7, 20, 33, 0.24);
 }
 
 [data-theme='dark'] {
-  --fl-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32);
-  --fl-shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(96, 165, 250, 0.2);
-  --fl-shadow-frame: 0 18px 42px rgba(0, 0, 0, 0.55);
-  --fl-shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --fl-shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --fl-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --fl-shadow-card-hover: 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(56, 189, 248, 0.22);
+  --fl-shadow-frame: 0 26px 56px rgba(0, 0, 0, 0.62), 0 0 36px rgba(14, 165, 233, 0.12);
+  --fl-shadow-dropdown: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --fl-shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.65);
 }
