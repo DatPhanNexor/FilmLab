@@ -46,6 +46,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - working-directory: .
+        run: node testing/scripts/audit-image-assets.mjs
 
   mobile:
     runs-on: ubuntu-latest

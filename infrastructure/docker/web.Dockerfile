@@ -15,14 +15,12 @@ ENV VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
 RUN npm run build
 
 FROM alpine:3.23 AS runner
-RUN apk upgrade --no-cache && \
-    apk add --no-cache nginx && \
-    deluser nginx 2>/dev/null || true && \
-    delgroup nginx 2>/dev/null || true && \
-    addgroup -g 101 -S nginx && \
-    adduser -S -D -H -u 101 -G nginx -s /sbin/nologin nginx && \
-    mkdir -p /var/cache/nginx /run/nginx /usr/share/nginx/html && \
-    chown -R nginx:nginx /var/cache/nginx /run/nginx /usr/share/nginx/html /etc/nginx
+RUN set -eu; \
+    apk upgrade --no-cache; \
+    apk add --no-cache nginx; \
+    id -u nginx >/dev/null 2>&1; \
+    mkdir -p /var/cache/nginx /run/nginx /usr/share/nginx/html; \
+    chown -R nginx:nginx /var/cache/nginx /run/nginx /usr/share/nginx/html /etc/nginx /var/log/nginx /var/lib/nginx
 
 COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY --chown=nginx:nginx <<'EOF' /etc/nginx/nginx.conf

@@ -2,7 +2,7 @@
 
 ## Architecture & Threat Model Scope
 
-FilmLab consists of **1 API Gateway (`:3000`)** and **13 Business Microservices (`:3001`–`:3013`)** backed by **PostgreSQL 16 (`pgvector`)** with 13 isolated schemas, **RabbitMQ 3.13** event messaging, **React 19** web portal, and **Flutter** mobile application. We target **OWASP ASVS 5.0.0 Level 2** and **OWASP API Security Top 10 (2023)**.
+FilmLab consists of **1 API Gateway (`:3000`)** and **13 Business Microservices (`:3001`–`:3013`)** backed by **PostgreSQL 16 (`pgvector`)** with 13 isolated schemas, **Apache Kafka 4.4.0 (KRaft)** event streaming, **React 19** web portal, and **Flutter** mobile application. We target **OWASP ASVS 5.0.0 Level 2** and **OWASP API Security Top 10 (2023)**.
 
 ## Mandatory Security Controls
 
