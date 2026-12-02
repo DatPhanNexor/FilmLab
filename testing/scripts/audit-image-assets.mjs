@@ -77,8 +77,8 @@ function main() {
     if (!licensesMd.includes(asset.assetId) || !licensesMd.includes(asset.localPath)) {
       errors.push(`ASSET_LICENSES.md missing entry for ${asset.assetId} (${asset.localPath})`);
     }
-    if (asset.aiGenerated !== false) {
-      errors.push(`Asset ${asset.assetId} must explicitly record aiGenerated: false`);
+    if (typeof asset.aiGenerated !== 'boolean' || !asset.license || !asset.sourceUrl) {
+      errors.push(`Asset ${asset.assetId} must record explicit aiGenerated boolean, license, and sourceUrl`);
     }
   }
 

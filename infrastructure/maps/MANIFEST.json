@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-02",
+  "pmtiles": {
+    "fileName": "filmlab-vn-metro.pmtiles",
+    "localPath": "infrastructure/maps/data/filmlab-vn-metro.pmtiles",
+    "publicUrl": "/maps/data/filmlab-vn-metro.pmtiles",
+    "sourceBuild": "20261201.pmtiles",
+    "sourceVersion": "4.15.2",
+    "sourceUrl": "https://build.protomaps.com/20261201.pmtiles",
+    "osmReplicationTime": "2026-12-01T04:00:00Z",
+    "maxZoom": 15,
+    "sizeBytes": 33104602,
+    "sha256": "dae3516d3ee00d98fc4933a40f1686eb9f9720bbba905272c962ea9eae696a69",
+    "license": "OpenStreetMap ODbL 1.0 + Protomaps Basemaps BSD-3",
+    "regions": [
+      { "name": "Ho Chi Minh City Metro", "bbox": [106.56, 10.66, 106.84, 10.90] },
+      { "name": "Hanoi Metro", "bbox": [105.72, 20.92, 105.98, 21.14] },
+      { "name": "Da Nang Metro", "bbox": [108.12, 16.00, 108.30, 16.12] }
+    ]
+  },
+  "assetsArchive": {
+    "repository": "protomaps/basemaps-assets",
+    "url": "https://github.com/protomaps/basemaps-assets/archive/refs/heads/main.zip",
+    "fonts": ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"],
+    "sprites": ["sprites/v4/light", "sprites/v4/dark"],
+    "fontLicense": "SIL Open Font License 1.1 (OFL-1.1)"
+  },
+  "tooling": {
+    "goPmtilesVersion": "v1.31.2",
+    "goPmtilesWindowsUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip"
+  }
+}

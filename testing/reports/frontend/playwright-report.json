@@ -1,9 +1,11 @@
 {
-  "timestamp": "2026-12-02T04:44:06.416Z",
+  "timestamp": "2026-12-02T06:52:26.829Z",
   "frontendUrl": "http://127.0.0.1:5173",
   "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "status": "PASS",
-  "offlineMapTileFallback": true,
+  "selfHostedPmtilesOfflineVerified": true,
+  "pmtilesRange206Count": 41,
+  "glyphResponses200Count": 21,
   "totalChecks": 10,
   "passedChecks": 10,
   "consoleErrors": [],
@@ -11,27 +13,29 @@
   "failedRequests": [],
   "checks": [
     {
-      "name": "01. Homepage renders V11 editorial hero photography, 4 service cards, 5-link header, and zero broken images",
+      "name": "01. Homepage renders cinematic 5-slide autoplay Hero, clean controls, 5-link header, and zero broken images",
       "status": "PASS",
-      "durationMs": 2620,
+      "durationMs": 10813,
       "detail": {
         "title": "FilmLab — Kết nối Nhiếp ảnh Film & Phòng Lab Tráng Scan",
         "timelessFooter": true,
-        "verifiedImages": 8,
+        "verifiedImages": 14,
         "brokenImages": 0,
         "carouselSlidesVerified": 5,
+        "autoAdvanceVerified": true,
+        "reducedMotionPaused": true,
         "uniqueHeroImages": 5,
         "cwvMetrics": {
-          "domContentLoadedMs": 279,
-          "loadEventMs": 279,
-          "firstContentfulPaintMs": 545
+          "domContentLoadedMs": 117,
+          "loadEventMs": 118,
+          "firstContentfulPaintMs": 482
         }
       }
     },
     {
       "name": "02. Language switcher [VI | EN] instant switch + reload persistence",
       "status": "PASS",
-      "durationMs": 1747,
+      "durationMs": 1797,
       "detail": {
         "viEnPersisted": true
       }
@@ -39,24 +43,29 @@
     {
       "name": "03. Theme switcher [Light | Dark | System] + reload persistence",
       "status": "PASS",
-      "durationMs": 1569,
+      "durationMs": 1398,
       "detail": {
         "darkPersisted": true
       }
     },
     {
-      "name": "04. Lab Map Discovery, HCMC/Hanoi focus, Compare sub-nav exclusivity, and Lab Detail reviews",
+      "name": "04. Real MapLibre + self-hosted PMTiles (HTTP 206), Light/Dark map, denied geo, honest routing & Compare sub-nav",
       "status": "PASS",
-      "durationMs": 1691,
+      "durationMs": 9355,
       "detail": {
         "mapRendered": true,
+        "pmtilesRange206Count": 37,
+        "glyphResponses200Count": 21,
+        "offlineExternalRequests": 0,
+        "geoDeniedHandled": true,
+        "unavailableFallbackVerified": true,
         "compareExclusive": true
       }
     },
     {
       "name": "05. FilmLab AI Workspace renders all 5 modules cleanly with live Recommender & Knowledge Graph",
       "status": "PASS",
-      "durationMs": 1480,
+      "durationMs": 1272,
       "detail": {
         "fiveTabsVerified": true
       }
@@ -64,7 +73,7 @@
     {
       "name": "06. Marketplace & Community pages render live backend state cleanly",
       "status": "PASS",
-      "durationMs": 1286,
+      "durationMs": 1078,
       "detail": {
         "marketplaceAndCommunityOk": true
       }
@@ -72,7 +81,7 @@
     {
       "name": "07. About, Help FAQ accordion, Privacy (geo disclosure), and Terms work in VI & EN",
       "status": "PASS",
-      "durationMs": 1410,
+      "durationMs": 1138,
       "detail": {
         "fourInfoPagesOk": true
       }
@@ -80,7 +89,7 @@
     {
       "name": "08. Auth page & RBAC route guards protect Customer, Lab, Expert, Delivery, and Admin portals",
       "status": "PASS",
-      "durationMs": 3177,
+      "durationMs": 3357,
       "detail": {
         "devTokenStatus": 403,
         "rbacGuardsVerified": 5
@@ -89,7 +98,7 @@
     {
       "name": "09. Zero horizontal overflow across Desktop, Laptop, Tablet, and Mobile viewports",
       "status": "PASS",
-      "durationMs": 7962,
+      "durationMs": 7682,
       "detail": {
         "desktop-xl": {
           "homeOv": 0,
@@ -124,7 +133,7 @@
     {
       "name": "10. Zero browser console errors, page errors, and 5xx HTTP responses",
       "status": "PASS",
-      "durationMs": 0,
+      "durationMs": 2,
       "detail": {
         "consoleErrors": 0,
         "pageErrors": 0,

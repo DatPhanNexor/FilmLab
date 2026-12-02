@@ -1,6 +1,6 @@
 # ROLE & PERMISSION MATRIX — FILMLAB V10
 
-**Version:** 2.0 (Aligned with [docs/01-requirements/ROLE_PERMISSION_MATRIX.md](../01-requirements/ROLE_PERMISSION_MATRIX.md))
+**Version:** 2.1 (Consolidated single source of truth for RBAC & tenant isolation across all 13 services)
 **Architecture Enforcement:** Every endpoint is protected independently at **API Gateway (`3000`)** AND inside the owning **Business Microservice (`3001`–`3013`)** via verified JWT (`ES256` JWKS / `HS256`) + HMAC-signed internal actor headers + RBAC (`@Roles`) + resource ownership & `labId` tenant checks.
 
 ---
