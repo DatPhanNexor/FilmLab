@@ -1,10 +1,14 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ThemeProvider } from '../theme/ThemeContext';
 import { AuthProvider } from '../auth/AuthContext';
 import { PlatformStoreProvider } from '../api/PlatformStoreContext';
 import { MainLayout } from '../layouts/MainLayout';
+import { isWebGL2Available } from '../components/spatial/WebGLCapabilityGuard';
 import { HomePage } from '../pages/HomePage';
 import { LabDiscoveryPage } from '../features/labs/LabDiscoveryPage';
 import { LabComparePage } from '../features/labs/LabComparePage';
@@ -14,6 +18,8 @@ import { CustomerOrdersPage } from '../features/orders/CustomerOrdersPage';
 import { AuthPage } from '../pages/AuthPage';
 import { StaticInfoPage } from '../pages/StaticInfoPage';
 import { CommunityPage } from '../features/community/CommunityPage';
+
+const AmbientDarkroom3D = lazy(() => import('../components/spatial/AmbientDarkroom3D'));
 
 const AiWorkspacePage = lazy(() => import('../features/ai/AiWorkspacePage'));
 const DigitalArchivePage = lazy(() => import('../features/media/DigitalArchivePage'));
@@ -43,10 +49,47 @@ function RouteFallback() {
 }
 
 export function AppRoutes() {
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') return undefined;
+    if (/jsdom/i.test(navigator.userAgent)) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+    };
+  }, []);
+
+  const canRenderAmbient3D =
+    typeof window !== 'undefined' &&
+    typeof navigator !== 'undefined' &&
+    !/jsdom/i.test(navigator.userAgent) &&
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches &&
+    isWebGL2Available();
+
   return (
-    <MainLayout>
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
+    <div className="fl-app-shell">
+      {canRenderAmbient3D && (
+        <Suspense fallback={null}>
+          <AmbientDarkroom3D />
+        </Suspense>
+      )}
+      <MainLayout>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/labs" element={<LabDiscoveryPage />} />
           <Route path="/labs/compare" element={<LabComparePage />} />
@@ -82,7 +125,8 @@ export function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-    </MainLayout>
+      </MainLayout>
+    </div>
   );
 }
 

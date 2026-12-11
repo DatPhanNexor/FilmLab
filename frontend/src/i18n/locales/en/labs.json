@@ -74,6 +74,8 @@
   "selectedForCompare": "Selected",
   "compareTitle": "Compare Film Labs & Pricing",
   "compareEmpty": "Select at least 2 Film Labs from Discovery to compare side by side.",
+  "compareBest": "Best",
+  "compareBestNote": "The ★ marker only highlights the best value among the labs being compared (lowest price, shortest turnaround, highest rating). It is not a FilmLab ranking.",
   "reviews": {
     "title": "Community Reviews",
     "empty": "No reviews submitted for this lab yet.",

@@ -17,7 +17,7 @@ This file is the persistent operational contract for all engineers and coding ag
 - Never call an LLM or CV model on private customer scans without explicit consent verification.
 
 ## 3. UI/UX & Localization Standards
-- Follow `DESIGN.md` (FilmLab Water & Metal palette, WCAG 2.2 AA contrast). No hardcoded colors in components; use CSS variables from `frontend/src/theme/`.
+- Follow `docs/03-system-design/DESIGN.md` (FilmLab Water & Metal palette, WCAG 2.2 AA contrast). No hardcoded colors in components; use CSS variables from `frontend/src/theme/`.
 - Every screen must support **VI | EN** instant switching (`react-i18next`, zero hardcoded UI strings) and **Light / Dark / System** themes (`[ ☀ | ☾ | ◐ ]`).
 - Every view must handle loading, skeleton, empty, error, permission-denied, and success states. No dead buttons or fake metrics.
 
@@ -27,6 +27,12 @@ This file is the persistent operational contract for all engineers and coding ag
 - Windows PowerShell note: Default `ExecutionPolicy` may block `npm.ps1`; invoke `npm.cmd` and `npx.cmd` in automated scripts.
 - No security suppressions or check bypasses: NEVER add `# nosemgrep`, `// snyk-ignore`, `// ggignore`, `@ts-nocheck`, `continue-on-error: true`, `--ignore-unfixed`, or skip security gates. A task is NOT complete until security scans, build/lint checks, and tests pass cleanly without new warnings/errors.
 
-## 5. Context Efficiency
-- Always update `docs/06-project-management/PROJECT_STATUS.md`, `docs/06-project-management/PROJECT_TREE.txt`, and `CHANGELOG.md` after each completed batch.
+## 5. Context Efficiency & Documentation Synchronization
+- Always update `docs/06-project-management/PROJECT_STATUS.md`, `docs/06-project-management/PROJECT_TREE.txt`, and `docs/06-project-management/CHANGELOG.md` after each completed batch.
 - Work in bounded-context batches: Analyze -> Design -> Implement -> Build -> Test -> Fix -> Document -> Verify.
+
+## 6. Canonical Agent Workspace & Code Simplicity Policy
+- **Single Agent Root (`.agent/`):** All rules (`.agent/rules/`), skills (`.agent/skills/`), runbooks (`.agent/workflows/`), custom agent specifications (`.agent/agents/`), evaluations (`.agent/evals/`), scripts (`.agent/scripts/`), and operational docs (`.agent/docs/`) live canonically inside `.agent/` (see `.agent/README.md` and `.agent/docs/agent-handbook.md`).
+- **Skill Selection:** Activate only task-relevant skills from `.agent/skills/` (preferring `filmlab-microservices-guard`, `filmlab-research-integrity`, `filmlab-3d-analog-ux`, `filmlab-vivid-media-art-direction` alongside domain-matched skills). Protected boundaries always override general simplicity preferences.
+- **Ponytail & Karpathy Policy:** Apply `ponytail` (`full` default, never `ultra` by default) together with `karpathy-guidelines` via `.agent/rules/08-code-simplicity.md` and skill invocation; verify all domain, security, test, and accessibility invariants remain intact.
+- **Canonical Governance & Design Docs:** Security policy lives at `.github/SECURITY.md`, contributor guide at `.github/CONTRIBUTING.md`, code of conduct at `.github/CODE_OF_CONDUCT.md`, design spec at `docs/03-system-design/DESIGN.md`, asset license ledger at `docs/ASSET_LICENSES.md`, and changelog/reports under `docs/06-project-management/`.

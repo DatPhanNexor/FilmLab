@@ -9,6 +9,8 @@ import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { useAuth } from '../../auth/AuthContext';
 import { formatCurrencyVnd } from '../../utils/format';
 import { CustomerWorkspaceShell } from '../../components/shared/WorkspaceShell';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { FormatSelectorDeck } from '../../components/spatial/FormatSelectorDeck';
 
 const orderFormSchema = z
   .object({
@@ -120,10 +122,14 @@ export function CreateOrderPage() {
         </div>
       )}
 
+      <SpatialCard
+        as="section"
+        variant="canvas"
+        style={{ padding: '1.5rem' }}
+      >
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="fl-surface-canvas"
-        style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
+        style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
       >
         <div>
           <label htmlFor="labId" style={{ display: 'block', fontWeight: 600, marginBottom: '0.4rem', fontSize: '0.875rem' }}>
@@ -181,11 +187,29 @@ export function CreateOrderPage() {
                 alignItems: 'end',
               }}
             >
+              <FormatSelectorDeck
+                services={activeLab?.services ?? []}
+                selectedServiceId={watchedItems[index]?.labServiceId ?? ''}
+                namePrefix={`roll-${index}`}
+                onSelect={(serviceId) =>
+                  setValue(`items.${index}.labServiceId`, serviceId, {
+                    shouldDirty: true,
+                    shouldValidate: true,
+                  })
+                }
+              />
               <div>
-                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}>
+                <label
+                  htmlFor={`items-${index}-labServiceId`}
+                  style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}
+                >
                   {t('orders:selectService')}
                 </label>
-                <select className="fl-select" {...register(`items.${index}.labServiceId`)}>
+                <select
+                  id={`items-${index}-labServiceId`}
+                  className="fl-select"
+                  {...register(`items.${index}.labServiceId`)}
+                >
                   {activeLab?.services.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.name} — {formatCurrencyVnd(s.priceVnd, i18n.language)}
@@ -194,10 +218,14 @@ export function CreateOrderPage() {
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}>
+                <label
+                  htmlFor={`items-${index}-filmStock`}
+                  style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}
+                >
                   {t('orders:filmStock')}
                 </label>
                 <input
+                  id={`items-${index}-filmStock`}
                   className="fl-input"
                   placeholder={t('orders:filmStockPlaceholder')}
                   {...register(`items.${index}.filmStock`)}
@@ -205,10 +233,14 @@ export function CreateOrderPage() {
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'end' }}>
                 <div style={{ flex: 1 }}>
-                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}>
+                  <label
+                    htmlFor={`items-${index}-quantity`}
+                    style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, marginBottom: '4px' }}
+                  >
                     {t('orders:quantity')}
                   </label>
                   <input
+                    id={`items-${index}-quantity`}
                     type="number"
                     min={1}
                     max={20}
@@ -289,6 +321,7 @@ export function CreateOrderPage() {
           </button>
         </div>
       </form>
+      </SpatialCard>
     </div>
     </CustomerWorkspaceShell>
   );

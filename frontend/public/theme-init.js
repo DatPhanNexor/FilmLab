@@ -1,6 +1,6 @@
 (function () {
   try {
-    var pref = localStorage.getItem('filmlab_theme') || 'system';
+    var pref = localStorage.getItem('filmlab-theme-v2') || 'dark';
     var isDark =
       pref === 'dark' ||
       (pref === 'system' &&

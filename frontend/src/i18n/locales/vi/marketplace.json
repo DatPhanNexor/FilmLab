@@ -72,5 +72,6 @@
     "submit": "Xác nhận gửi đề nghị"
   },
   "empty": "Chưa có tin đăng nào phù hợp bộ lọc.",
-  "emptyTransactions": "Bạn chưa có giao dịch mô phỏng nào."
+  "emptyTransactions": "Bạn chưa có giao dịch mô phỏng nào.",
+  "loadError": "Không thể tải danh sách thiết bị lúc này. Vui lòng thử lại sau."
 }

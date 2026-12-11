@@ -17,7 +17,20 @@
 - **Managed AI:** Google Gemini API (`GEMINI_MODEL_ID` and `GEMINI_EMBEDDING_MODEL_ID` configured via environment variables).
 - **Connection Budget:** `PG_POOL_MAX=3` × `13` business services = `39` max connections.
 
-### Topology 2 — Full Cloud Production & Scaling Roadmap
+### Topology 2 — Render.com Blueprint Online Demo (`render.yaml`)
+- **Blueprint Spec:** Root `render.yaml` provisions two Render services:
+  1. `filmlab-web` — Render Static Site (`frontend/dist`, SPA rewrite `/* -> /index.html`).
+  2. `filmlab-api-gateway` — Render Docker Web Service built with `infrastructure/docker/backend.Dockerfile` (Node 24 LTS multi-stage, `healthCheckPath: /health`, secrets marked `sync: false`).
+- **Deploy Steps:**
+  1. Connect repository in Render Dashboard -> **New +** -> **Blueprint** and select `render.yaml`.
+  2. Fill required `sync: false` secrets on `filmlab-api-gateway` (`SUPABASE_URL`, `SUPABASE_JWKS_URL`, `SUPABASE_JWT_SECRET`, `DATABASE_URL`, `KAFKA_BROKERS`, `GEMINI_API_KEY`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`) and set `CORS_ALLOWED_ORIGINS` to the deployed `filmlab-web` HTTPS origin.
+  3. Set `VITE_API_BASE_URL` on `filmlab-web` to `https://<filmlab-api-gateway>.onrender.com/api/v1`, plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- **Render Free Tier Honesty Constraints:**
+  - **Spin-down & Cold Starts:** Render Free web services sleep after ~15 minutes without inbound traffic (`30–60s` first-request wake delay) and do not persist ephemeral container filesystems.
+  - **Memory / Compute Budget (`512 MB RAM`, `0.1 CPU`):** Render Free Tier cannot co-host Apache Kafka KRaft, PostgreSQL 16, and all `13` independent NestJS microservices (`3001–3013`) inside one free instance without exceeding RAM/port limits.
+  - **Demo Split:** Use Render (`filmlab-web` + `filmlab-api-gateway` `/health` & `/docs`) for public online UI/gateway availability backed by Supabase, and run local **Docker Compose Mode 2 (`full.yml`) / Mode 4 (`cloud.yml`)** to prove all `13` live NestJS microservices + Apache Kafka KRaft end-to-end during technical defense.
+
+### Topology 3 — Full Cloud Production & Scaling Roadmap
 - **Edge Routing & TLS:** Cloudflare / AWS ALB / Azure Front Door routing `/` -> React SPA CDN and `/api/v1/*` -> `api-gateway` (`:3000`) over TLS 1.3.
 - **Compute Tier:** Kubernetes / Azure Container Apps / Cloud Run running the `13` NestJS microservices (`:3001`–`:3013`) in an internal VPC/mesh with zero public IPs.
 - **Data Tier:** Managed Supabase PostgreSQL / Azure Flexible Server with `pgvector`, PITR backups, and Supavisor/PgBouncer pooling.

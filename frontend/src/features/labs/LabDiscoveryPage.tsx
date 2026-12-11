@@ -5,6 +5,9 @@ import { Clock, Compass, ExternalLink, MapPin, Navigation, Route, Search, Truck 
 import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { formatCurrencyVnd } from '../../utils/format';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { pickLabCategoryPhoto } from '../../components/spatial/labPhoto';
 import type { FilmLab } from '../../types/domain';
 import {
   CITY_REFERENCE_CENTERS,
@@ -194,7 +197,7 @@ export function LabDiscoveryPage() {
   }, [selectedLab, activeReference]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="fl-labs-page">
       {/* Section Header + Sub-Nav Tabs */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
@@ -225,158 +228,165 @@ export function LabDiscoveryPage() {
         </nav>
       </div>
 
-      {/* Geo Focus Bar + Explicit Distance Reference Point */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-        <button
-          type="button"
-          className="fl-pill-filter"
-          aria-pressed={city === 'Ho Chi Minh City'}
-          onClick={() => handleCityFocus('Ho Chi Minh City')}
-        >
-          {t('labs:map.focusHcmc')}
-        </button>
-        <button
-          type="button"
-          className="fl-pill-filter"
-          aria-pressed={city === 'Hanoi'}
-          onClick={() => handleCityFocus('Hanoi')}
-        >
-          {t('labs:map.focusHanoi')}
-        </button>
-        <button
-          type="button"
-          className="fl-pill-filter"
-          aria-pressed={city === ''}
-          onClick={() => setCity('')}
-        >
-          {t('labs:allCities')}
-        </button>
-        <button
-          type="button"
-          className="fl-btn-secondary"
-          style={{ padding: '0.35rem 0.85rem', fontSize: '0.8125rem' }}
-          onClick={handleUseMyLocation}
-        >
-          <Navigation size={14} />
-          {geoStatus === 'locating' ? t('labs:map.locating') : t('labs:map.useMyLocation')}
-        </button>
+      {/* Unified Glass Filter Dock */}
+      <SpatialCard as="section" variant="glass" aria-label={t('labs:searchPlaceholder')} className="fl-lab-filter-dock">
+        <div className="fl-lab-dock-geo">
+          <button
+            type="button"
+            className="fl-pill-filter"
+            aria-pressed={city === 'Ho Chi Minh City'}
+            onClick={() => handleCityFocus('Ho Chi Minh City')}
+          >
+            {t('labs:map.focusHcmc')}
+          </button>
+          <button
+            type="button"
+            className="fl-pill-filter"
+            aria-pressed={city === 'Hanoi'}
+            onClick={() => handleCityFocus('Hanoi')}
+          >
+            {t('labs:map.focusHanoi')}
+          </button>
+          <button
+            type="button"
+            className="fl-pill-filter"
+            aria-pressed={city === ''}
+            onClick={() => setCity('')}
+          >
+            {t('labs:allCities')}
+          </button>
+          <button
+            type="button"
+            className="fl-btn-secondary"
+            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8125rem' }}
+            onClick={handleUseMyLocation}
+          >
+            <Navigation size={14} />
+            {geoStatus === 'locating' ? t('labs:map.locating') : t('labs:map.useMyLocation')}
+          </button>
 
-        <select
-          className="fl-select"
-          aria-label={t('labs:map.referencePointLabel')}
-          value={refMode}
-          onChange={(e) => {
-            const next = e.target.value as ReferenceOriginMode;
-            setRefMode(next);
-            if (next === 'hcmc') setFocusCoords(CITY_REFERENCE_CENTERS['Ho Chi Minh City']);
-            if (next === 'hanoi') setFocusCoords(CITY_REFERENCE_CENTERS.Hanoi);
-          }}
-          style={{ width: 'auto', minWidth: '215px', padding: '0.35rem 0.7rem', fontSize: '0.8125rem' }}
-        >
-          <option value="none">{t('labs:map.referenceNone')}</option>
-          {userCoords && <option value="gps">{t('labs:map.referenceGps')}</option>}
-          <option value="hcmc">{t('labs:map.referenceHcmc')}</option>
-          <option value="hanoi">{t('labs:map.referenceHanoi')}</option>
-        </select>
+          <select
+            id="labs-reference-point"
+            name="referencePoint"
+            className="fl-select"
+            aria-label={t('labs:map.referencePointLabel')}
+            value={refMode}
+            onChange={(e) => {
+              const next = e.target.value as ReferenceOriginMode;
+              setRefMode(next);
+              if (next === 'hcmc') setFocusCoords(CITY_REFERENCE_CENTERS['Ho Chi Minh City']);
+              if (next === 'hanoi') setFocusCoords(CITY_REFERENCE_CENTERS.Hanoi);
+            }}
+            style={{ width: 'auto', minWidth: '215px', padding: '0.35rem 0.7rem', fontSize: '0.8125rem' }}
+          >
+            <option value="none">{t('labs:map.referenceNone')}</option>
+            {userCoords && <option value="gps">{t('labs:map.referenceGps')}</option>}
+            <option value="hcmc">{t('labs:map.referenceHcmc')}</option>
+            <option value="hanoi">{t('labs:map.referenceHanoi')}</option>
+          </select>
 
-        {geoStatus === 'active' && (
-          <span style={{ fontSize: '0.8125rem', color: 'var(--fl-status-success)' }}>
-            {t('labs:map.locationActive')}
-          </span>
-        )}
-        {geoStatus === 'denied' && (
-          <span data-testid="geo-denied-notice" style={{ fontSize: '0.8125rem', color: 'var(--fl-status-warning)' }}>
-            {t('labs:map.locationDenied')}
-          </span>
-        )}
-      </div>
-
-      {/* Filter Bar */}
-      <div
-        className="fl-card"
-        style={{
-          padding: '1rem',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
-          gap: '0.75rem',
-          alignItems: 'center',
-        }}
-      >
-        <div style={{ position: 'relative' }}>
-          <Search size={15} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
-          <input
-            type="search"
-            className="fl-input"
-            style={{ paddingLeft: '2rem' }}
-            placeholder={t('labs:searchPlaceholder')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label={t('labs:searchPlaceholder')}
-          />
+          {geoStatus === 'active' && (
+            <span style={{ fontSize: '0.8125rem', color: 'var(--fl-status-success)', fontWeight: 600 }}>
+              {t('labs:map.locationActive')}
+            </span>
+          )}
+          {geoStatus === 'denied' && (
+            <span data-testid="geo-denied-notice" style={{ fontSize: '0.8125rem', color: 'var(--fl-status-warning)', fontWeight: 600 }}>
+              {t('labs:map.locationDenied')}
+            </span>
+          )}
         </div>
 
-        <select
-          className="fl-select"
-          value={city}
-          onChange={(e) => {
-            setCity(e.target.value);
-            if (CITY_REFERENCE_CENTERS[e.target.value]) setFocusCoords(CITY_REFERENCE_CENTERS[e.target.value]);
-          }}
-          aria-label={t('labs:allCities')}
-        >
-          <option value="">{t('labs:allCities')}</option>
-          {cities.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
+        <div className="fl-lab-filter-bar">
+          <div style={{ position: 'relative' }}>
+            <Search size={15} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
+            <input
+              id="labs-search"
+              name="search"
+              type="search"
+              autoComplete="off"
+              className="fl-input"
+              style={{ paddingLeft: '2rem' }}
+              placeholder={t('labs:searchPlaceholder')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label={t('labs:searchPlaceholder')}
+            />
+          </div>
 
-        <select className="fl-select" value={format} onChange={(e) => setFormat(e.target.value)} aria-label={t('labs:allFormats')}>
-          <option value="">{t('labs:allFormats')}</option>
-          <option value="35mm">35mm</option>
-          <option value="120">{t('labs:formatMedium')}</option>
-        </select>
+          <select
+            id="labs-filter-city"
+            name="city"
+            className="fl-select"
+            value={city}
+            onChange={(e) => {
+              setCity(e.target.value);
+              if (CITY_REFERENCE_CENTERS[e.target.value]) setFocusCoords(CITY_REFERENCE_CENTERS[e.target.value]);
+            }}
+            aria-label={t('labs:allCities')}
+          >
+            <option value="">{t('labs:allCities')}</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
 
-        <select className="fl-select" value={process} onChange={(e) => setProcess(e.target.value)} aria-label={t('labs:allProcesses')}>
-          <option value="">{t('labs:allProcesses')}</option>
-          <option value="C-41">C-41</option>
-          <option value="B&W">B&W</option>
-          <option value="ECN-2">ECN-2</option>
-          <option value="E-6">E-6</option>
-        </select>
+          <select id="labs-filter-format" name="format" className="fl-select" value={format} onChange={(e) => setFormat(e.target.value)} aria-label={t('labs:allFormats')}>
+            <option value="">{t('labs:allFormats')}</option>
+            <option value="35mm">35mm</option>
+            <option value="120">{t('labs:formatMedium')}</option>
+          </select>
 
-        <select className="fl-select" value={radiusKm} onChange={(e) => setRadiusKm(e.target.value)} aria-label={t('labs:radiusLabel')}>
-          <option value="">{t('labs:allRadius')}</option>
-          <option value="5">≤ 5 {t('common:km')}</option>
-          <option value="10">≤ 10 {t('common:km')}</option>
-          <option value="25">≤ 25 {t('common:km')}</option>
-          <option value="50">≤ 50 {t('common:km')}</option>
-        </select>
+          <select id="labs-filter-process" name="process" className="fl-select" value={process} onChange={(e) => setProcess(e.target.value)} aria-label={t('labs:allProcesses')}>
+            <option value="">{t('labs:allProcesses')}</option>
+            <option value="C-41">C-41</option>
+            <option value="B&W">B&amp;W</option>
+            <option value="ECN-2">ECN-2</option>
+            <option value="E-6">E-6</option>
+          </select>
 
-        <select
-          className="fl-select"
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as 'rating' | 'nearest' | 'turnaround' | 'name')}
-          aria-label={t('labs:sortLabel')}
-        >
-          <option value="rating">{t('labs:sortOptions.rating')}</option>
-          <option value="nearest">{t('labs:sortOptions.nearest')}</option>
-          <option value="turnaround">{t('labs:sortOptions.turnaround')}</option>
-          <option value="name">{t('labs:sortOptions.name')}</option>
-        </select>
+          <select id="labs-filter-radius" name="radius" className="fl-select" value={radiusKm} onChange={(e) => setRadiusKm(e.target.value)} aria-label={t('labs:radiusLabel')}>
+            <option value="">{t('labs:allRadius')}</option>
+            <option value="5">≤ 5 {t('common:km')}</option>
+            <option value="10">≤ 10 {t('common:km')}</option>
+            <option value="25">≤ 25 {t('common:km')}</option>
+            <option value="50">≤ 50 {t('common:km')}</option>
+          </select>
 
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', cursor: 'pointer' }}>
-          <input type="checkbox" checked={pickupOnly} onChange={(e) => setPickupOnly(e.target.checked)} />
-          {t('labs:pickupSupported')}
-        </label>
-      </div>
+          <select
+            id="labs-sort"
+            name="sort"
+            className="fl-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'rating' | 'nearest' | 'turnaround' | 'name')}
+            aria-label={t('labs:sortLabel')}
+          >
+            <option value="rating">{t('labs:sortOptions.rating')}</option>
+            <option value="nearest">{t('labs:sortOptions.nearest')}</option>
+            <option value="turnaround">{t('labs:sortOptions.turnaround')}</option>
+            <option value="name">{t('labs:sortOptions.name')}</option>
+          </select>
+
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' }}>
+            <input
+              id="labs-filter-pickup"
+              name="pickupOnly"
+              type="checkbox"
+              checked={pickupOnly}
+              onChange={(e) => setPickupOnly(e.target.checked)}
+            />
+            {t('labs:pickupSupported')}
+          </label>
+        </div>
+      </SpatialCard>
 
       {/* Selected Lab Honest Routing Notice */}
       {selectedLab && (
-        <div
+        <SpatialCard
+          variant="glass"
           data-testid="lab-routing-status"
-          className="fl-card"
           style={{
-            padding: '0.8rem 1rem',
+            padding: '0.82rem 1.05rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -408,7 +418,7 @@ export function LabDiscoveryPage() {
               <ExternalLink size={12} aria-hidden="true" /> {t('labs:map.directions')}
             </a>
           )}
-        </div>
+        </SpatialCard>
       )}
 
       {/* Split Map + Synchronized Cards Layout */}
@@ -434,6 +444,7 @@ export function LabDiscoveryPage() {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: showMap ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1rem' }}>
               {filtered.map((lab) => {
+                const categoryPhoto = pickLabCategoryPhoto(lab.id);
                 const isCompared = compareIds.includes(lab.id);
                 const isSelected = selectedLabId === lab.id;
                 const isDirectoryOnly = lab.directoryType === 'DIRECTORY_ONLY';
@@ -444,20 +455,33 @@ export function LabDiscoveryPage() {
                   : encodeURIComponent(`${lab.name}, ${lab.address}`);
 
                 return (
-                  <article
+                  <SpatialCard
+                    as="article"
                     key={lab.id}
-                    className="fl-surface-canvas"
+                    variant="canvas"
+                    interactive
+                    className="fl-lab-card"
+                    data-selected={isSelected ? 'true' : 'false'}
+                    tabIndex={0}
                     onClick={() => handleSelectLab(lab.id)}
-                    style={{
-                      padding: '1.2rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.75rem',
-                      borderColor: isSelected ? 'var(--fl-brand-primary)' : undefined,
-                      boxShadow: isSelected ? 'var(--fl-shadow-card-hover)' : undefined,
-                      cursor: 'pointer',
+                    onKeyDown={(e) => {
+                      if (e.target !== e.currentTarget) return;
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelectLab(lab.id);
+                      }
                     }}
                   >
+                    <CinematicImage
+                      src={categoryPhoto.src}
+                      alt={t('common:home.neutralLabPhotoAlt')}
+                      width={categoryPhoto.width}
+                      height={categoryPhoto.height}
+                      aspectRatio="16 / 5"
+                      sizes="(max-width: 1024px) 100vw, 520px"
+                      loading="lazy"
+                      className="fl-lab-card-media"
+                    />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -506,8 +530,11 @@ export function LabDiscoveryPage() {
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                         <Clock size={14} /> {lab.avgTurnaroundHours} {t('common:hours')}
                       </span>
-                      <span>
-                        {t('labs:price')}: <strong>{minPrice > 0 ? `${formatCurrencyVnd(minPrice, i18n.language)}+` : '—'}</strong>
+                      <span className="fl-price-block">
+                        <span className="fl-price-label">{t('labs:price')}</span>
+                        <strong className="fl-price-amount">
+                          {minPrice > 0 ? `${formatCurrencyVnd(minPrice, i18n.language)}+` : '—'}
+                        </strong>
                       </span>
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
@@ -557,10 +584,13 @@ export function LabDiscoveryPage() {
                         )}
                       </div>
                     </div>
-                  </article>
+                  </SpatialCard>
                 );
               })}
             </div>
+          )}
+          {filtered.length > 0 && (
+            <p className="fl-lab-photo-note">{t('common:home.neutralLabPhotoCaption')}</p>
           )}
         </div>
       </div>

@@ -1,8 +1,8 @@
 # UI/UX Design System — FilmLab (Water × Ocean Blue Editorial Analog)
 
-**Design Tokens & CSS Sources:** `frontend/src/theme/{colors,typography,spacing,shadows,motion}.css`, `frontend/src/styles/global.css`
+**Design Tokens & CSS Sources:** [DESIGN.md](DESIGN.md) · `frontend/src/theme/{colors,typography,spacing,shadows,motion}.css`, `frontend/src/styles/global.css`
 **Mobile Theme Source:** [filmlab_theme.dart](../../mobile/lib/core/theme/filmlab_theme.dart)
-**Asset Provenance & Licenses:** [ASSET_LICENSES.md](../../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json)
+**Asset Provenance & Licenses:** [ASSET_LICENSES.md](../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json)
 
 ---
 

@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { animate } from 'motion';
 import { AlertTriangle, BookOpen, Cpu, Network, Search, ShieldAlert, Sparkles } from 'lucide-react';
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { EDITORIAL_PHOTOS } from '../../assets/images';
 import { formatCurrencyVnd } from '../../utils/format';
 import type {
   AiAssistantResponse,
@@ -49,12 +53,26 @@ export function AiWorkspacePage() {
   const { labs } = usePlatformStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const initialTab = (searchParams.get('tab') as AiTab | null) ?? 'assistant';
   const [activeTab, setActiveTab] = useState<AiTab>(
     (['assistant', 'recommender', 'semantic', 'graph', 'scanQuality'] as const).includes(initialTab)
       ? initialTab
       : 'assistant',
   );
+
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || typeof window === 'undefined' || typeof navigator === 'undefined') return undefined;
+    if (/jsdom/i.test(navigator.userAgent)) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctrl = animate(
+      el,
+      { opacity: [0.9, 1], transform: ['translate3d(0, 8px, 0)', 'translate3d(0, 0, 0)'] },
+      { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+    );
+    return () => ctrl.stop();
+  }, [activeTab]);
 
   // Module 1: RAG Assistant
   const [question, setQuestion] = useState('');
@@ -80,7 +98,7 @@ export function AiWorkspacePage() {
   // Module 4: Knowledge Graph
   const [kgGraph, setKgGraph] = useState<AiKgGraphResponse>(DEMO_GRAPH);
   const [selectedEntityId, setSelectedEntityId] = useState<string>('stock-portra-400');
-  const [kgQuery, setKgQuery] = useState('Portra');
+  const [kgQuery, setKgQuery] = useState('');
 
   // Module 5: Scan Quality (CV)
   const [cvAssetId, setCvAssetId] = useState(searchParams.get('assetId') || 'sample-scan-001');
@@ -290,30 +308,46 @@ export function AiWorkspacePage() {
     }
   };
 
-  // Layout coordinates for clean SVG Knowledge Graph visualization
-  const graphNodes = useMemo(() => {
-    const byType: Record<string, typeof kgGraph.entities> = {
-      FILM_STOCK: [],
-      PROCESSING_METHOD: [],
-      FILM_FORMAT: [],
-    };
+  // Layout coordinates for clean responsive SVG Knowledge Graph visualization across all entity types
+  const { graphNodes, kgSvgWidth, kgSvgHeight } = useMemo(() => {
+    const primaryTypes = ['FILM_STOCK', 'PROCESSING_METHOD', 'FILM_FORMAT'] as const;
+    const byCol: [
+      typeof kgGraph.entities,
+      typeof kgGraph.entities,
+      typeof kgGraph.entities,
+      typeof kgGraph.entities,
+    ] = [[], [], [], []];
+
     for (const ent of kgGraph.entities) {
-      (byType[ent.type] ??= []).push(ent);
+      if (ent.type === primaryTypes[0]) byCol[0].push(ent);
+      else if (ent.type === primaryTypes[1]) byCol[1].push(ent);
+      else if (ent.type === primaryTypes[2]) byCol[2].push(ent);
+      else byCol[3].push(ent);
     }
-    const cols: Array<[string, number]> = [
-      ['FILM_STOCK', 120],
-      ['PROCESSING_METHOD', 350],
-      ['FILM_FORMAT', 580],
-    ];
+
+    const hasCol4 = byCol[3].length > 0;
+    const colXs = hasCol4 ? [112, 342, 572, 802] : [120, 350, 580];
+    const width = hasCol4 ? 914 : 700;
+    const maxRows = Math.max(2, ...byCol.map((list) => list.length));
+    const rowStep = maxRows > 3 ? 66 : 92;
+    const startY = maxRows > 3 ? 44 : 70;
+    const height = Math.max(240, startY + (maxRows - 1) * rowStep + 40);
+
     const positioned: Array<{ id: string; name: string; type: string; x: number; y: number }> = [];
-    for (const [typeKey, x] of cols) {
-      const list = byType[typeKey] ?? [];
-      list.forEach((ent, i) => {
-        const y = 70 + i * 95;
-        positioned.push({ id: ent.id, name: ent.name, type: ent.type, x, y });
+    colXs.forEach((x, colIdx) => {
+      const list = byCol[colIdx];
+      list.forEach((ent, rowIdx) => {
+        positioned.push({
+          id: ent.id,
+          name: ent.name,
+          type: ent.type,
+          x,
+          y: startY + rowIdx * rowStep,
+        });
       });
-    }
-    return positioned;
+    });
+
+    return { graphNodes: positioned, kgSvgWidth: width, kgSvgHeight: height };
   }, [kgGraph]);
 
   const selectedEntity = kgGraph.entities.find((e) => e.id === selectedEntityId) ?? kgGraph.entities[0] ?? null;
@@ -332,16 +366,33 @@ export function AiWorkspacePage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div>
-        <span className="fl-eyebrow">{t('ai:eyebrow')}</span>
-        <h1 style={{ margin: '0.45rem 0 0', fontSize: 'clamp(1.5rem, 2.6vw, 1.95rem)' }}>{t('ai:title')}</h1>
-        <p style={{ margin: '0.4rem 0 0', color: 'var(--fl-text-secondary)', maxWidth: '760px', lineHeight: 1.6 }}>
-          {t('ai:subtitle')}
-        </p>
-      </div>
+      <SpatialCard as="section" variant="glass" className="fl-ai-studio-hero">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span className="fl-eyebrow">{t('ai:eyebrow')}</span>
+            <span className="fl-ai-status-badge fl-ai-status-badge--info">{t('ai:badges.heuristic')}</span>
+            <span className="fl-ai-status-badge fl-ai-status-badge--warn">{t('ai:badges.notEvaluated')}</span>
+          </div>
+          <h1 style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.6vw, 1.95rem)' }}>{t('ai:title')}</h1>
+          <p style={{ margin: 0, color: 'var(--fl-text-secondary)', maxWidth: '720px', lineHeight: 1.6 }}>
+            {t('ai:subtitle')}
+          </p>
+        </div>
+        <div className="fl-mkt-hero-media">
+          <CinematicImage
+            src={EDITORIAL_PHOTOS.aiStudioCamera.src}
+            alt={t('ai:editorialPhotoAlt')}
+            width={EDITORIAL_PHOTOS.aiStudioCamera.width}
+            height={EDITORIAL_PHOTOS.aiStudioCamera.height}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 860px) 100vw, 390px"
+          />
+        </div>
+      </SpatialCard>
 
-      {/* 5-Module AI Tab Bar */}
-      <div className="fl-subnav-tabs" role="tablist" aria-label={t('ai:eyebrow')}>
+      {/* 5-Module AI Liquid Glass Tab Bar */}
+      <div className="fl-subnav-tabs fl-ai-segmented-tabs" role="tablist" aria-label={t('ai:eyebrow')}>
         {(
           [
             ['assistant', Sparkles],
@@ -350,24 +401,31 @@ export function AiWorkspacePage() {
             ['graph', Network],
             ['scanQuality', Cpu],
           ] as const
-        ).map(([tabId, Icon]) => (
-          <button
-            key={tabId}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tabId}
-            className={activeTab === tabId ? 'fl-subnav-tab fl-subnav-tab--active' : 'fl-subnav-tab'}
-            onClick={() => selectTab(tabId)}
-          >
-            <Icon size={15} aria-hidden="true" />
-            {t(`ai:tabs.${tabId}`)}
-          </button>
-        ))}
+        ).map(([tabId, Icon]) => {
+          const isSelected = activeTab === tabId;
+          return (
+            <button
+              key={tabId}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              className={isSelected ? 'fl-subnav-tab fl-subnav-tab--active fl-ai-tab-btn' : 'fl-subnav-tab fl-ai-tab-btn'}
+              onClick={() => selectTab(tabId)}
+            >
+              <Icon size={15} aria-hidden="true" />
+              <span>{t(`ai:tabs.${tabId}`)}</span>
+              {isSelected && <span className="fl-ai-tab-indicator" aria-hidden="true" />}
+            </button>
+          );
+        })}
       </div>
+
+      <div className="fl-ai-studio-beam">
+      <div ref={panelRef} key={activeTab}>
 
       {/* MODULE 1: PHOTOGRAPHY ASSISTANT (RAG) */}
       {activeTab === 'assistant' && (
-        <section className="fl-surface-canvas" style={{ padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+        <SpatialCard as="section" variant="canvas" className="fl-ai-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('ai:assistant.title')}</h2>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.9rem', color: 'var(--fl-text-secondary)' }}>
@@ -375,8 +433,8 @@ export function AiWorkspacePage() {
             </p>
           </div>
 
-          <div className="fl-sandbox-banner">
-            <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div className="fl-mkt-sandbox-pill">
+            <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--fl-brand-primary)' }} />
             <span>{t('ai:assistant.privacyWarning')}</span>
           </div>
 
@@ -390,7 +448,7 @@ export function AiWorkspacePage() {
                   <button
                     key={p}
                     type="button"
-                    className="fl-pill-filter"
+                    className="fl-pill-filter fl-ai-prompt-chip"
                     onClick={() => (user ? handleAsk(p) : setQuestion(p))}
                   >
                     {p}
@@ -400,10 +458,10 @@ export function AiWorkspacePage() {
           </div>
 
           {!user ? (
-            <div className="fl-card" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <SpatialCard variant="porcelain" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.9rem' }}>{t('ai:assistant.signInPrompt')}</span>
               <Link to="/login" className="fl-btn-primary">{t('navigation:login')}</Link>
-            </div>
+            </SpatialCard>
           ) : (
             <form
               onSubmit={(e) => {
@@ -413,6 +471,9 @@ export function AiWorkspacePage() {
               style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}
             >
               <input
+                id="ai-question-input"
+                name="question"
+                aria-label={t('ai:assistant.placeholder')}
                 className="fl-input"
                 style={{ flex: '1 1 280px' }}
                 placeholder={t('ai:assistant.placeholder')}
@@ -430,7 +491,7 @@ export function AiWorkspacePage() {
           {askError && <div role="alert" style={{ color: 'var(--fl-status-danger)', fontSize: '0.875rem' }}>{askError}</div>}
 
           {askRes && (
-            <div className="fl-card" style={{ padding: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+            <SpatialCard variant="porcelain" style={{ padding: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <StatusBadge tone={askRes.blocked ? 'danger' : askRes.degraded ? 'warning' : 'success'}>
                   {askRes.blocked
@@ -452,23 +513,26 @@ export function AiWorkspacePage() {
                     {t('ai:assistant.noSources')}
                   </p>
                 ) : (
-                  <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--fl-text-secondary)' }}>
+                  <div className="fl-ai-citation-grid">
                     {askRes.sources.map((s) => (
-                      <li key={`${s.sourceId}-${s.version}`}>
-                        <strong>{s.sourceTitle}</strong> (v{s.version} • score {s.relevanceScore})
-                      </li>
+                      <div key={`${s.sourceId}-${s.version}`} className="fl-ai-citation-card">
+                        <strong style={{ fontSize: '0.85rem', color: 'var(--fl-text-primary)' }}>{s.sourceTitle}</strong>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
+                          v{s.version} • {s.relevanceScore}
+                        </span>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 )}
               </div>
-            </div>
+            </SpatialCard>
           )}
-        </section>
+        </SpatialCard>
       )}
 
       {/* MODULE 2: HARD-CONSTRAINT LAB RECOMMENDER */}
       {activeTab === 'recommender' && (
-        <section className="fl-surface-canvas" style={{ padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+        <SpatialCard as="section" variant="canvas" className="fl-ai-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('ai:recommender.title')}</h2>
@@ -479,23 +543,23 @@ export function AiWorkspacePage() {
             <StatusBadge tone="warning">{t('ai:badges.notEvaluated')}</StatusBadge>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem', alignItems: 'end' }}>
+          <SpatialCard variant="porcelain" style={{ padding: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem', alignItems: 'end' }}>
             <div>
               <label htmlFor="rec-fmt" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('ai:recommender.filmFormat')}</label>
-              <select id="rec-fmt" className="fl-select" value={recFormat} onChange={(e) => setRecFormat(e.target.value)}>
+              <select id="rec-fmt" name="filmFormat" className="fl-select" value={recFormat} onChange={(e) => setRecFormat(e.target.value)}>
                 <option value="35mm">35mm</option>
                 <option value="120">120</option>
               </select>
             </div>
             <div>
               <label htmlFor="rec-proc" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('ai:recommender.processType')}</label>
-              <select id="rec-proc" className="fl-select" value={recProcess} onChange={(e) => setRecProcess(e.target.value)}>
+              <select id="rec-proc" name="processType" className="fl-select" value={recProcess} onChange={(e) => setRecProcess(e.target.value)}>
                 {['C-41', 'B&W', 'ECN-2', 'E-6'].map((p) => <option key={p} value={p}>{p}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="rec-city" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('ai:recommender.preferredCity')}</label>
-              <select id="rec-city" className="fl-select" value={recCity} onChange={(e) => setRecCity(e.target.value)}>
+              <select id="rec-city" name="preferredCity" className="fl-select" value={recCity} onChange={(e) => setRecCity(e.target.value)}>
                 <option value="">{t('ai:recommender.allCities')}</option>
                 <option value="Ho Chi Minh City">Ho Chi Minh City</option>
                 <option value="Hanoi">Hanoi</option>
@@ -503,11 +567,11 @@ export function AiWorkspacePage() {
             </div>
             <div>
               <label htmlFor="rec-budget" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('ai:recommender.maxPriceVnd')}</label>
-              <input id="rec-budget" type="number" className="fl-input" value={recMaxPrice} onChange={(e) => setRecMaxPrice(e.target.value)} />
+              <input id="rec-budget" name="maxPriceVnd" type="number" min={0} className="fl-input" value={recMaxPrice} onChange={(e) => setRecMaxPrice(e.target.value)} />
             </div>
             <div>
               <label htmlFor="rec-strat" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('ai:recommender.strategy')}</label>
-              <select id="rec-strat" className="fl-select" value={recStrategy} onChange={(e) => setRecStrategy(e.target.value as 'hybrid' | 'rule' | 'content' | 'popularity')}>
+              <select id="rec-strat" name="strategy" className="fl-select" value={recStrategy} onChange={(e) => setRecStrategy(e.target.value as 'hybrid' | 'rule' | 'content' | 'popularity')}>
                 {(['hybrid', 'rule', 'content', 'popularity'] as const).map((s) => (
                   <option key={s} value={s}>{t(`ai:recommender.strategies.${s}`)}</option>
                 ))}
@@ -516,7 +580,7 @@ export function AiWorkspacePage() {
             <button type="button" className="fl-btn-primary" onClick={handleRecommend} disabled={recLoading}>
               {t('ai:recommender.runButton')}
             </button>
-          </div>
+          </SpatialCard>
 
           {recRes && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -527,13 +591,13 @@ export function AiWorkspacePage() {
                 })}
               </div>
               {recRes.results.length === 0 ? (
-                <div className="fl-card" style={{ padding: '1.25rem', color: 'var(--fl-text-secondary)' }}>
+                <SpatialCard variant="porcelain" style={{ padding: '1.25rem', color: 'var(--fl-text-secondary)' }}>
                   {t('ai:recommender.noMatch')}
-                </div>
+                </SpatialCard>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                   {recRes.results.map((r) => (
-                    <article key={r.labId} className="fl-card" style={{ padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                    <SpatialCard as="article" key={r.labId} variant="canvas" interactive style={{ padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                         <strong>{r.name}</strong>
                         <StatusBadge tone="info">{t('ai:recommender.scoreLabel')}: {r.score}</StatusBadge>
@@ -541,21 +605,24 @@ export function AiWorkspacePage() {
                       <div style={{ fontSize: '0.8125rem', color: 'var(--fl-text-secondary)' }}>
                         {r.city} • ★ {r.ratingAvg.toFixed(2)} • {r.avgTurnaroundHours} {t('common:hours')} • {formatCurrencyVnd(r.minPriceVnd, i18n.language)}
                       </div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
+                        {r.supportedFormats.join(', ')} • {r.supportedProcesses.join(', ')} • {r.evaluationStatus}
+                      </div>
                       <Link to={`/customer/orders/new?labId=${r.labId}`} className="fl-btn-primary" style={{ alignSelf: 'flex-start', fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}>
                         {t('ai:recommender.bookThisLab')}
                       </Link>
-                    </article>
+                    </SpatialCard>
                   ))}
                 </div>
               )}
             </div>
           )}
-        </section>
+        </SpatialCard>
       )}
 
       {/* MODULE 3: SEMANTIC SEARCH */}
       {activeTab === 'semantic' && (
-        <section className="fl-surface-canvas" style={{ padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+        <SpatialCard as="section" variant="canvas" className="fl-ai-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('ai:semantic.title')}</h2>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.9rem', color: 'var(--fl-text-secondary)' }}>
@@ -564,13 +631,16 @@ export function AiWorkspacePage() {
           </div>
 
           {!user ? (
-            <div className="fl-card" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <SpatialCard variant="porcelain" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.9rem' }}>{t('ai:semantic.signInPrompt')}</span>
               <Link to="/login" className="fl-btn-primary">{t('navigation:login')}</Link>
-            </div>
+            </SpatialCard>
           ) : (
             <form onSubmit={handleSemanticSearch} style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
               <input
+                id="sem-query"
+                name="query"
+                aria-label={t('ai:semantic.placeholder')}
                 className="fl-input"
                 style={{ flex: '1 1 260px' }}
                 placeholder={t('ai:semantic.placeholder')}
@@ -578,7 +648,7 @@ export function AiWorkspacePage() {
                 onChange={(e) => setSemQuery(e.target.value)}
                 required
               />
-              <select className="fl-select" style={{ maxWidth: '180px' }} value={semCategory} onChange={(e) => setSemCategory(e.target.value)}>
+              <select id="sem-category" name="category" aria-label={t('ai:semantic.category')} className="fl-select" style={{ maxWidth: '180px' }} value={semCategory} onChange={(e) => setSemCategory(e.target.value)}>
                 <option value="">{t('ai:semantic.allCategories')}</option>
                 <option value="TUTORIAL">TUTORIAL</option>
                 <option value="REVIEW">REVIEW</option>
@@ -597,26 +667,31 @@ export function AiWorkspacePage() {
                 <StatusBadge tone="warning">{t('ai:badges.notEvaluated')}</StatusBadge>
               </div>
               {semRes.results.length === 0 ? (
-                <div className="fl-card" style={{ padding: '1.25rem', color: 'var(--fl-text-secondary)' }}>{t('ai:semantic.noResults')}</div>
+                <SpatialCard variant="porcelain" style={{ padding: '1.25rem', color: 'var(--fl-text-secondary)' }}>{t('ai:semantic.noResults')}</SpatialCard>
               ) : (
                 semRes.results.map((r) => (
-                  <article key={r.sourceId} className="fl-card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                  <SpatialCard as="article" key={r.sourceId} variant="porcelain" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <strong>{r.sourceTitle}</strong>
-                      <StatusBadge tone="success">{t('ai:semantic.hybridScore')}: {r.hybridScore}</StatusBadge>
+                      <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                        {typeof r.vectorCosineScore === 'number' && (
+                          <StatusBadge tone="neutral">cos: {r.vectorCosineScore}</StatusBadge>
+                        )}
+                        <StatusBadge tone="success">{t('ai:semantic.hybridScore')}: {r.hybridScore}</StatusBadge>
+                      </div>
                     </div>
                     <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--fl-text-secondary)', lineHeight: 1.55 }}>{r.snippet}</p>
-                  </article>
+                  </SpatialCard>
                 ))
               )}
             </div>
           )}
-        </section>
+        </SpatialCard>
       )}
 
       {/* MODULE 4: KNOWLEDGE GRAPH EXPLORER */}
       {activeTab === 'graph' && (
-        <section className="fl-surface-canvas" style={{ padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <SpatialCard as="section" variant="canvas" className="fl-ai-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('ai:graph.title')}</h2>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.9rem', color: 'var(--fl-text-secondary)' }}>
@@ -624,8 +699,11 @@ export function AiWorkspacePage() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
             <input
+              id="kg-search"
+              name="kgQuery"
+              aria-label={t('ai:graph.searchPlaceholder')}
               className="fl-input"
               style={{ maxWidth: '300px' }}
               placeholder={t('ai:graph.searchPlaceholder')}
@@ -636,13 +714,35 @@ export function AiWorkspacePage() {
                 if (match) setSelectedEntityId(match.id);
               }}
             />
+            <span style={{ fontSize: '0.8125rem', color: 'var(--fl-text-muted)' }}>
+              {t('ai:graph.selectNodeHint')}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }} role="group" aria-label={t('ai:graph.allNodesTitle')}>
+            {kgGraph.entities.map((ent) => (
+              <button
+                key={ent.id}
+                type="button"
+                className="fl-pill-filter"
+                aria-pressed={ent.id === selectedEntityId}
+                onClick={() => setSelectedEntityId(ent.id)}
+              >
+                {ent.name}
+              </button>
+            ))}
           </div>
 
           {/* Interactive Accessible SVG Graph */}
-          <div className="fl-card" style={{ padding: '1rem', overflowX: 'auto' }}>
+          <SpatialCard variant="porcelain" style={{ padding: '1rem', overflowX: 'auto' }}>
             <svg
-              viewBox="0 0 700 240"
-              style={{ width: '100%', minWidth: '520px', height: '240px', display: 'block' }}
+              viewBox={`0 0 ${kgSvgWidth} ${kgSvgHeight}`}
+              style={{
+                width: '100%',
+                minWidth: kgSvgWidth > 700 ? '680px' : '520px',
+                height: `${kgSvgHeight}px`,
+                display: 'block',
+              }}
               role="img"
               aria-label={t('ai:graph.title')}
             >
@@ -666,16 +766,28 @@ export function AiWorkspacePage() {
               })}
               {graphNodes.map((node) => {
                 const active = node.id === selectedEntityId;
+                const typeLabel = t(`ai:graph.entityTypes.${node.type}`, { defaultValue: node.type });
                 return (
                   <g
                     key={node.id}
+                    className="fl-kg-node"
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={active}
+                    aria-label={`${node.name} (${typeLabel})`}
                     onClick={() => setSelectedEntityId(node.id)}
-                    style={{ cursor: 'pointer' }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedEntityId(node.id);
+                      }
+                    }}
                   >
                     <rect
-                      x={node.x - 86}
+                      className="fl-kg-node-circle"
+                      x={node.x - 92}
                       y={node.y - 22}
-                      width={172}
+                      width={184}
                       height={44}
                       rx={10}
                       fill={active ? 'var(--fl-brand-primary)' : 'var(--fl-bg-canvas)'}
@@ -686,7 +798,7 @@ export function AiWorkspacePage() {
                       x={node.x}
                       y={node.y - 3}
                       textAnchor="middle"
-                      fontSize="11.5"
+                      fontSize="11"
                       fontWeight="700"
                       fill={active ? 'var(--fl-brand-on-primary)' : 'var(--fl-text-primary)'}
                     >
@@ -699,16 +811,16 @@ export function AiWorkspacePage() {
                       fontSize="9.5"
                       fill={active ? 'var(--fl-brand-on-primary)' : 'var(--fl-text-muted)'}
                     >
-                      {t(`ai:graph.entityTypes.${node.type}`, { defaultValue: node.type })}
+                      {typeLabel}
                     </text>
                   </g>
                 );
               })}
             </svg>
-          </div>
+          </SpatialCard>
 
           {selectedEntity && (
-            <div className="fl-card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <SpatialCard variant="porcelain" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <strong>{t('ai:graph.neighborsTitle', { name: selectedEntity.name })}</strong>
               <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.875rem', color: 'var(--fl-text-secondary)' }}>
                 {selectedNeighbors.map((item, i) => (
@@ -718,14 +830,14 @@ export function AiWorkspacePage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </SpatialCard>
           )}
-        </section>
+        </SpatialCard>
       )}
 
       {/* MODULE 5: CONSENT-GATED SCAN QUALITY ANALYSIS (CV) */}
       {activeTab === 'scanQuality' && (
-        <section className="fl-surface-canvas" style={{ padding: '1.4rem', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+        <SpatialCard as="section" variant="canvas" className="fl-ai-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('ai:scanQuality.title')}</h2>
@@ -739,16 +851,16 @@ export function AiWorkspacePage() {
             </div>
           </div>
 
-          <div className="fl-sandbox-banner">
-            <ShieldAlert size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div className="fl-mkt-sandbox-pill">
+            <ShieldAlert size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--fl-brand-primary)' }} />
             <span>{t('ai:scanQuality.honestyBanner')}</span>
           </div>
 
           {!user ? (
-            <div className="fl-card" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <SpatialCard variant="porcelain" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.9rem' }}>{t('ai:scanQuality.signInPrompt')}</span>
               <Link to="/login" className="fl-btn-primary">{t('navigation:login')}</Link>
-            </div>
+            </SpatialCard>
           ) : (
             <form onSubmit={handleScanQuality} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', maxWidth: '640px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
@@ -756,13 +868,13 @@ export function AiWorkspacePage() {
                   <label htmlFor="cv-asset" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
                     {t('ai:scanQuality.assetIdLabel')}
                   </label>
-                  <input id="cv-asset" className="fl-input" value={cvAssetId} onChange={(e) => setCvAssetId(e.target.value)} />
+                  <input id="cv-asset" name="assetId" className="fl-input" value={cvAssetId} onChange={(e) => setCvAssetId(e.target.value)} />
                 </div>
                 <div>
                   <label htmlFor="cv-preset" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
                     {t('ai:scanQuality.samplePresetLabel')}
                   </label>
-                  <select id="cv-preset" className="fl-select" value={cvPreset} onChange={(e) => setCvPreset(e.target.value as 'balanced' | 'underexposed' | 'overexposed')}>
+                  <select id="cv-preset" name="preset" className="fl-select" value={cvPreset} onChange={(e) => setCvPreset(e.target.value as 'balanced' | 'underexposed' | 'overexposed')}>
                     <option value="balanced">{t('ai:scanQuality.presets.balanced')}</option>
                     <option value="underexposed">{t('ai:scanQuality.presets.underexposed')}</option>
                     <option value="overexposed">{t('ai:scanQuality.presets.overexposed')}</option>
@@ -770,8 +882,8 @@ export function AiWorkspacePage() {
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.875rem', cursor: 'pointer' }}>
-                <input type="checkbox" checked={cvConsent} onChange={(e) => setCvConsent(e.target.checked)} style={{ marginTop: '3px' }} />
+              <label htmlFor="cv-consent" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.875rem', cursor: 'pointer' }}>
+                <input id="cv-consent" name="aiConsent" type="checkbox" checked={cvConsent} onChange={(e) => setCvConsent(e.target.checked)} style={{ marginTop: '3px' }} />
                 <span>{t('ai:scanQuality.consentCheckbox')}</span>
               </label>
 
@@ -786,36 +898,47 @@ export function AiWorkspacePage() {
           )}
 
           {cvRes && (
-            <div className="fl-card" style={{ padding: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-              <div className="fl-metric-grid">
-                <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.meanLuminance')}</div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.meanLuminance}</div>
+            <div className="fl-ai-dual-split">
+              <SpatialCard variant="porcelain" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
+                  <StatusBadge tone="info">{t('ai:badges.heuristic')}</StatusBadge>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{cvRes.methodology}</span>
                 </div>
-                <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.rmsContrast')}</div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.rmsContrast}</div>
-                </div>
-                <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.sharpness')}</div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.gradientSharpnessProxy}</div>
-                </div>
-                <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.exposure')}</div>
-                  <div style={{ marginTop: '4px' }}>
-                    <StatusBadge tone={cvRes.heuristicMetrics.exposureAssessment === 'BALANCED' ? 'success' : 'warning'}>
-                      {t(`ai:scanQuality.exposureLabels.${cvRes.heuristicMetrics.exposureAssessment}`)}
-                    </StatusBadge>
+                <div className="fl-metric-grid">
+                  <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.meanLuminance')}</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.meanLuminance}</div>
+                  </div>
+                  <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.rmsContrast')}</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.rmsContrast}</div>
+                  </div>
+                  <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.sharpness')}</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>{cvRes.heuristicMetrics.gradientSharpnessProxy}</div>
+                  </div>
+                  <div className="fl-surface-canvas" style={{ padding: '0.85rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>{t('ai:scanQuality.metrics.exposure')}</div>
+                    <div style={{ marginTop: '4px' }}>
+                      <StatusBadge tone={cvRes.heuristicMetrics.exposureAssessment === 'BALANCED' ? 'success' : 'warning'}>
+                        {t(`ai:scanQuality.exposureLabels.${cvRes.heuristicMetrics.exposureAssessment}`)}
+                      </StatusBadge>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--fl-text-secondary)' }}>
-                <strong>ONNX ({cvRes.onnxModelInference.status}):</strong> {cvRes.onnxModelInference.detail}
-              </div>
+              </SpatialCard>
+              <SpatialCard variant="ivory" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <StatusBadge tone="warning">{t('ai:badges.onnxNotEvaluated')}</StatusBadge>
+                <div style={{ fontSize: '0.875rem', color: 'var(--fl-text-secondary)', lineHeight: 1.55 }}>
+                  <strong>ONNX ({cvRes.onnxModelInference.status}):</strong> {cvRes.onnxModelInference.detail}
+                </div>
+              </SpatialCard>
             </div>
           )}
-        </section>
+        </SpatialCard>
       )}
+      </div>
+      </div>
     </div>
   );
 }

@@ -1,98 +1,109 @@
-/* FilmLab Water & Ocean Blue Design System — WCAG 2.2 AA Contrast Verified */
+/* FilmLab Mệnh Thủy + Kim Sinh Thủy Design System — Pearl Ice Water-Silk Light & Deep Ocean Dark (WCAG 2.2 AA) */
 :root,
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Surfaces (Neutral White + Ice Blue + Cool Porcelain) */
-  --fl-bg-canvas: #ffffff;
-  --fl-bg-ivory: #f8fbff;
-  --fl-bg-porcelain: #f1f6fb;
-  --fl-bg-nav: rgba(255, 255, 255, 0.94);
-  --fl-bg-ice: #eaf6ff;
-  --fl-bg-sky-tint: #dbeafe;
-  --fl-bg-elevated: #ffffff;
-  --fl-glass-bg: rgba(248, 251, 255, 0.9);
-  --fl-hero-stage-bg: radial-gradient(
-      circle at 82% 18%,
-      rgba(56, 189, 248, 0.16) 0%,
-      rgba(234, 246, 255, 0.72) 44%,
-      #f8fbff 100%
+  /* Mệnh Thủy Pearl Ice & Cerulean Mist Surfaces */
+  --fl-bg-canvas: #f4faff;
+  --fl-bg-ivory: #f8fcff;
+  --fl-bg-porcelain: #e0f2fe;
+  --fl-bg-nav: rgba(244, 250, 255, 0.76);
+  --fl-bg-footer: rgba(224, 242, 254, 0.94);
+  --fl-bg-ice: #e0f2fe;
+  --fl-bg-sky-tint: #bae6fd;
+  --fl-bg-elevated: rgba(255, 255, 255, 0.92);
+  --fl-glass-bg: rgba(255, 255, 255, 0.72);
+  --fl-glass-bg-strong: rgba(244, 250, 255, 0.88);
+  --fl-silver-rim: rgba(255, 255, 255, 0.82);
+  --fl-border-crystal: rgba(255, 255, 255, 0.82);
+  --fl-hero-stage-bg: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(224, 242, 254, 0.82) 56%,
+      rgba(186, 230, 253, 0.68) 100%
     );
 
-  /* Brand & Water Accents (Deep Blue #0369A1 achieves 5.86:1 AA contrast on #FFFFFF / #F8FBFF) */
-  --fl-brand-primary: #0369a1;
-  --fl-brand-cobalt: #0284c7;
-  --fl-brand-navy: #071421;
+  /* Brand & Thủy-Kim Accents (Crystal Aqua #0284C7 + Cyan Glow #06B6D4 + Silver Rim) */
+  --fl-brand-primary: #0284c7;
+  --fl-brand-cobalt: #0369a1;
+  --fl-brand-navy: #0b1f3a;
   --fl-brand-on-primary: #ffffff;
-  --fl-focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.28);
-  --fl-accent-sky: #0ea5e9;
-  --fl-accent-cyan: #38bdf8;
-  --fl-accent-silver: #cbd5e1;
-  --fl-accent-bronze: #9a5b13;
-  --fl-accent-film-amber: #b45309;
-  --fl-accent-film-amber-bg: #fef3c7;
+  --fl-focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.34);
+  --fl-accent-sky: #38bdf8;
+  --fl-accent-cyan: #06b6d4;
+  --fl-accent-silver: #bae6fd;
+  --fl-accent-bronze: #0369a1;
+  --fl-accent-film-amber: #0284c7;
+  --fl-accent-film-amber-bg: rgba(6, 182, 212, 0.12);
+  --fl-accent-crimson: #06b6d4;
 
-  /* Borders & Hairlines */
-  --fl-border-hairline: #dce7f3;
-  --fl-border-strong: #b8cbe0;
+  /* Crystal & Aqua Hairlines */
+  --fl-border-hairline: rgba(2, 132, 199, 0.16);
+  --fl-border-strong: rgba(2, 132, 199, 0.32);
 
-  /* Typography */
-  --fl-text-primary: #071421;
-  --fl-text-secondary: #334e68;
-  --fl-text-muted: #51687d; /* WCAG 2.2 AA > 5.4:1 on #FFFFFF / #F8FBFF */
-  --fl-text-decorative: #829ab1;
+  /* Deep Ocean Ink Typography (#0B1F3A — High Contrast > 14:1 on Pearl Ice) */
+  --fl-text-primary: #0b1f3a;
+  --fl-text-secondary: #1e3a5f;
+  --fl-text-muted: #466587;
+  --fl-text-decorative: #6989ab;
 
   /* Semantic Statuses */
   --fl-status-success: #15803d;
-  --fl-status-success-bg: #f0fdf4;
+  --fl-status-success-bg: #ecfdf5;
   --fl-status-warning: #b45309;
   --fl-status-warning-bg: #fffbeb;
   --fl-status-danger: #dc2626;
   --fl-status-danger-bg: #fef2f2;
-  --fl-status-info: #0369a1;
-  --fl-status-info-bg: #eaf6ff;
+  --fl-status-info: #0284c7;
+  --fl-status-info-bg: rgba(2, 132, 199, 0.11);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Surfaces (Midnight Navy #071421 + Dark Surface #0F2033) */
-  --fl-bg-canvas: #071421;
-  --fl-bg-ivory: #0c1b2a;
-  --fl-bg-porcelain: #0f2033;
-  --fl-bg-nav: rgba(7, 20, 33, 0.94);
-  --fl-bg-ice: #132c45;
-  --fl-bg-sky-tint: #173857;
-  --fl-bg-elevated: #162a40;
-  --fl-glass-bg: rgba(15, 32, 51, 0.9);
+  /* Thủy Đêm Điện Ảnh Surfaces (Deep Ocean #030917 + Glass Blue-Black #081122) */
+  --fl-bg-canvas: #030917;
+  --fl-bg-ivory: #071226;
+  --fl-bg-porcelain: #081122;
+  --fl-bg-nav: rgba(6, 15, 31, 0.78);
+  --fl-bg-footer: rgba(5, 13, 28, 0.94);
+  --fl-bg-ice: #0d213d;
+  --fl-bg-sky-tint: #133154;
+  --fl-bg-elevated: #0c1930;
+  --fl-glass-bg: rgba(8, 17, 34, 0.72);
+  --fl-glass-bg-strong: rgba(8, 17, 34, 0.88);
+  --fl-silver-rim: rgba(186, 230, 253, 0.24);
+  --fl-border-crystal: rgba(148, 197, 255, 0.28);
   --fl-hero-stage-bg: radial-gradient(
-      circle at 82% 18%,
-      rgba(14, 165, 233, 0.14) 0%,
-      rgba(15, 32, 51, 0.85) 48%,
-      #071421 100%
+      circle at 78% 24%,
+      rgba(34, 211, 238, 0.16) 0%,
+      rgba(29, 78, 216, 0.14) 38%,
+      rgba(8, 17, 34, 0.72) 74%,
+      #030917 100%
     );
 
-  /* Brand & Accents (Sky Blue #38BDF8 achieves > 9.4:1 contrast on #071421) */
+  /* Brand & Thủy-Kim Accents (#38BDF8 Sky Blue + #22D3EE Cyan + Platinum Silver) */
   --fl-brand-primary: #38bdf8;
-  --fl-brand-cobalt: #0ea5e9;
-  --fl-brand-navy: #f8fbff;
-  --fl-brand-on-primary: #071421;
+  --fl-brand-cobalt: #22d3ee;
+  --fl-brand-navy: #f1f5f9;
+  --fl-brand-on-primary: #030917;
   --fl-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.36);
-  --fl-accent-sky: #0ea5e9;
-  --fl-accent-cyan: #7dd3fc;
-  --fl-accent-silver: #36506b;
-  --fl-accent-bronze: #e0a458;
-  --fl-accent-film-amber: #fbbf24;
-  --fl-accent-film-amber-bg: rgba(251, 191, 36, 0.14);
+  --fl-accent-sky: #1d4ed8;
+  --fl-accent-cyan: #22d3ee;
+  --fl-accent-silver: #94c5ff;
+  --fl-accent-bronze: #38bdf8;
+  --fl-accent-film-amber: #22d3ee;
+  --fl-accent-film-amber-bg: rgba(34, 211, 238, 0.14);
+  --fl-accent-crimson: #38bdf8;
 
-  /* Borders & Hairlines */
-  --fl-border-hairline: #1e354d;
-  --fl-border-strong: #2f4d6d;
+  /* Silver-Light Hairlines */
+  --fl-border-hairline: rgba(56, 189, 248, 0.2);
+  --fl-border-strong: rgba(148, 197, 255, 0.34);
 
-  /* Typography */
-  --fl-text-primary: #f8fbff;
+  /* Crisp Cool-Silver Typography */
+  --fl-text-primary: #f1f5f9;
   --fl-text-secondary: #cbd5e1;
-  --fl-text-muted: #94a3b8; /* WCAG 2.2 AA > 6.2:1 on #0F2033 */
+  --fl-text-muted: #94a3b8;
   --fl-text-decorative: #64748b;
 
   /* Semantic Statuses */
@@ -101,7 +112,7 @@
   --fl-status-warning: #fbbf24;
   --fl-status-warning-bg: rgba(251, 191, 36, 0.14);
   --fl-status-danger: #f87171;
-  --fl-status-danger-bg: rgba(248, 113, 113, 0.14);
+  --fl-status-danger-bg: rgba(248, 113, 113, 0.16);
   --fl-status-info: #38bdf8;
-  --fl-status-info-bg: rgba(56, 189, 248, 0.15);
+  --fl-status-info-bg: rgba(56, 189, 248, 0.16);
 }

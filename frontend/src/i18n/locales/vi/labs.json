@@ -74,6 +74,8 @@
   "selectedForCompare": "Đã chọn so sánh",
   "compareTitle": "So sánh Film Lab & Bảng giá",
   "compareEmpty": "Chọn ít nhất 2 Film Lab ở trang Khám phá để so sánh song song.",
+  "compareBest": "Tốt nhất",
+  "compareBestNote": "Dấu ★ chỉ đánh dấu giá trị tốt nhất trong các Lab đang so sánh (giá thấp nhất, thời gian xử lý ngắn nhất, đánh giá cao nhất). Đây không phải xếp hạng của FilmLab.",
   "reviews": {
     "title": "Đánh giá từ cộng đồng",
     "empty": "Chưa có đánh giá nào cho phòng lab này.",

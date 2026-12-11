@@ -7,6 +7,7 @@ import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { useAuth } from '../../auth/AuthContext';
 import { CustomerWorkspaceShell } from '../../components/shared/WorkspaceShell';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
 import { formatDateTime } from '../../utils/format';
 import type { ShipmentRecord } from '../../types/domain';
 
@@ -103,68 +104,73 @@ export function DeliveryPage() {
         </div>
 
         {myOrders.length > 0 && (
-          <form onSubmit={handleRequestPickup} className="fl-surface-canvas" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <strong>{t('workspace:delivery.requestTitle')}</strong>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
-              <div>
-                <label htmlFor="ship-order" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
-                  {t('workspace:delivery.selectOrder')}
-                </label>
-                <select
-                  id="ship-order"
-                  className="fl-select"
-                  value={selectedOrderId || myOrders[0].id}
-                  onChange={(e) => setSelectedOrderId(e.target.value)}
-                >
-                  {myOrders.map((o) => (
-                    <option key={o.id} value={o.id}>{o.orderCode} — {o.labNameSnapshot}</option>
-                  ))}
-                </select>
+          <SpatialCard variant="porcelain" className="fl-dash-panel">
+            <form onSubmit={handleRequestPickup} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <strong>{t('workspace:delivery.requestTitle')}</strong>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                <div>
+                  <label htmlFor="ship-order" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
+                    {t('workspace:delivery.selectOrder')}
+                  </label>
+                  <select
+                    id="ship-order"
+                    name="orderId"
+                    className="fl-select"
+                    value={selectedOrderId || myOrders[0].id}
+                    onChange={(e) => setSelectedOrderId(e.target.value)}
+                  >
+                    {myOrders.map((o) => (
+                      <option key={o.id} value={o.id}>{o.orderCode} — {o.labNameSnapshot}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="ship-pickup" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
+                    {t('workspace:delivery.pickupAddress')}
+                  </label>
+                  <input
+                    id="ship-pickup"
+                    name="pickupAddress"
+                    className="fl-input"
+                    required
+                    value={pickupAddress}
+                    onChange={(e) => setPickupAddress(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="ship-dest" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
+                    {t('workspace:delivery.deliveryAddress')} ({t('common:optional')})
+                  </label>
+                  <input
+                    id="ship-dest"
+                    name="deliveryAddress"
+                    className="fl-input"
+                    value={deliveryAddress}
+                    onChange={(e) => setDeliveryAddress(e.target.value)}
+                  />
+                </div>
               </div>
               <div>
-                <label htmlFor="ship-pickup" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
-                  {t('workspace:delivery.pickupAddress')}
-                </label>
-                <input
-                  id="ship-pickup"
-                  className="fl-input"
-                  required
-                  value={pickupAddress}
-                  onChange={(e) => setPickupAddress(e.target.value)}
-                />
+                <button type="submit" className="fl-btn-primary">
+                  <Truck size={15} /> {t('workspace:delivery.submitRequest')}
+                </button>
               </div>
-              <div>
-                <label htmlFor="ship-dest" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
-                  {t('workspace:delivery.deliveryAddress')} ({t('common:optional')})
-                </label>
-                <input
-                  id="ship-dest"
-                  className="fl-input"
-                  value={deliveryAddress}
-                  onChange={(e) => setDeliveryAddress(e.target.value)}
-                />
-              </div>
-            </div>
-            <div>
-              <button type="submit" className="fl-btn-primary">
-                <Truck size={15} /> {t('workspace:delivery.submitRequest')}
-              </button>
-            </div>
-          </form>
+            </form>
+          </SpatialCard>
         )}
 
         {error && <div role="alert" style={{ color: 'var(--fl-status-danger)', fontSize: '0.875rem' }}>{error}</div>}
 
         {loading ? (
-          <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('common:loading')}</div>
+          <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>{t('common:loading')}</SpatialCard>
         ) : shipments.length === 0 ? (
-          <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('workspace:delivery.empty')}</div>
+          <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>{t('workspace:delivery.empty')}</SpatialCard>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+          <div className="fl-dash-card-grid">
             {shipments.map((s) => (
-              <article key={s.id} className="fl-surface-canvas" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <SpatialCard as="article" key={s.id} variant="canvas" className="fl-dash-op-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <strong>{s.trackingCode}</strong>
+                  <strong className="fl-dash-mono">{s.trackingCode}</strong>
                   <StatusBadge tone={s.status === 'COMPLETED' ? 'success' : 'info'}>
                     {t(`workspace:delivery.statuses.${s.status}`, { defaultValue: s.status })}
                   </StatusBadge>
@@ -176,7 +182,7 @@ export function DeliveryPage() {
                 <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
                   {formatDateTime(s.createdAt, i18n.language)}
                 </div>
-              </article>
+              </SpatialCard>
             ))}
           </div>
         )}

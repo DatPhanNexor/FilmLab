@@ -1,7 +1,12 @@
 :root {
-  --fl-duration-fast: 150ms;
-  --fl-duration-normal: 220ms;
+  --fl-duration-fast: 160ms;
+  --fl-duration-normal: 260ms;
+  --fl-duration-slow: 460ms;
+  --fl-duration-spring: 420ms;
   --fl-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --fl-ease-optical: cubic-bezier(0.16, 1, 0.3, 1);
+  --fl-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --fl-spring-fluid: cubic-bezier(0.18, 0.89, 0.32, 1.15);
 }
 
 @media (prefers-reduced-motion: reduce) {

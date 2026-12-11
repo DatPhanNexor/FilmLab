@@ -5,9 +5,24 @@ import { BookOpen, CalendarCheck, MessageSquarePlus, RefreshCw, Search } from 'l
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { StatusBadge } from '../../components/shared/StatusBadge';
-import { EDITORIAL_PHOTOS } from '../../assets/images';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { EDITORIAL_PHOTOS, type EditorialPhotoAsset } from '../../assets/images';
 import { formatDateTime } from '../../utils/format';
 import type { CommunityArticle } from '../../types/domain';
+
+function pickCommunityCover(category: string, index: number): EditorialPhotoAsset {
+  if (category === 'WORKSHOP' || category === 'PHOTOWALK') {
+    return EDITORIAL_PHOTOS.communityWorkshops;
+  }
+  if (category === 'REVIEW') {
+    return index % 2 === 0 ? EDITORIAL_PHOTOS.aiStudioCamera : EDITORIAL_PHOTOS.labRolls;
+  }
+  if (category === 'TUTORIAL') {
+    return index % 2 === 0 ? EDITORIAL_PHOTOS.serviceScanning : EDITORIAL_PHOTOS.labGoldAgfa;
+  }
+  return index % 2 === 0 ? EDITORIAL_PHOTOS.communityEditorial : EDITORIAL_PHOTOS.servicePrinting;
+}
 
 const DEMO_ARTICLES: CommunityArticle[] = [
   {
@@ -165,7 +180,7 @@ export function CommunityPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <section className="fl-editorial-banner">
+      <SpatialCard as="section" variant="glass" className="fl-comm-hero">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           <span className="fl-eyebrow">{t('community:eyebrow')}</span>
           <h1 style={{ margin: 0, fontSize: 'clamp(1.5rem, 2.6vw, 1.9rem)' }}>{t('community:title')}</h1>
@@ -192,61 +207,63 @@ export function CommunityPage() {
             </Link>
           </div>
         </div>
-        <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden', borderRadius: 'var(--fl-radius-md)', border: '1px solid var(--fl-border-hairline)' }}>
-          <img
+        <div className="fl-mkt-hero-media">
+          <CinematicImage
             src={EDITORIAL_PHOTOS.communityEditorial.src}
             alt={t('community:editorialPhotoAlt')}
             width={EDITORIAL_PHOTOS.communityEditorial.width}
             height={EDITORIAL_PHOTOS.communityEditorial.height}
             loading="eager"
-            decoding="async"
-            className="fl-editorial-img"
+            fetchPriority="high"
+            sizes="(max-width: 860px) 100vw, 420px"
           />
         </div>
-      </section>
+      </SpatialCard>
 
       {askNotice && (
-        <div role="status" className="fl-card" style={{ padding: '0.75rem 1rem', color: 'var(--fl-brand-primary)', fontWeight: 600, fontSize: '0.875rem' }}>
+        <SpatialCard variant="glass" role="status" style={{ padding: '0.82rem 1.05rem', color: 'var(--fl-brand-primary)', fontWeight: 600, fontSize: '0.875rem' }}>
           {askNotice}
-        </div>
+        </SpatialCard>
       )}
 
       {showAskForm && user && (
-        <form onSubmit={handleSubmitQuestion} className="fl-surface-canvas" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.85rem', maxWidth: '720px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.05rem' }}>{t('community:askFormTitle')}</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 180px', gap: '0.75rem' }}>
-            <div>
-              <label htmlFor="comm-ask-title" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
-                {t('community:askTitleLabel')}
-              </label>
-              <input id="comm-ask-title" className="fl-input" required value={askTitle} onChange={(e) => setAskTitle(e.target.value)} />
+        <SpatialCard variant="porcelain" className="fl-mkt-panel" style={{ maxWidth: '720px' }}>
+          <form onSubmit={handleSubmitQuestion} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>{t('community:askFormTitle')}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 180px', gap: '0.75rem' }}>
+              <div>
+                <label htmlFor="comm-ask-title" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
+                  {t('community:askTitleLabel')}
+                </label>
+                <input id="comm-ask-title" name="title" className="fl-input" required value={askTitle} onChange={(e) => setAskTitle(e.target.value)} />
+              </div>
+              <div>
+                <label htmlFor="comm-ask-cat" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
+                  {t('community:askCategoryLabel')}
+                </label>
+                <select id="comm-ask-cat" name="category" className="fl-select" value={askCategory} onChange={(e) => setAskCategory(e.target.value as 'QA' | 'REVIEW' | 'TUTORIAL')}>
+                  <option value="QA">{t('community:categories.QA')}</option>
+                  <option value="REVIEW">{t('community:categories.REVIEW')}</option>
+                  <option value="TUTORIAL">{t('community:categories.TUTORIAL')}</option>
+                </select>
+              </div>
             </div>
             <div>
-              <label htmlFor="comm-ask-cat" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
-                {t('community:askCategoryLabel')}
+              <label htmlFor="comm-ask-body" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
+                {t('community:askContentLabel')}
               </label>
-              <select id="comm-ask-cat" className="fl-select" value={askCategory} onChange={(e) => setAskCategory(e.target.value as 'QA' | 'REVIEW' | 'TUTORIAL')}>
-                <option value="QA">{t('community:categories.QA')}</option>
-                <option value="REVIEW">{t('community:categories.REVIEW')}</option>
-                <option value="TUTORIAL">{t('community:categories.TUTORIAL')}</option>
-              </select>
+              <textarea id="comm-ask-body" name="content" rows={3} className="fl-textarea" required value={askContent} onChange={(e) => setAskContent(e.target.value)} />
             </div>
-          </div>
-          <div>
-            <label htmlFor="comm-ask-body" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>
-              {t('community:askContentLabel')}
-            </label>
-            <textarea id="comm-ask-body" rows={3} className="fl-textarea" required value={askContent} onChange={(e) => setAskContent(e.target.value)} />
-          </div>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button type="submit" className="fl-btn-primary">{t('community:askSubmit')}</button>
-            <button type="button" className="fl-btn-secondary" onClick={() => setShowAskForm(false)}>{t('common:cancel')}</button>
-          </div>
-        </form>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button type="submit" className="fl-btn-primary">{t('community:askSubmit')}</button>
+              <button type="button" className="fl-btn-secondary" onClick={() => setShowAskForm(false)}>{t('common:cancel')}</button>
+            </div>
+          </form>
+        </SpatialCard>
       )}
 
-      {/* Search + Category Pills */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* Search + Category Pills Glass Bar */}
+      <SpatialCard variant="glass" className="fl-mkt-toolbar">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }} role="group" aria-label={t('community:eyebrow')}>
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -264,46 +281,74 @@ export function CommunityPage() {
             );
           })}
         </div>
-        <div style={{ position: 'relative', minWidth: '220px', flex: '0 1 280px' }}>
-          <Search size={15} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
+        <div style={{ position: 'relative', minWidth: '220px', flex: '1 1 280px', maxWidth: '340px' }}>
+          <Search size={15} aria-hidden="true" style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
           <input
+            id="comm-search"
+            name="search"
             type="search"
             className="fl-input"
             style={{ paddingLeft: '2rem' }}
+            aria-label={t('community:searchPlaceholder')}
             placeholder={t('community:searchPlaceholder')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-      </div>
+      </SpatialCard>
 
       {loading ? (
-        <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>
-          {t('community:loading')}
+        <div className="fl-comm-grid" aria-busy="true" aria-label={t('community:loading')}>
+          {[0, 1, 2, 3, 4, 5].map((idx) => (
+            <SpatialCard key={idx} variant="canvas" className="fl-comm-skeleton-card">
+              <div className="fl-skeleton" style={{ height: '22px', width: '46%' }} />
+              <div className="fl-skeleton" style={{ height: '24px', width: '82%' }} />
+              <div className="fl-skeleton" style={{ height: '42px', width: '100%' }} />
+              <div className="fl-skeleton" style={{ height: '14px', width: '55%', marginTop: 'auto' }} />
+            </SpatialCard>
+          ))}
         </div>
       ) : hasError ? (
-        <div className="fl-card" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.85rem' }}>
+        <SpatialCard variant="porcelain" className="fl-mkt-panel" role="alert" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.85rem' }}>
           <div style={{ color: 'var(--fl-status-danger)', fontWeight: 600 }}>{t('community:loadError')}</div>
           <button type="button" className="fl-btn-secondary" onClick={fetchArticles}>
             <RefreshCw size={15} /> {t('community:retry')}
           </button>
-        </div>
+        </SpatialCard>
       ) : filtered.length === 0 ? (
-        <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>
+        <SpatialCard variant="porcelain" className="fl-mkt-panel" style={{ color: 'var(--fl-text-secondary)' }}>
           {t('community:empty')}
-        </div>
+        </SpatialCard>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
-          {filtered.map((article) => {
+        <div className="fl-comm-grid">
+          {filtered.map((article, idx) => {
             const isEvent = article.category === 'WORKSHOP' || article.category === 'PHOTOWALK';
             const isRegistered = registeredIds.has(article.id);
+            const isFeaturedLead = idx === 0 && filtered.length > 1;
+            const cover = pickCommunityCover(article.category, idx);
             return (
-              <article
+              <SpatialCard
+                as="article"
                 key={article.id}
-                className="fl-surface-canvas"
-                style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+                variant="canvas"
+                interactive
+                className={
+                  isFeaturedLead ? 'fl-comm-article fl-comm-article--featured' : 'fl-comm-article'
+                }
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <div className={isFeaturedLead ? 'fl-comm-cover fl-comm-cover--featured' : 'fl-comm-cover'}>
+                  <CinematicImage
+                    src={cover.src}
+                    alt={article.title}
+                    width={cover.width}
+                    height={cover.height}
+                    aspectRatio="16 / 10"
+                    loading="lazy"
+                  />
+                  <div className="fl-comm-cover-scrim" aria-hidden="true" />
+                </div>
+                <div className="fl-comm-article-body">
+                  <div className="fl-comm-article-top">
                   <StatusBadge tone="info">
                     <BookOpen size={12} style={{ marginRight: '4px' }} />
                     {t(`community:categories.${article.category}`, { defaultValue: article.category })}
@@ -315,9 +360,19 @@ export function CommunityPage() {
                   {article.content}
                 </p>
 
+                {Array.isArray(article.tags) && article.tags.length > 0 && (
+                  <div className="fl-comm-tags">
+                    {article.tags.map((tag) => (
+                      <span key={tag} className="fl-comm-tag">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {isEvent && (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.25rem' }}>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--fl-text-muted)' }}>
+                  <div className="fl-comm-event-bar">
+                    <span style={{ fontSize: '0.8rem', color: 'var(--fl-text-secondary)', fontWeight: 600 }}>
                       {t('community:attendees', { count: article.registrationCount ?? 0 })}
                     </span>
                     {user ? (
@@ -344,7 +399,8 @@ export function CommunityPage() {
                 <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--fl-border-hairline)', fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
                   {t('community:publishedOn', { date: formatDateTime(article.createdAt, i18n.language) })}
                 </div>
-              </article>
+                </div>
+              </SpatialCard>
             );
           })}
         </div>

@@ -5,6 +5,12 @@
   "advanceStage": "Advance to next stage",
   "completedAll": "All 8 stages completed",
   "noJobsYet": "No film jobs in workflow yet. The order must be confirmed by the Film Lab first.",
+  "historyCount": "{{count}}/8 stages reached",
+  "stageStates": {
+    "completed": "Completed",
+    "current": "Current",
+    "pending": "Pending"
+  },
   "stages": {
     "WAITING_FOR_FILM": "Waiting for Film",
     "RECEIVED": "Received",

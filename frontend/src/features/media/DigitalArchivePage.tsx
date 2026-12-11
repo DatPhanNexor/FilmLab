@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronRight, Download, Eye, FolderLock, FolderPlus, ShieldCheck, Sparkles, Trash2, X } from 'lucide-react';
+import { Download, Eye, FolderLock, FolderPlus, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { CustomerWorkspaceShell } from '../../components/shared/WorkspaceShell';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { LightTableViewer, type SignedUrlRecord } from '../../components/spatial/LightTableViewer';
 import { EDITORIAL_PHOTOS } from '../../assets/images';
 import { formatDateTime } from '../../utils/format';
 import type { ArchiveAlbum, ScanAsset } from '../../types/domain';
@@ -60,7 +63,7 @@ export function DigitalArchivePage() {
   const [loading, setLoading] = useState(!IS_DEMO_MODE);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [viewerScan, setViewerScan] = useState<ScanAsset | null>(null);
-  const [signedInfo, setSignedInfo] = useState<Record<string, { url: string; expiresAt: string; provider: string }>>({});
+  const [signedInfo, setSignedInfo] = useState<Record<string, SignedUrlRecord>>({});
 
   const loadArchive = useCallback(async () => {
     if (!user || IS_DEMO_MODE) return;
@@ -215,7 +218,7 @@ export function DigitalArchivePage() {
         </div>
 
         {/* Albums Strip + Create Album */}
-        <section className="fl-surface-canvas" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <SpatialCard as="section" variant="canvas" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <strong>{t('archive:albumsTitle')}</strong>
             <StatusBadge tone="info">{t('archive:scanCount', { count: visibleScans.length })}</StatusBadge>
@@ -255,6 +258,9 @@ export function DigitalArchivePage() {
 
           <form onSubmit={handleCreateAlbum} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.6rem', alignItems: 'end' }}>
             <input
+              id="archive-album-title"
+              name="albumTitle"
+              aria-label={t('archive:albumTitlePlaceholder')}
               className="fl-input"
               placeholder={t('archive:albumTitlePlaceholder')}
               value={albumTitle}
@@ -262,6 +268,9 @@ export function DigitalArchivePage() {
               required
             />
             <input
+              id="archive-album-desc"
+              name="albumDesc"
+              aria-label={t('archive:albumDescPlaceholder')}
               className="fl-input"
               placeholder={t('archive:albumDescPlaceholder')}
               value={albumDesc}
@@ -271,11 +280,14 @@ export function DigitalArchivePage() {
               <FolderPlus size={15} /> {t('archive:createAlbumAction')}
             </button>
           </form>
-        </section>
+        </SpatialCard>
 
         {/* Scan Filters */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
           <input
+            id="archive-filter-stock"
+            name="filmStock"
+            aria-label={t('archive:filterStockPlaceholder')}
             type="search"
             className="fl-input"
             placeholder={t('archive:filterStockPlaceholder')}
@@ -283,6 +295,9 @@ export function DigitalArchivePage() {
             onChange={(e) => setStockFilter(e.target.value)}
           />
           <input
+            id="archive-filter-camera"
+            name="camera"
+            aria-label={t('archive:filterCameraPlaceholder')}
             type="search"
             className="fl-input"
             placeholder={t('archive:filterCameraPlaceholder')}
@@ -300,24 +315,33 @@ export function DigitalArchivePage() {
             <p style={{ margin: 0, color: 'var(--fl-text-secondary)', lineHeight: 1.6 }}>
               {t('archive:emptyScans')}
             </p>
-            <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden', borderRadius: 'var(--fl-radius-md)', border: '1px solid var(--fl-border-hairline)' }}>
-              <img
-                src={EDITORIAL_PHOTOS.serviceArchiveRolls.src}
-                alt={t('archive:emptyIllustrationAlt')}
-                width={EDITORIAL_PHOTOS.serviceArchiveRolls.width}
-                height={EDITORIAL_PHOTOS.serviceArchiveRolls.height}
-                loading="lazy"
-                decoding="async"
-                className="fl-editorial-img"
-              />
-            </div>
+            <CinematicImage
+              src={EDITORIAL_PHOTOS.serviceArchiveRolls.src}
+              alt={t('archive:emptyIllustrationAlt')}
+              width={EDITORIAL_PHOTOS.serviceArchiveRolls.width}
+              height={EDITORIAL_PHOTOS.serviceArchiveRolls.height}
+              aspectRatio="3 / 2"
+              loading="lazy"
+            />
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
-            {visibleScans.map((scan) => {
+            {visibleScans.map((scan, idx) => {
               const signed = signedInfo[scan.id];
               return (
-                <article key={scan.id} className="fl-surface-canvas" style={{ padding: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+                <SpatialCard as="article" key={scan.id} variant="canvas" interactive className="fl-archive-card">
+                  <button
+                    type="button"
+                    className="fl-contact-thumb"
+                    onClick={() => setViewerScan(scan)}
+                    aria-label={`${t('archive:actions.view')}: ${scan.fileName}`}
+                  >
+                    <div className="fl-contact-thumb-frame">
+                      <span className="fl-filmstrip-index">{String(idx + 1).padStart(2, '0')}A</span>
+                      <span>{scan.filmStock || '35mm'}</span>
+                      <span>{scan.processType || 'C-41'}</span>
+                    </div>
+                  </button>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
                     <strong style={{ fontSize: '0.95rem', wordBreak: 'break-word' }}>{scan.fileName}</strong>
                     <StatusBadge tone={scan.aiConsent ? 'success' : 'neutral'}>
@@ -333,10 +357,15 @@ export function DigitalArchivePage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--fl-text-muted)', marginBottom: '4px' }}>
+                    <label
+                      htmlFor={`scan-album-${scan.id}`}
+                      style={{ display: 'block', fontSize: '0.75rem', color: 'var(--fl-text-muted)', marginBottom: '4px' }}
+                    >
                       {t('archive:metadata.album')}
                     </label>
                     <select
+                      id={`scan-album-${scan.id}`}
+                      name="albumId"
                       className="fl-select"
                       value={scan.albumId ?? ''}
                       onChange={(e) => handleUpdateScan(scan.id, { albumId: e.target.value || null })}
@@ -390,92 +419,23 @@ export function DigitalArchivePage() {
                       <Trash2 size={13} /> {t('common:delete')}
                     </button>
                   </div>
-                </article>
+                </SpatialCard>
               );
             })}
           </div>
         )}
 
-        {/* Scan Detail Modal */}
-        {viewerScan && (() => {
-          const viewerIdx = visibleScans.findIndex((s) => s.id === viewerScan.id);
-          const hasMultipleScans = visibleScans.length > 1 && viewerIdx >= 0;
-          const stepViewerScan = (delta: number) => {
-            if (!hasMultipleScans) return;
-            const nextIdx = (viewerIdx + delta + visibleScans.length) % visibleScans.length;
-            setViewerScan(visibleScans[nextIdx]);
-          };
-          return (
-            <div
-              className="fl-modal-backdrop"
-              role="dialog"
-              aria-modal="true"
-              aria-label={t('archive:viewerTitle')}
-              onClick={(e) => {
-                if (e.target === e.currentTarget) setViewerScan(null);
-              }}
-            >
-              <div className="fl-modal-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <h3 style={{ margin: 0 }}>{t('archive:viewerTitle')}</h3>
-                    {hasMultipleScans && (
-                      <StatusBadge tone="neutral">
-                        {viewerIdx + 1} / {visibleScans.length}
-                      </StatusBadge>
-                    )}
-                  </div>
-                  <button type="button" className="fl-btn-secondary" style={{ padding: '0.3rem' }} onClick={() => setViewerScan(null)} aria-label={t('common:close')}>
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                </div>
-                <div className="fl-card" style={{ padding: '1rem', fontSize: '0.875rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <strong>{viewerScan.fileName}</strong>
-                  <span>{t('archive:metadata.filmStock')}: {viewerScan.filmStock || '—'}</span>
-                  <span>{t('archive:metadata.camera')}: {viewerScan.camera || '—'} • {t('archive:metadata.lens')}: {viewerScan.lens || '—'}</span>
-                  <span>{t('archive:metadata.scanSpec')}: {viewerScan.scanSpec || viewerScan.mimeType} ({formatFileSize(viewerScan.fileSizeBytes)})</span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--fl-text-muted)' }}>
-                    {t('archive:viewerPrivateNote', { provider: signedInfo[viewerScan.id]?.provider ?? 'private-bucket' })}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
-                  {hasMultipleScans ? (
-                    <div style={{ display: 'flex', gap: '0.4rem' }}>
-                      <button
-                        type="button"
-                        className="fl-btn-secondary"
-                        style={{ padding: '0.35rem 0.7rem' }}
-                        onClick={() => stepViewerScan(-1)}
-                        aria-label={t('archive:actions.prevScan')}
-                      >
-                        <ChevronLeft size={15} aria-hidden="true" /> {t('archive:actions.prevScan')}
-                      </button>
-                      <button
-                        type="button"
-                        className="fl-btn-secondary"
-                        style={{ padding: '0.35rem 0.7rem' }}
-                        onClick={() => stepViewerScan(1)}
-                        aria-label={t('archive:actions.nextScan')}
-                      >
-                        {t('archive:actions.nextScan')} <ChevronRight size={15} aria-hidden="true" />
-                      </button>
-                    </div>
-                  ) : (
-                    <span />
-                  )}
-                  <div style={{ display: 'flex', gap: '0.6rem' }}>
-                    <button type="button" className="fl-btn-primary" onClick={() => handleGetSignedUrl(viewerScan.id)}>
-                      <Download size={15} aria-hidden="true" /> {t('archive:actions.signedDownload')}
-                    </button>
-                    <button type="button" className="fl-btn-secondary" onClick={() => setViewerScan(null)}>
-                      {t('common:close')}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })()}
+        {/* Illuminated Light Table Modal */}
+        {viewerScan && (
+          <LightTableViewer
+            scan={viewerScan}
+            scans={visibleScans}
+            signed={signedInfo[viewerScan.id]}
+            onSelectScan={setViewerScan}
+            onRequestSignedUrl={handleGetSignedUrl}
+            onClose={() => setViewerScan(null)}
+          />
+        )}
       </div>
     </CustomerWorkspaceShell>
   );

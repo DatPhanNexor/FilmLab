@@ -109,6 +109,8 @@ function HelpCenterView() {
             style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--fl-text-muted)' }}
           />
           <input
+            id="help-faq-search"
+            name="faqSearch"
             type="search"
             className="fl-input"
             style={{ paddingLeft: '2.35rem' }}

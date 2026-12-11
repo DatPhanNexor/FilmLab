@@ -69,6 +69,7 @@ export class ScanQualityDto {
   @IsString() assetId!: string;
   @IsBoolean() aiConsent!: boolean;
   @IsArray() @IsNumber({}, { each: true }) sampleLuminanceValues!: number[];
+  @IsOptional() @IsString() @MaxLength(500000) imageBufferBase64?: string;
 }
 
 /**
@@ -516,6 +517,7 @@ export class AiOrchestratorService implements OnModuleInit, OnModuleDestroy {
           eventType: DOMAIN_EVENTS.AI_SCAN_QUALITY_CHECKED,
           producer: 'ai-service',
           aggregateId: assetId,
+          partitionKey: assetId,
           payload: { assetId, methodology, checkedAt: new Date().toISOString() },
         }),
       );
@@ -581,7 +583,7 @@ export class AiController {
 
   @Post('api/v1/ai/cv/scan-quality')
   async assessScan(@Body() dto: ScanQualityDto) {
-    const res = this.ai.scanQuality.assess(dto);
+    const res = await this.ai.scanQuality.assessWithOptionalRuntime(dto);
     if (!res.allowed) throw new ForbiddenException(res.detail);
     await this.ai.publishScanQualityChecked(dto.assetId, res.methodology ?? 'HEURISTIC_IMAGE_PROCESSING');
     return res;

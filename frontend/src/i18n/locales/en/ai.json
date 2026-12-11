@@ -2,6 +2,7 @@
   "eyebrow": "FILMLAB AI STUDIO",
   "title": "Film Photography Assistant & AI Tools",
   "subtitle": "Five analog photography AI modules built with cited knowledge retrieval, strict darkroom compatibility constraints, and explicit privacy consent.",
+  "editorialPhotoAlt": "Vintage mechanical SLR camera and analog tools representing FilmLab AI Studio",
   "tabs": {
     "assistant": "Photography Assistant (RAG)",
     "recommender": "Lab Recommender",
@@ -79,11 +80,15 @@
     "entityTypes": {
       "FILM_STOCK": "Film Stock",
       "PROCESSING_METHOD": "Process",
-      "FILM_FORMAT": "Format"
+      "FILM_FORMAT": "Format",
+      "DEVELOPER": "Developer",
+      "SCANNER": "Scanner"
     },
     "relationTypes": {
       "PROCESSED_BY": "Processed by",
-      "AVAILABLE_IN": "Available in"
+      "AVAILABLE_IN": "Available in",
+      "DEVELOPED_WITH": "Developed with",
+      "SCANNED_BY": "Scanned by"
     },
     "selectNodeHint": "Select any node in the graph or table to inspect compatible formats and chemical processes."
   },

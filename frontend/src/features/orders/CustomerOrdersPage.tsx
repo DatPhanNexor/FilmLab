@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Circle, CreditCard, Plus, Truck } from 'lucide-react';
+import { CreditCard, Plus, Truck } from 'lucide-react';
 import { usePlatformStore } from '../../api/PlatformStoreContext';
 import { useAuth } from '../../auth/AuthContext';
 import { FILM_JOB_STAGES } from '../../types/domain';
 import { formatCurrencyVnd, formatDateTime } from '../../utils/format';
 import { StatusBadge, statusToTone } from '../../components/shared/StatusBadge';
 import { CustomerWorkspaceShell } from '../../components/shared/WorkspaceShell';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { FilmstripProgressRail } from '../../components/spatial/FilmstripProgressRail';
 
 export function CustomerOrdersPage() {
   const { t, i18n } = useTranslation(['orders', 'workflow', 'common', 'workspace']);
@@ -37,10 +39,11 @@ export function CustomerOrdersPage() {
             {myOrders.map((order) => {
               const orderJobs = jobs.filter((j) => j.orderId === order.id);
               return (
-                <section
+                <SpatialCard
+                  as="section"
                   key={order.id}
-                  className="fl-surface-canvas"
-                  style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}
+                  variant="canvas"
+                  style={{ padding: '1.35rem', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <div>
@@ -55,7 +58,7 @@ export function CustomerOrdersPage() {
                       </div>
                     </div>
                     <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.4rem' }}>
-                      <div style={{ fontWeight: 700, fontSize: '1.125rem', color: 'var(--fl-brand-primary)' }}>
+                      <div className="fl-price-amount" style={{ fontWeight: 700, fontSize: '1.15rem' }}>
                         {formatCurrencyVnd(order.totalAmountVnd, i18n.language)}
                       </div>
                       <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
@@ -99,55 +102,35 @@ export function CustomerOrdersPage() {
                         {t('workflow:noJobsYet')}
                       </p>
                     ) : (
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         {orderJobs.map((job) => {
                           const activeIdx = FILM_JOB_STAGES.indexOf(job.stage);
+                          const reachedCount = activeIdx >= 0 ? activeIdx + 1 : 0;
                           return (
-                            <div key={job.id} className="fl-card" style={{ padding: '1rem' }}>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.65rem', gap: '0.5rem' }}>
+                            <SpatialCard key={job.id} variant="ivory" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 <div>
-                                  <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{job.filmStock}</div>
-                                  <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
-                                    {job.serviceNameSnapshot}
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                                    <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{job.filmStock}</span>
+                                    <StatusBadge tone="info">{job.filmFormat}</StatusBadge>
+                                    <StatusBadge tone="neutral">{job.processType}</StatusBadge>
+                                  </div>
+                                  <div style={{ fontSize: '0.78rem', color: 'var(--fl-text-muted)', marginTop: '3px' }}>
+                                    {job.serviceNameSnapshot} · {t('workflow:historyCount', { count: reachedCount })}
                                   </div>
                                 </div>
                                 <StatusBadge tone={statusToTone(job.stage)}>
                                   {t(`workflow:stages.${job.stage}`)}
                                 </StatusBadge>
                               </div>
-                              <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                                {FILM_JOB_STAGES.map((stage, idx) => {
-                                  const done = idx <= activeIdx;
-                                  const isCurrent = idx === activeIdx;
-                                  return (
-                                    <li
-                                      key={stage}
-                                      style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '0.5rem',
-                                        fontSize: '0.8125rem',
-                                        fontWeight: isCurrent ? 700 : 400,
-                                        color: done ? 'var(--fl-text-primary)' : 'var(--fl-text-muted)',
-                                      }}
-                                    >
-                                      {done ? (
-                                        <CheckCircle2 size={14} style={{ color: 'var(--fl-brand-primary)', flexShrink: 0 }} />
-                                      ) : (
-                                        <Circle size={14} style={{ color: 'var(--fl-accent-silver)', flexShrink: 0 }} />
-                                      )}
-                                      <span>{t(`workflow:stages.${stage}`)}</span>
-                                    </li>
-                                  );
-                                })}
-                              </ol>
-                            </div>
+                              <FilmstripProgressRail job={job} />
+                            </SpatialCard>
                           );
                         })}
                       </div>
                     )}
                   </div>
-                </section>
+                </SpatialCard>
               );
             })}
           </div>

@@ -69,42 +69,24 @@ export function Header() {
           location.pathname === '/notifications')));
 
   return (
-    <header
-      style={{
-        backgroundColor: 'var(--fl-bg-nav)',
-        borderBottom: '1px solid var(--fl-border-hairline)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 40,
-      }}
-    >
-      <div
-        className="fl-container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          minHeight: '64px',
-          gap: '0.75rem',
-        }}
-      >
+    <header className="fl-header-shell">
+      <div className="fl-container fl-header-crystal">
         {/* Brand */}
         <Link
           to="/"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', fontWeight: 700, flexShrink: 0 }}
         >
           <FilmLabLogo size={34} />
-          <span style={{ fontSize: '1.125rem', letterSpacing: '-0.02em' }}>
+          <span style={{ fontSize: '1.125rem', letterSpacing: '-0.02em', color: 'var(--fl-text-primary)' }}>
             Film<span style={{ color: 'var(--fl-brand-primary)' }}>Lab</span>
           </span>
         </Link>
 
-        {/* Desktop Primary Nav (5 focused items) */}
+        {/* Desktop Primary Nav (5 focused items with luminous aqua pill active state) */}
         <nav
           aria-label={t('navigation:mainNav')}
           data-nav-scope="desktop"
-          className="hidden lg:flex"
-          style={{ alignItems: 'center', gap: '1.35rem' }}
+          className="hidden lg:flex fl-header-nav"
         >
           {navLinks.map((item) => {
             const isActive = activeNavPath === item.to;
@@ -127,21 +109,9 @@ export function Header() {
           {workspaceEntry && (
             <Link
               to={workspaceEntry.to}
-              className="hidden xl:inline-flex"
+              className="hidden xl:inline-flex fl-header-pill"
+              data-active={isWorkspaceActive ? 'true' : 'false'}
               aria-current={isWorkspaceActive ? 'page' : undefined}
-              style={{
-                alignItems: 'center',
-                padding: '0.35rem 0.8rem',
-                borderRadius: 'var(--fl-radius-pill)',
-                border: isWorkspaceActive
-                  ? '1px solid var(--fl-brand-primary)'
-                  : '1px solid var(--fl-border-strong)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                backgroundColor: isWorkspaceActive ? 'var(--fl-bg-ice)' : 'transparent',
-                color: isWorkspaceActive ? 'var(--fl-brand-primary)' : 'var(--fl-text-primary)',
-                whiteSpace: 'nowrap',
-              }}
             >
               {t(workspaceEntry.labelKey)}
             </Link>
@@ -150,19 +120,10 @@ export function Header() {
           {user && (
             <Link
               to="/notifications"
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex fl-header-icon-btn"
+              data-active={location.pathname === '/notifications' ? 'true' : 'false'}
               aria-label={t('navigation:notifications')}
               title={t('navigation:notifications')}
-              style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '32px',
-                height: '32px',
-                borderRadius: 'var(--fl-radius-pill)',
-                border: '1px solid var(--fl-border-strong)',
-                color: location.pathname === '/notifications' ? 'var(--fl-brand-primary)' : 'var(--fl-text-secondary)',
-                backgroundColor: location.pathname === '/notifications' ? 'var(--fl-bg-ice)' : 'transparent',
-              }}
             >
               <Bell size={15} aria-hidden="true" />
             </Link>
@@ -172,14 +133,7 @@ export function Header() {
           <div
             role="group"
             aria-label={t('common:language.label')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '2px',
-              borderRadius: 'var(--fl-radius-pill)',
-              border: '1px solid var(--fl-border-strong)',
-              backgroundColor: 'var(--fl-bg-porcelain)',
-            }}
+            className="fl-header-segment"
           >
             {(['vi', 'en'] as const).map((lang) => {
               const active = currentLang === lang;
@@ -191,16 +145,7 @@ export function Header() {
                   aria-pressed={active}
                   aria-label={t(`common:language.${lang}`)}
                   title={t(`common:language.${lang}`)}
-                  style={{
-                    padding: '0.25rem 0.55rem',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    borderRadius: 'var(--fl-radius-pill)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    backgroundColor: active ? 'var(--fl-brand-primary)' : 'transparent',
-                    color: active ? 'var(--fl-brand-on-primary)' : 'var(--fl-text-secondary)',
-                  }}
+                  className={active ? 'fl-header-segment-btn is-active' : 'fl-header-segment-btn'}
                 >
                   {lang.toUpperCase()}
                 </button>
@@ -212,14 +157,7 @@ export function Header() {
           <div
             role="group"
             aria-label={t('common:theme.label')}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '2px',
-              borderRadius: 'var(--fl-radius-pill)',
-              border: '1px solid var(--fl-border-strong)',
-              backgroundColor: 'var(--fl-bg-porcelain)',
-            }}
+            className="fl-header-segment"
           >
             {themeOptions.map(({ mode, icon: Icon, label }) => {
               const active = preference === mode;
@@ -231,18 +169,11 @@ export function Header() {
                   aria-pressed={active}
                   aria-label={label}
                   title={label}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '28px',
-                    height: '26px',
-                    borderRadius: 'var(--fl-radius-pill)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    backgroundColor: active ? 'var(--fl-brand-primary)' : 'transparent',
-                    color: active ? 'var(--fl-brand-on-primary)' : 'var(--fl-text-secondary)',
-                  }}
+                  className={
+                    active
+                      ? 'fl-header-segment-btn fl-header-segment-btn--icon is-active'
+                      : 'fl-header-segment-btn fl-header-segment-btn--icon'
+                  }
                 >
                   <Icon size={14} aria-hidden="true" />
                 </button>
@@ -253,19 +184,7 @@ export function Header() {
           {/* Role / Login pill */}
           <Link
             to="/login"
-            className="hidden sm:inline-flex"
-            style={{
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.35rem 0.8rem',
-              borderRadius: 'var(--fl-radius-pill)',
-              border: '1px solid var(--fl-border-strong)',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              backgroundColor: 'var(--fl-bg-ice)',
-              color: 'var(--fl-text-primary)',
-              whiteSpace: 'nowrap',
-            }}
+            className="hidden sm:inline-flex fl-header-pill fl-header-pill--account"
           >
             {user ? t(`auth:roles.${user.role}`) : t('navigation:login')}
           </Link>
@@ -273,20 +192,10 @@ export function Header() {
           {/* Mobile Drawer Trigger */}
           <button
             type="button"
-            className="inline-flex lg:hidden"
+            className="inline-flex lg:hidden fl-header-icon-btn"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={t('navigation:toggleMenu')}
             aria-expanded={mobileOpen}
-            style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '0.4rem',
-              background: 'transparent',
-              border: '1px solid var(--fl-border-strong)',
-              borderRadius: 'var(--fl-radius-sm)',
-              color: 'var(--fl-text-primary)',
-              cursor: 'pointer',
-            }}
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -298,15 +207,7 @@ export function Header() {
         <nav
           aria-label={t('navigation:mobileNav')}
           data-nav-scope="mobile"
-          className="lg:hidden"
-          style={{
-            borderTop: '1px solid var(--fl-border-hairline)',
-            backgroundColor: 'var(--fl-bg-nav)',
-            padding: '0.75rem 1.25rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.35rem',
-          }}
+          className="lg:hidden fl-container fl-mobile-drawer"
         >
           {navLinks.map((item) => {
             const isActive = activeNavPath === item.to;

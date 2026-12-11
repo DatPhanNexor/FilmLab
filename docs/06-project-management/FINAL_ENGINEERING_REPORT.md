@@ -1,6 +1,7 @@
-# FilmLab Final Engineering Report (VNext + Final UI/Map Polish & Repository Hardening)
+# FilmLab Final Engineering Report (Capstone Hardening, Contract Closure & Evidence Audit)
 
-**Completion Date:** 2026-12-02
+**Completion Date:** 2026-12-11
+**Verdict:** **`CONDITIONALLY CAPSTONE READY`** (`17/25 = 68.0%` strict **PASS**, `8/25` **PARTIAL** due to external cloud/device/real-benchmark boundaries, `0` **FAIL**, `0` **MISSING**; `25/25 = 100.0%` implemented & locally gated)
 **Workspace:** `D:\Project\FilmLab` (`DatPhanNexor/FilmLab`)
 **Architecture Preserved:** `13` Business Microservices (`:3001`–`:3013`) + `1` API Gateway (`:3000`), `17` Docker Containers (`film-lab`), Schema-Isolated PostgreSQL `16` + `pgvector`, **Apache Kafka `4.4.0` KRaft**, React `19` + Vite `8` Web Portal, Flutter `3.38.5` Mobile App.
 
@@ -21,7 +22,7 @@
 |---|---|
 | **Release Readiness & Honest Boundaries** | [RELEASE_READINESS_REPORT.md](../09-testing/RELEASE_READINESS_REPORT.md) |
 | **Apache Kafka Migration & Failure Drills** | [KAFKA_MIGRATION_REPORT.md](../02-architecture/KAFKA_MIGRATION_REPORT.md) · [KAFKA_FAILURE_RECOVERY_REPORT.md](../02-architecture/KAFKA_FAILURE_RECOVERY_REPORT.md) · [EVENT_CATALOG.md](../02-architecture/EVENT_CATALOG.md) · [asyncapi-filmlab.yaml](../02-architecture/asyncapi-filmlab.yaml) |
-| **Design System & Asset Provenance** | [UI_UX_DESIGN_SYSTEM.md](../03-system-design/UI_UX_DESIGN_SYSTEM.md) · [ASSET_LICENSES.md](../../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json) |
+| **Design System & Asset Provenance** | [UI_UX_DESIGN_SYSTEM.md](../03-system-design/UI_UX_DESIGN_SYSTEM.md) · [ASSET_LICENSES.md](../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json) |
 | **Browser, Business Flows & Performance** | [BROWSER_TEST_REPORT.md](../09-testing/BROWSER_TEST_REPORT.md) · [FULL_BUSINESS_FLOW_TEST_REPORT.md](../09-testing/FULL_BUSINESS_FLOW_TEST_REPORT.md) · [PERFORMANCE_COMPARISON_REPORT.md](../09-testing/PERFORMANCE_COMPARISON_REPORT.md) · [web-vitals-report.json](../../testing/reports/frontend/web-vitals-report.json) |
 | **Self-Hosted Maps Setup & Attribution** | [scripts/setup-map-assets.ps1](../../scripts/setup-map-assets.ps1) · [infrastructure/maps/MANIFEST.json](../../infrastructure/maps/MANIFEST.json) · [infrastructure/maps/LICENSE.md](../../infrastructure/maps/LICENSE.md) |
 | **AI/ML Validation & Honesty** | [AI_VALIDATION_REPORT.md](../10-ai-research/AI_VALIDATION_REPORT.md) · [synthetic-eval-results.json](../../testing/reports/ai/synthetic-eval-results.json) |
@@ -29,9 +30,14 @@
 
 ---
 
-## 3. Explicit Unverified / External Boundaries
+## 3. Capstone Acceptance Hardening Update (2026-12-11)
 
-- **AI Research & Deep Learning:** Synthetic retrieval, recommendation, prompt-injection defense, and consent gating are verified; **real-world human-labeled evaluations (`Precision@K`, `MRR`, RAG Faithfulness) and `ONNX_MODEL_INFERENCE` remain `NOT_EVALUATED`**.
-- **Web Performance Breakdown:** Real Chrome Web Vitals (`621 ms` Desktop LCP, `647 ms` Mobile LCP prior to map upgrade; `482 ms` Desktop FCP on rebuilt container) were measured directly; standalone Lighthouse CLI score breakdown was not run (`NOT_RUN_CHROMIUM_WEB_VITALS_EXECUTED`).
-- **Routing Service & Live Geo:** Turn-by-turn route geometry is honestly unavailable until a self-hosted OSRM URL (`VITE_ROUTING_SERVICE_URL`) is configured (falls back cleanly to validated Haversine distance & external Google Maps link).
-- **Cloud & Device Parity:** Remote Supabase private scan upload/download (`BLOCKED_EXTERNAL_OBJECT_NOT_UPLOADED`), Android physical hardware (`NOT_TESTED`; `app-debug.apk` was not rebuilt after theme-only Dart token updates), and iOS builds (`BLOCKED_ON_WINDOWS`) remain external to this Windows verification.
+- **Repository Hygiene & Complete Image Provenance (`26/26` PASS):** Relocated `ASSET_LICENSES.md` -> [`docs/ASSET_LICENSES.md`](../ASSET_LICENSES.md) cleanly, preserved strictly `9` standard root entrypoints (`.editorconfig`, `.env`, `.env.example`, `.gitattributes`, `.gitignore`, `AGENTS.md`, `docker-compose.yml`, `README.md`, `render.yaml`), reconciled all `8` `mob_*.jpg` (`MOB-02`..`MOB-09`) with measured SHA-256 + 64-bit dHash and verified `CC0 1.0` credits from `mobile/assets/images/CREDITS.md` in [`IMAGE_PROVENANCE.json`](../../frontend/src/assets/images/IMAGE_PROVENANCE.json) (`26` assets, `3.622 MiB`, `minPairwiseHammingDistance=17`, `0` errors), and updated `audit-image-assets.mjs` to enforce strict uniqueness on Hero slides and track shared catalog uses (`sharedCategoryUsages`).
+- **Gateway RBAC & Contract Hardening:** Added `invalidateRoleCacheOnMutation()` in [`gateway.controller.ts`](../../backend/apps/api-gateway/src/presentation/gateway.controller.ts) so role/lab/staff mutations immediately flush `roleCache`. Fixed `4` Mobile <-> Backend DTO contract mismatches (`createReview` -> `{ targetType: 'LAB', targetId, orderId, rating, comment }`; `assessScanQuality` -> `heuristicMetrics`/`exposureAssessment` + `112..150` luminance input; booking `deliveryMethod` `'PICKUP'`; marketplace conditions `['MINT','NEW','GOOD','FAIR']`).
+- **Post-Edit Automated Verification (All Exited `0`):** Backend (`tsc --noEmit`, `eslint --max-warnings=0`, `14/14` `nest build`, **`10/10` Jest suites / `46/46` tests** including [`acceptance-hardening.spec.ts`](../../backend/test/e2e/acceptance-hardening.spec.ts)), Frontend (`tsc --noEmit`, `eslint src tests`, `vite build` `1.10s`, **`13/13` Vitest suites / `82/82` tests**), Mobile (`flutter analyze` `0` issues, **`4/4` `flutter test`**), Root (`audit-image-assets.mjs` `0`, `validate-skills.ps1` `63/63`, `audit-agent-structure.ps1` `0`, `4/4` Docker Compose config checks `0`, `git diff --check` `0`).
+
+## 4. Explicit Unverified / External Boundaries
+
+- **Container Image Sync Notice:** Live Docker containers (`17/17` healthy) running during pre-edit baseline checks predate the latest local source edits (`api-gateway` `roleCache` invalidation, updated asset provenance, mobile Dart contracts). **Container rebuild required to serve latest local source edits.** `/health/full` returned `404` on the running older gateway container while `/health` (`50ms`), `/api/v1/labs?includeServices=true` (`132ms`), `/api/v1/ai/knowledge-graph/graph` (`27ms`), `/api/v1/marketplace/listings` (`40ms`), and `/api/v1/community/articles` (`40ms`) returned `200`.
+- **AI Research & Deep Learning:** Synthetic RecSys (`4/4` strategies `precisionAt1=1`, `f1At3=0.5`, `ndcgAt3=1`, `mrr=1`) & KG (`16` entities / `25` relations), prompt-injection defense, RBAC KB ingest, and CV consent gating are verified; live HTTP `run-eval.mjs` reports `BLOCKED_AUTH_REQUIRED` without an explicit `EVAL_BEARER_TOKEN` (`ALLOW_DEV_JWT_FALLBACK=false` kept fail-closed), and **real-world human-labeled evaluations (`Precision@K`, `MRR`, RAG Faithfulness) and `ONNX_MODEL_INFERENCE` remain `NOT_EVALUATED`**.
+- **Cloud, Performance & Device Parity:** Standalone Lighthouse CLI audit was not re-run in this pass; Render Blueprint (`render.yaml`) live deployment, remote Supabase Storage live object writes (`BLOCKED_EXTERNAL_OBJECT_NOT_UPLOADED`), Android physical hardware (`NOT_TESTED`), Snyk Code org external gate, and iOS builds (`BLOCKED_ON_WINDOWS`) remain outside local automated closure.

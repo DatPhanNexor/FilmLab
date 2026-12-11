@@ -13,19 +13,22 @@ FilmLab unifies **film lab discovery on self-hosted MapLibre + Protomaps PMTiles
 
 ```text
 FilmLab/
-├── .github/          # GitHub Actions CI & DevSecOps pipelines (Backend, Frontend, Flutter, Kafka, Trivy, Semgrep, Snyk, Gitleaks)
-├── .vscode/          # Standardized VS Code settings, ESLint/TS SDK, launch & debug tasks
+├── .agent/           # Canonical Agent Engineering workspace (rules, skills, runbooks, custom agent specs, evals)
+├── .github/          # GitHub Actions CI & DevSecOps pipelines + Governance (CODE_OF_CONDUCT, CONTRIBUTING, SECURITY)
+├── .vscode/          # Standardized VS Code settings, ESLint/TS SDK, Explorer exclusions, launch & debug tasks
 ├── backend/          # NestJS 12 Monorepo: 1 API Gateway (:3000) + 13 Business Microservices (:3001-:3013) + KafkaJS bus
+├── docs/             # Architecture, system design (DESIGN.md), ASSET_LICENSES.md, DB, API, DevOps, security, testing, AI research & PM docs
 ├── frontend/         # React 19 + Vite 8 + TypeScript + MapLibre GL JS (Ocean Blue tokens, autoplay 5-slide Hero, VI|EN, Light/Dark)
 ├── mobile/           # Independent Flutter 3.38.5 Android/iOS companion app (Riverpod + Dio + Secure Storage + VI|EN)
 ├── infrastructure/   # Hardened multi-stage Dockerfiles (`docker/`), Compose overrides (`compose/`), & PMTiles map assets (`maps/`)
 ├── research/         # Reproducible AI evaluation harness, dataset manifests & model cards
 ├── testing/          # Postman/Newman, Playwright E2E, k6 performance, Apache Kafka fault-injection & asset audits
 ├── scripts/          # PowerShell ops, map extract setup, config checks, DB migrations, seeding & verification scripts
-├── ASSET_LICENSES.md # Complete licensing, SHA-256 & perceptual dHash ledger for all 18 Web/Mobile photos
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-└── SECURITY.md
+├── security/         # Centralized scanner configs (.gitguardian.yaml, .pre-commit-config.yaml, .semgrepignore, .snyk)
+├── AGENTS.md         # Canonical engineering rules & agent workspace contract
+├── README.md
+├── docker-compose.yml
+└── render.yaml       # Render.com Blueprint (Online Demo: Static Web + Docker API Gateway)
 ```
 
 ## Four Docker Compose Operating Modes (`name: film-lab`)
@@ -88,20 +91,22 @@ powershell -ExecutionPolicy Bypass -File .\testing\scripts\verify-db-backup-rest
 ## Continuous Integration, Security & Known External Gates
 
 - **Workflows:** [ci.yml](.github/workflows/ci.yml) (`backend`, `frontend` + `audit-image-assets.mjs`, `mobile`, `docker-validate`) and [devsecops-2026.yml](.github/workflows/devsecops-2026.yml) (`secrets-audit`, `sast-semgrep`, `sca-and-sbom`, `iac-and-container-security` across `api-gateway`, `frontend`, `kafka`, `security-regression-tests`).
-- **Governance:** See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), and [ASSET_LICENSES.md](ASSET_LICENSES.md). Repository license terms remain to be assigned explicitly by the owner.
+- **Governance:** See [CONTRIBUTING.md](.github/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md), [SECURITY.md](.github/SECURITY.md), and [ASSET_LICENSES.md](docs/ASSET_LICENSES.md). Repository license terms remain to be assigned explicitly by the owner.
 - **Honest External Boundaries:** Remote Supabase schema parity vs local Docker Postgres migrations, Snyk Code org enablement, residual upstream OS CVEs inside the PostgreSQL base image, legal sign-off on `/privacy` & `/terms`, and physical Android/iOS runs are tracked explicitly in [RELEASE_READINESS_REPORT.md](docs/09-testing/RELEASE_READINESS_REPORT.md).
 
 ## Key Documentation & Engineering Reports
 
-- Final Engineering Summary: [FINAL_ENGINEERING_REPORT.md](docs/06-project-management/FINAL_ENGINEERING_REPORT.md)
+- Final Engineering Summary & Phase 5 Acceptance: [FINAL_ENGINEERING_REPORT.md](docs/06-project-management/FINAL_ENGINEERING_REPORT.md), [FILMLAB_UI_UX_FINAL_REPORT.md](docs/06-project-management/FILMLAB_UI_UX_FINAL_REPORT.md)
+- Changelog: [CHANGELOG.md](docs/06-project-management/CHANGELOG.md)
 - Release Readiness Assessment: [RELEASE_READINESS_REPORT.md](docs/09-testing/RELEASE_READINESS_REPORT.md)
 - Apache Kafka Migration Report: [KAFKA_MIGRATION_REPORT.md](docs/02-architecture/KAFKA_MIGRATION_REPORT.md)
 - Kafka Failure & Recovery Report: [KAFKA_FAILURE_RECOVERY_REPORT.md](docs/02-architecture/KAFKA_FAILURE_RECOVERY_REPORT.md)
 - Event Catalog & AsyncAPI Spec: [EVENT_CATALOG.md](docs/02-architecture/EVENT_CATALOG.md) & [asyncapi-filmlab.yaml](docs/02-architecture/asyncapi-filmlab.yaml)
-- UI/UX Design System & Asset Licenses: [DESIGN.md](DESIGN.md), [UI_UX_DESIGN_SYSTEM.md](docs/03-system-design/UI_UX_DESIGN_SYSTEM.md), [ASSET_LICENSES.md](ASSET_LICENSES.md)
+- UI/UX Design System & Asset Licenses: [DESIGN.md](docs/03-system-design/DESIGN.md), [UI_UX_DESIGN_SYSTEM.md](docs/03-system-design/UI_UX_DESIGN_SYSTEM.md), [ASSET_LICENSES.md](docs/ASSET_LICENSES.md)
 - AI/ML Validation Report: [AI_VALIDATION_REPORT.md](docs/10-ai-research/AI_VALIDATION_REPORT.md)
 - Full Business Flow Test Report: [FULL_BUSINESS_FLOW_TEST_REPORT.md](docs/09-testing/FULL_BUSINESS_FLOW_TEST_REPORT.md)
-- Security Validation Report: [SECURITY_VALIDATION_REPORT.md](docs/08-security/SECURITY_VALIDATION_REPORT.md)
+- Security Policy & Validation Report: [SECURITY.md](.github/SECURITY.md), [SECURITY_VALIDATION_REPORT.md](docs/08-security/SECURITY_VALIDATION_REPORT.md)
 - Performance Comparison Report: [PERFORMANCE_COMPARISON_REPORT.md](docs/09-testing/PERFORMANCE_COMPARISON_REPORT.md)
 - Architecture Decisions (`ADR-001..ADR-012`): [ARCHITECTURE_DECISIONS.md](docs/02-architecture/ARCHITECTURE_DECISIONS.md)
 - Project Status & Repository Tree: [PROJECT_STATUS.md](docs/06-project-management/PROJECT_STATUS.md), [PROJECT_TREE.txt](docs/06-project-management/PROJECT_TREE.txt)
+- Agent Engineering Workspace: [.agent/README.md](.agent/README.md), [.agent/docs/agent-handbook.md](.agent/docs/agent-handbook.md)

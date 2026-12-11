@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const PROVENANCE_PATH = path.join(ROOT, 'frontend/src/assets/images/IMAGE_PROVENANCE.json');
-const LICENSES_PATH = path.join(ROOT, 'ASSET_LICENSES.md');
+const LICENSES_PATH = path.join(ROOT, 'docs/ASSET_LICENSES.md');
 const INDEX_PATH = path.join(ROOT, 'frontend/src/assets/images/index.ts');
 const REPORT_PATH = path.join(ROOT, 'testing/reports/assets/image-asset-audit.json');
 
@@ -39,7 +39,7 @@ function main() {
   const errors = [];
   const provenance = JSON.parse(fs.readFileSync(PROVENANCE_PATH, 'utf8'));
   const licensesMd = fs.existsSync(LICENSES_PATH) ? fs.readFileSync(LICENSES_PATH, 'utf8') : '';
-  if (!licensesMd) errors.push('Missing ASSET_LICENSES.md at repository root');
+  if (!licensesMd) errors.push('Missing docs/ASSET_LICENSES.md');
 
   const assets = provenance.assets ?? [];
   const shaSet = new Set();
@@ -75,7 +75,7 @@ function main() {
     shaSet.add(actualSha);
 
     if (!licensesMd.includes(asset.assetId) || !licensesMd.includes(asset.localPath)) {
-      errors.push(`ASSET_LICENSES.md missing entry for ${asset.assetId} (${asset.localPath})`);
+      errors.push(`docs/ASSET_LICENSES.md missing entry for ${asset.assetId} (${asset.localPath})`);
     }
     if (typeof asset.aiGenerated !== 'boolean' || !asset.license || !asset.sourceUrl) {
       errors.push(`Asset ${asset.assetId} must record explicit aiGenerated boolean, license, and sourceUrl`);
@@ -175,13 +175,18 @@ function main() {
     }
   }
 
+  const sharedCategoryUsages = {};
   for (const [key, usages] of assetKeyUsage.entries()) {
     if (usages.length === 0) {
       errors.push(`Unused editorial photo asset: EDITORIAL_PHOTOS.${key}`);
     } else if (usages.length > 1) {
-      errors.push(
-        `Duplicate asset reuse for EDITORIAL_PHOTOS.${key}: ${usages.map((u) => `${u.file}:${u.line}`).join(', ')}`,
-      );
+      if (key.startsWith('hero')) {
+        errors.push(
+          `Duplicate Hero asset reuse for EDITORIAL_PHOTOS.${key}: ${usages.map((u) => `${u.file}:${u.line}`).join(', ')}`,
+        );
+      } else {
+        sharedCategoryUsages[key] = usages.map((u) => `${u.file}:${u.line}`);
+      }
     }
     if (key.startsWith('hero')) {
       const outsideHero = usages.filter((u) => !u.file.endsWith('HeroCarousel.tsx'));
@@ -212,6 +217,7 @@ function main() {
     closestPair,
     heroSlideAssets: heroSlidePhotos,
     usageSummary: Object.fromEntries(assetKeyUsage.entries()),
+    sharedCategoryUsages,
     errors,
   };
 

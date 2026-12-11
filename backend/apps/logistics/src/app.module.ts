@@ -150,6 +150,10 @@ export class LogisticsService implements OnModuleDestroy {
     if (!this.pool) return 'memory';
     try { await this.pool.query('SELECT 1'); return 'up'; } catch { return 'down'; }
   }
+
+  async messagingHealth(): Promise<'up' | 'down' | 'memory'> {
+    return this.eventBus.healthCheck();
+  }
 }
 
 @ApiTags('Logistics')
@@ -159,10 +163,16 @@ export class LogisticsController {
   constructor(private readonly logisticsService: LogisticsService) {}
 
   @Public() @Get('health') async health() {
-    return buildHealthPayload('logistics', { database: { status: await this.logisticsService.dbHealth() } });
+    return buildHealthPayload('logistics', {
+      database: { status: await this.logisticsService.dbHealth() },
+      messaging: { status: await this.logisticsService.messagingHealth() },
+    });
   }
   @Public() @Get('ready') async ready() {
-    return buildHealthPayload('logistics', { database: { status: await this.logisticsService.dbHealth() } });
+    return buildHealthPayload('logistics', {
+      database: { status: await this.logisticsService.dbHealth() },
+      messaging: { status: await this.logisticsService.messagingHealth() },
+    });
   }
 
   @Post('api/v1/logistics/shipments')

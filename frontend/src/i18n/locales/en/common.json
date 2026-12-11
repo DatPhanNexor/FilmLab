@@ -166,7 +166,22 @@
     "compareLabsCta": "Compare Labs",
     "neutralLabPhotoCaption": "Neutral category photography — does not depict a specific lab interior.",
     "neutralLabPhotoAlt": "35mm film cartridges representing neutral Film Lab developing services",
-    "demoDataNote": "Showing approved labs from the active directory. Sample records are explicitly labeled [Demo]."
+    "demoDataNote": "Showing approved labs from the active directory. Sample records are explicitly labeled [Demo].",
+    "studioShowcase": {
+      "eyebrow": "INTERACTIVE ANALOG CALIBRATION",
+      "title": "Precision optics & 35mm chemistry in harmony.",
+      "subtitle": "Inspect the mechanical rangefinder and calibrated FilmLab cassette interactively—built with brushed aluminum, textured grip, and multi-coated optics—before sending your next roll to a verified darkroom.",
+      "interactionHint": "Drag or scroll to inspect body, 50mm f/1.4 optics, and film advance mechanics",
+      "staticFallbackTitle": "Precision Mechanical Calibration",
+      "staticFallbackNote": "35mm & 120 optical standards • Frontier SP3000 & Noritsu HS-1800 lab workflows",
+      "chapters": {
+        "body": "01 Chassis & Grip",
+        "optics": "02 50mm f/1.4 Lens",
+        "controls": "03 Advance & Shutter"
+      },
+      "primaryCta": "Book calibrated processing",
+      "secondaryCta": "Explore partner labs"
+    }
   },
   "skipToContent": "Skip to main content",
   "tables": {

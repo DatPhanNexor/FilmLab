@@ -1,0 +1,94 @@
+# FilmLab Enterprise AI Platform — Render.com Blueprint (Online Demo Topology)
+# See docs/07-devops/CLOUD_DEPLOYMENT.md for Free-Tier constraints and Docker 13-service verification.
+
+services:
+  - type: web
+    name: filmlab-api-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infrastructure/docker/backend.Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_DEV_JWT_FALLBACK
+        value: "false"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: PERSISTENCE_MODE
+        value: prisma
+      - key: MESSAGING_MODE
+        value: kafka
+      - key: SUPABASE_AUDIENCE
+        value: authenticated
+      - key: INTERNAL_SERVICE_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWKS_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: KAFKA_BROKERS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: VNP_TMN_CODE
+        sync: false
+      - key: VNP_HASH_SECRET
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      # Optional upstream microservice URLs when additional services are hosted externally:
+      - key: PROFILE_SERVICE_URL
+        sync: false
+      - key: LAB_SERVICE_URL
+        sync: false
+      - key: ORDER_SERVICE_URL
+        sync: false
+      - key: WORKFLOW_SERVICE_URL
+        sync: false
+      - key: MEDIA_SERVICE_URL
+        sync: false
+      - key: PAYMENT_SERVICE_URL
+        sync: false
+      - key: LOGISTICS_SERVICE_URL
+        sync: false
+      - key: MARKETPLACE_SERVICE_URL
+        sync: false
+      - key: COMMUNITY_SERVICE_URL
+        sync: false
+      - key: REVIEW_SERVICE_URL
+        sync: false
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: NOTIFICATION_SERVICE_URL
+        sync: false
+      - key: PLATFORM_OPS_SERVICE_URL
+        sync: false
+
+  - type: web
+    name: filmlab-web
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_DEMO_MODE
+        value: "false"
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false

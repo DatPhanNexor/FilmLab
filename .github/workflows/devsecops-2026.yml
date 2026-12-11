@@ -67,6 +67,7 @@ jobs:
             -e GITHUB_PUSH_BASE_SHA \
             -e GITHUB_DEFAULT_BRANCH \
             -v "${{ github.workspace }}:/data" \
+            -v "${{ github.workspace }}/security/.gitguardian.yaml:/data/.gitguardian.yaml:ro" \
             -w /data \
             gitguardian/ggshield:v1.57.0 -c '
               set -eu
@@ -111,6 +112,10 @@ jobs:
 
       - name: Install Semgrep CLI
         run: python -m pip install --no-cache-dir "semgrep==1.187.0"
+
+      # Semgrep CLI reads .semgrepignore from the repository root (pre-commit config lives at security/.pre-commit-config.yaml)
+      - name: Stage security/.semgrepignore for Semgrep runner
+        run: cp -f security/.semgrepignore .semgrepignore
 
       - name: Validate custom Semgrep rules against regression fixtures
         run: semgrep --test --config testing/security/semgrep/filmlab-security-rules.yml testing/security/semgrep/rule-tests.ts
@@ -247,8 +252,8 @@ jobs:
           npm --prefix "$SNYK_CLI_DIR" install --no-save --no-audit --no-fund snyk@1.1309.0
           SNYK_BIN="$SNYK_CLI_DIR/node_modules/.bin/snyk"
           "$SNYK_BIN" --version
-          (cd backend && "$SNYK_BIN" test --file=package.json --policy-path=../.snyk --severity-threshold=high --prune-repeated-subdependencies)
-          (cd frontend && "$SNYK_BIN" test --file=package.json --policy-path=../.snyk --severity-threshold=high --prune-repeated-subdependencies)
+          (cd backend && "$SNYK_BIN" test --file=package.json --policy-path=../security/.snyk --severity-threshold=high --prune-repeated-subdependencies)
+          (cd frontend && "$SNYK_BIN" test --file=package.json --policy-path=../security/.snyk --severity-threshold=high --prune-repeated-subdependencies)
           if [ "${ENABLE_SNYK_CODE:-}" = "true" ]; then
             for target in backend/apps backend/libs frontend/src; do
               "$SNYK_BIN" code test --severity-threshold=high "$target"
@@ -257,8 +262,8 @@ jobs:
             echo "STATUS=SKIPPED (org capability gate): ENABLE_SNYK_CODE != true; skipping Snyk Code (enable in Snyk Org settings -> set repo variable ENABLE_SNYK_CODE=true)."
           fi
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            (cd backend && "$SNYK_BIN" monitor --file=package.json --policy-path=../.snyk --project-name=filmlab-backend)
-            (cd frontend && "$SNYK_BIN" monitor --file=package.json --policy-path=../.snyk --project-name=filmlab-frontend)
+            (cd backend && "$SNYK_BIN" monitor --file=package.json --policy-path=../security/.snyk --project-name=filmlab-backend)
+            (cd frontend && "$SNYK_BIN" monitor --file=package.json --policy-path=../security/.snyk --project-name=filmlab-frontend)
           fi
 
       - name: Upload Trivy FS SARIF to GitHub Security (when GHAS / Public Repo available)

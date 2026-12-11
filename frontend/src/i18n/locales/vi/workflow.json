@@ -5,6 +5,12 @@
   "advanceStage": "Chuyển công đoạn kế tiếp",
   "completedAll": "Đã hoàn tất toàn bộ 8 công đoạn",
   "noJobsYet": "Chưa có cuộn phim nào vào dây chuyền. Đơn cần được Film Lab xác nhận trước.",
+  "historyCount": "{{count}}/8 công đoạn đã qua",
+  "stageStates": {
+    "completed": "Đã hoàn thành",
+    "current": "Hiện tại",
+    "pending": "Đang chờ"
+  },
   "stages": {
     "WAITING_FOR_FILM": "Chờ nhận phim",
     "RECEIVED": "Đã tiếp nhận",

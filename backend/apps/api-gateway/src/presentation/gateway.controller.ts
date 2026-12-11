@@ -61,6 +61,8 @@ export class GatewayController {
       // Phase 2 route bindings (activated as services 05–13 deploy)
       { prefix: '/api/v1/media', targetUrl: config.MEDIA_SERVICE_URL, serviceName: 'media' },
       { prefix: '/api/v1/payments/webhooks', targetUrl: config.PAYMENT_SERVICE_URL, serviceName: 'payment', publicMethods: ['POST'] },
+      { prefix: '/api/v1/payments/vnpay/ipn', targetUrl: config.PAYMENT_SERVICE_URL, serviceName: 'payment', publicMethods: ['GET'] },
+      { prefix: '/api/v1/payments/vnpay/return', targetUrl: config.PAYMENT_SERVICE_URL, serviceName: 'payment', publicMethods: ['GET'] },
       { prefix: '/api/v1/payments', targetUrl: config.PAYMENT_SERVICE_URL, serviceName: 'payment' },
       { prefix: '/api/v1/logistics', targetUrl: config.LOGISTICS_SERVICE_URL, serviceName: 'logistics' },
       { prefix: '/api/v1/marketplace/transactions', targetUrl: config.MARKETPLACE_SERVICE_URL, serviceName: 'marketplace' },
@@ -109,6 +111,44 @@ export class GatewayController {
   }
 
   @Public()
+  @Get('health/full')
+  @ApiOperation({ summary: 'API Gateway aggregated health check across all 13 business microservices' })
+  async healthFull() {
+    const targets: Array<[string, string]> = [
+      ['profile', this.config.PROFILE_SERVICE_URL],
+      ['lab', this.config.LAB_SERVICE_URL],
+      ['order', this.config.ORDER_SERVICE_URL],
+      ['workflow', this.config.WORKFLOW_SERVICE_URL],
+      ['media', this.config.MEDIA_SERVICE_URL],
+      ['payment', this.config.PAYMENT_SERVICE_URL],
+      ['logistics', this.config.LOGISTICS_SERVICE_URL],
+      ['marketplace', this.config.MARKETPLACE_SERVICE_URL],
+      ['community', this.config.COMMUNITY_SERVICE_URL],
+      ['review', this.config.REVIEW_SERVICE_URL],
+      ['ai', this.config.AI_SERVICE_URL],
+      ['notification', this.config.NOTIFICATION_SERVICE_URL],
+      ['platform-operations', this.config.PLATFORM_OPS_SERVICE_URL],
+    ];
+
+    const checks: Record<string, { status: 'up' | 'down' | 'memory'; detail?: string }> = {
+      gateway: { status: 'up' },
+    };
+
+    await Promise.all(
+      targets.map(async ([name, url]) => {
+        try {
+          const r = await fetch(`${url}/health`, { signal: AbortSignal.timeout(2000) });
+          checks[name] = { status: r.ok ? 'up' : 'down', detail: `HTTP ${r.status}` };
+        } catch {
+          checks[name] = { status: 'down', detail: 'unreachable' };
+        }
+      }),
+    );
+
+    return buildHealthPayload('api-gateway', checks);
+  }
+
+  @Public()
   @Get('ready')
   async ready() {
     return buildHealthPayload('api-gateway', { gateway: { status: 'up' } });
@@ -134,7 +174,9 @@ export class GatewayController {
       throw new NotFoundException(`No microservice route configured for ${pathOnly}`);
     }
 
-    const isPublicRoute = matched.publicMethods?.includes(req.method.toUpperCase()) ?? false;
+    const isRestrictedSubpath = /^\/api\/v1\/labs\/[^/]+\/staff(\/|$)/.test(pathOnly);
+    const isPublicRoute =
+      !isRestrictedSubpath && (matched.publicMethods?.includes(req.method.toUpperCase()) ?? false);
     const authHeader = req.headers.authorization;
     const forwardHeaders: Record<string, string> = {
       'x-request-id': req.requestId || '',
@@ -190,6 +232,10 @@ export class GatewayController {
         signal: AbortSignal.timeout(10_000),
       });
 
+      if (upstreamRes.ok) {
+        this.invalidateRoleCacheOnMutation(pathOnly, req.method.toUpperCase());
+      }
+
       const contentType = upstreamRes.headers.get('content-type') || 'application/json';
       const rawBody = await upstreamRes.text();
       res.status(upstreamRes.status).type(contentType).send(rawBody);
@@ -199,6 +245,21 @@ export class GatewayController {
         error: err instanceof Error ? err.message : 'timeout',
       });
       throw new BadGatewayException(`Downstream ${matched.serviceName} service temporarily unavailable`);
+    }
+  }
+
+  private invalidateRoleCacheOnMutation(pathOnly: string, method: string): void {
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) return;
+    const roleMatch = /^\/api\/v1\/admin\/users\/([^/]+)\/role$/.exec(pathOnly);
+    if (roleMatch?.[1]) {
+      this.roleCache.delete(decodeURIComponent(roleMatch[1]));
+      return;
+    }
+    if (
+      /^\/api\/v1\/admin\/labs\/[^/]+\/approve$/.test(pathOnly) ||
+      /^\/api\/v1\/labs\/[^/]+\/staff(\/|$)/.test(pathOnly)
+    ) {
+      this.roleCache.clear();
     }
   }
 

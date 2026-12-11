@@ -81,6 +81,10 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
+      VNP_TMN_CODE: ${VNP_TMN_CODE:-YOUR_VNPAY_SANDBOX_TMN_CODE}
+      VNP_HASH_SECRET: ${VNP_HASH_SECRET:-CHANGE_ME_VNPAY_SANDBOX_HASH_SECRET}
+      VNP_URL: ${VNP_URL:-https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
+      VNP_RETURN_URL: ${VNP_RETURN_URL:-http://localhost:5173/customer/payments?vnpay=return}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}
       SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
@@ -230,9 +234,11 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
       AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_DISABLE_PAID_FALLBACK: ${AI_DISABLE_PAID_FALLBACK:-true}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL_ID: ${GEMINI_MODEL_ID:-gemini-2.5-flash}
-      GEMINI_EMBEDDING_MODEL_ID: ${GEMINI_EMBEDDING_MODEL_ID:-text-embedding-004}
+      GEMINI_MODEL_ID: ${GEMINI_MODEL_ID:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL_ID: ${GEMINI_EMBEDDING_MODEL_ID:-gemini-embedding-2}
+      SCAN_QUALITY_ONNX_PATH: ${SCAN_QUALITY_ONNX_PATH:-}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-}

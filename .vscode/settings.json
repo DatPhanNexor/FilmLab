@@ -9,6 +9,13 @@
   ],
   "dart.flutterSdkPath": "D:\\Program Files\\flutter",
   "files.eol": "\n",
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/dist": true
+  },
+  "explorer.compactFolders": true,
+  "explorer.sortOrder": "default",
   "search.exclude": {
     "**/node_modules": true,
     "**/dist": true,

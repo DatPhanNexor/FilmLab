@@ -562,6 +562,10 @@ export class MediaService implements OnModuleDestroy {
     if (!this.pool) return 'memory';
     try { await this.pool.query('SELECT 1'); return 'up'; } catch { return 'down'; }
   }
+
+  async messagingHealth(): Promise<'up' | 'down' | 'memory'> {
+    return this.eventBus.healthCheck();
+  }
 }
 
 @ApiTags('Media & Digital Film Archive')
@@ -571,10 +575,16 @@ export class MediaController {
   constructor(private readonly mediaService: MediaService) {}
 
   @Public() @Get('health') async health() {
-    return buildHealthPayload('media', { database: { status: await this.mediaService.dbHealth() } });
+    return buildHealthPayload('media', {
+      database: { status: await this.mediaService.dbHealth() },
+      messaging: { status: await this.mediaService.messagingHealth() },
+    });
   }
   @Public() @Get('ready') async ready() {
-    return buildHealthPayload('media', { database: { status: await this.mediaService.dbHealth() } });
+    return buildHealthPayload('media', {
+      database: { status: await this.mediaService.dbHealth() },
+      messaging: { status: await this.mediaService.messagingHealth() },
+    });
   }
 
   @Post('api/v1/media/scans/upload-session')

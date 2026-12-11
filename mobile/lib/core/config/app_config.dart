@@ -24,7 +24,11 @@ class AppConfig {
 
   static String get apiBaseUrl {
     if (_definedBaseUrl.isNotEmpty) {
-      return _definedBaseUrl;
+      final normalized = _definedBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+      if (normalized.endsWith('/api/v1')) {
+        return normalized;
+      }
+      return '$normalized/api/v1';
     }
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:3000/api/v1';

@@ -259,4 +259,21 @@ describe('Homepage Hero Carousel — 5 Cinematic Autoplay Slides, Zero Clutter &
       '/customer/orders',
     );
   });
+
+  it('8. keeps every analog slide unobstructed without opaque 3D overlay canvases', async () => {
+    const user = userEvent.setup();
+    renderHome();
+
+    const dots = document.querySelectorAll('.fl-carousel-dot-hit');
+    for (let i = 0; i < HERO_SLIDES.length; i++) {
+      if (i > 0) {
+        await user.click(dots[i] as HTMLElement);
+      }
+      expect(document.querySelector('.fl-hero-3d-stage')).toBeNull();
+      expect(document.querySelector('.fl-hero-stage-wrap canvas')).toBeNull();
+      const activeImg = document.querySelector('.fl-hero-slide-layer--active img') as HTMLImageElement | null;
+      expect(activeImg).toBeTruthy();
+      expect(activeImg?.getAttribute('alt')?.trim().length).toBeGreaterThan(0);
+    }
+  });
 });

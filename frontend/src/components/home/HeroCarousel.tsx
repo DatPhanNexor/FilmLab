@@ -79,6 +79,7 @@ export function HeroCarousel() {
   const [announceManualChange, setAnnounceManualChange] = useState(false);
   const [cycleNonce, setCycleNonce] = useState(0);
 
+  const stageWrapRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const preloadedSrcsRef = useRef<Set<string>>(new Set([HERO_SLIDES[0].photo.src]));
 
@@ -120,6 +121,25 @@ export function HeroCarousel() {
     }, HERO_AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isActivelyRotating, slideCount, cycleNonce]);
+
+  const handleStageMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (prefersReducedMotion || !stageWrapRef.current) return;
+      const rect = stageWrapRef.current.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      stageWrapRef.current.style.setProperty('--fl-tilt-x', nx.toFixed(3));
+      stageWrapRef.current.style.setProperty('--fl-tilt-y', ny.toFixed(3));
+    },
+    [prefersReducedMotion],
+  );
+
+  const handleStageMouseLeave = useCallback(() => {
+    if (!stageWrapRef.current) return;
+    stageWrapRef.current.style.setProperty('--fl-tilt-x', '0');
+    stageWrapRef.current.style.setProperty('--fl-tilt-y', '0');
+  }, []);
 
   // Preload only the immediate next slide rather than downloading every image upfront
   useEffect(() => {
@@ -248,46 +268,53 @@ export function HeroCarousel() {
           <p className="fl-hero-subtitle">
             {t(`common:home.carousel.slides.${activeSlide.key}.subtitle`)}
           </p>
-          <div className="fl-hero-actions">
-            <Link to={primaryHref} className="fl-btn-primary">
+          <div className="fl-hero-actions fl-hero-cta-row">
+            <Link to={primaryHref} className="fl-btn-primary fl-hero-cta-pill">
               {primaryCtaLabel}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link to={secondaryHref} className="fl-btn-secondary">
+            <Link to={secondaryHref} className="fl-btn-secondary fl-hero-cta-glass">
               {secondaryCtaLabel}
             </Link>
           </div>
         </div>
 
-        {/* Smooth GPU crossfade & subtle depth stack across all 5 unique photographs */}
-        <div className="fl-hero-stage-media">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isCurrent = idx === activeIndex;
-            const isImmediateNext = idx === (activeIndex + 1) % slideCount;
-            return (
-              <div
-                key={slide.key}
-                aria-hidden={isCurrent ? undefined : 'true'}
-                className={
-                  isCurrent
-                    ? 'fl-hero-slide-layer fl-hero-slide-layer--active'
-                    : 'fl-hero-slide-layer'
-                }
-              >
-                <img
-                  src={slide.photo.src}
-                  alt={isCurrent ? t(`common:home.carousel.slides.${slide.key}.photoAlt`) : ''}
-                  width={slide.photo.width}
-                  height={slide.photo.height}
-                  sizes="(max-width: 1024px) 100vw, 54vw"
-                  loading={idx === 0 || isCurrent || isImmediateNext ? 'eager' : 'lazy'}
-                  fetchPriority={idx === 0 ? 'high' : 'auto'}
-                  decoding="async"
-                  className={slide.imageClassName ?? 'fl-editorial-img'}
-                />
-              </div>
-            );
-          })}
+        {/* Smooth GPU crossfade & restrained optical perspective keeping every photograph unobstructed */}
+        <div
+          ref={stageWrapRef}
+          className="fl-hero-stage-wrap"
+          onMouseMove={handleStageMouseMove}
+          onMouseLeave={handleStageMouseLeave}
+        >
+          <div className="fl-hero-stage-media">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isCurrent = idx === activeIndex;
+              const isImmediateNext = idx === (activeIndex + 1) % slideCount;
+              return (
+                <div
+                  key={slide.key}
+                  aria-hidden={isCurrent ? undefined : 'true'}
+                  className={
+                    isCurrent
+                      ? 'fl-hero-slide-layer fl-hero-slide-layer--active'
+                      : 'fl-hero-slide-layer'
+                  }
+                >
+                  <img
+                    src={slide.photo.src}
+                    alt={isCurrent ? t(`common:home.carousel.slides.${slide.key}.photoAlt`) : ''}
+                    width={slide.photo.width}
+                    height={slide.photo.height}
+                    sizes="(max-width: 1024px) 100vw, 54vw"
+                    loading={idx === 0 || isCurrent || isImmediateNext ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    className={slide.imageClassName ?? 'fl-editorial-img'}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 

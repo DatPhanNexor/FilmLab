@@ -2,6 +2,7 @@
   "eyebrow": "FILMLAB AI STUDIO",
   "title": "Trợ lý Nhiếp ảnh Phim & Công cụ AI",
   "subtitle": "5 mô-đun AI hỗ trợ người chơi phim với nguồn trích dẫn minh bạch, ràng buộc kỹ thuật phòng tối nghiêm ngặt và tôn trọng quyền riêng tư.",
+  "editorialPhotoAlt": "Máy ảnh phim SLR và thiết bị phòng tối tại không gian FilmLab AI Studio",
   "tabs": {
     "assistant": "Trợ lý Nhiếp ảnh (RAG)",
     "recommender": "Gợi ý Film Lab",
@@ -79,11 +80,15 @@
     "entityTypes": {
       "FILM_STOCK": "Dòng phim",
       "PROCESSING_METHOD": "Quy trình tráng",
-      "FILM_FORMAT": "Khổ phim"
+      "FILM_FORMAT": "Khổ phim",
+      "DEVELOPER": "Thuốc hiện",
+      "SCANNER": "Máy scan"
     },
     "relationTypes": {
       "PROCESSED_BY": "Tráng bằng",
-      "AVAILABLE_IN": "Có khổ phim"
+      "AVAILABLE_IN": "Có khổ phim",
+      "DEVELOPED_WITH": "Hiện bằng",
+      "SCANNED_BY": "Scan bằng"
     },
     "selectNodeHint": "Chọn một nút trên đồ thị hoặc trong bảng để xem chi tiết các kết nối tương thích."
   },

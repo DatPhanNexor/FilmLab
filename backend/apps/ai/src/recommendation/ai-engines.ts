@@ -1,3 +1,7 @@
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import * as path from 'node:path';
+
 export interface CandidateLab {
   labId: string;
   name: string;
@@ -157,16 +161,51 @@ export class PhotographyKnowledgeGraph {
 
 /**
  * Module 5: Computer Vision Scan Quality Assessment
- * Strictly separates HEURISTIC image processing metrics from ONNX Deep Learning inference.
- * Never claims heuristic luminance/contrast/sharpness checks are Deep Learning.
+ * Combines classical luminance/contrast/sharpness heuristics with optional `sharp` + `onnxruntime-node`
+ * inference hooks. Strictly separates heuristics from ONNX Deep Learning and reports honest fallback state
+ * whenever `.onnx` weights or native runtimes are not mounted.
  */
 export interface ScanQualityInput {
   assetId: string;
   aiConsent: boolean;
   sampleLuminanceValues: number[]; // 0..255 sampled pixels
+  imageBufferBase64?: string;
+}
+
+interface OptionalSharpInstance {
+  greyscale(): { raw(): { toBuffer(opts: { resolveWithObject: true }): Promise<{ data: Uint8Array; info: { width: number; height: number } }> } };
+  resize(w: number, h: number): OptionalSharpInstance;
+}
+
+type OptionalSharpFactory = (input: Buffer) => OptionalSharpInstance;
+
+interface OptionalOnnxSession {
+  inputNames: string[];
+  outputNames: string[];
+  run(feeds: Record<string, unknown>): Promise<Record<string, { data: Float32Array | number[] }>>;
+}
+
+interface OptionalOnnxRuntime {
+  Tensor: new (type: string, data: Float32Array, dims: number[]) => unknown;
+  InferenceSession: { create(path: string): Promise<OptionalOnnxSession> };
+}
+
+const optionalRequire = createRequire(__filename);
+
+function loadOptionalPackage<T>(pkgName: 'sharp' | 'onnxruntime-node'): T | null {
+  try {
+    return optionalRequire(pkgName) as T;
+  } catch {
+    return null;
+  }
 }
 
 export class ScanQualityAnalyzer {
+  private readonly onnxModelPath = path.resolve(
+    process.cwd(),
+    process.env.SCAN_QUALITY_ONNX_PATH || 'research/ai/models/scan-quality.onnx',
+  );
+
   assess(input: ScanQualityInput) {
     if (!input.aiConsent) {
       return {
@@ -190,6 +229,8 @@ export class ScanQualityAnalyzer {
     const exposureAssessment =
       mean < 45 ? 'UNDEREXPOSED' : mean > 215 ? 'OVEREXPOSED' : 'BALANCED';
 
+    const weightsFound = existsSync(this.onnxModelPath);
+
     return {
       allowed: true,
       assetId: input.assetId,
@@ -202,9 +243,78 @@ export class ScanQualityAnalyzer {
       },
       onnxModelInference: {
         status: 'NOT_EVALUATED',
+        runtimeAvailable: Boolean(loadOptionalPackage<OptionalOnnxRuntime>('onnxruntime-node')),
+        weightsFound,
+        fallbackUsed: true,
         detail:
           'No trained ONNX defect/dust-scratch weights loaded in this environment. Heuristic metrics above are classical signal processing, NOT deep learning.',
       },
+    };
+  }
+
+  async assessWithOptionalRuntime(input: ScanQualityInput) {
+    const base = this.assess(input);
+    if (!base.allowed) return base;
+
+    const sharpMod = loadOptionalPackage<OptionalSharpFactory>('sharp');
+    const ortMod = loadOptionalPackage<OptionalOnnxRuntime>('onnxruntime-node');
+    const weightsFound = existsSync(this.onnxModelPath);
+
+    let luminanceInput = input.sampleLuminanceValues;
+    let sharpStatsUsed = false;
+
+    if (sharpMod && input.imageBufferBase64) {
+      try {
+        const imgBuf = Buffer.from(input.imageBufferBase64, 'base64');
+        const { data } = await sharpMod(imgBuf).resize(64, 64).greyscale().raw().toBuffer({ resolveWithObject: true });
+        if (data.length > 0) {
+          luminanceInput = Array.from(data);
+          sharpStatsUsed = true;
+        }
+      } catch {
+        sharpStatsUsed = false;
+      }
+    }
+
+    if (ortMod && weightsFound) {
+      try {
+        const session = await ortMod.InferenceSession.create(this.onnxModelPath);
+        const inputName = session.inputNames[0];
+        const floatTensor = Float32Array.from(luminanceInput.map((v) => v / 255));
+        const tensor = new ortMod.Tensor('float32', floatTensor, [1, floatTensor.length]);
+        const outputs = await session.run({ [inputName]: tensor });
+        const firstOut = outputs[session.outputNames[0]];
+        const score = firstOut?.data?.[0] !== undefined ? Number(firstOut.data[0]) : null;
+        return {
+          ...base,
+          methodology: sharpStatsUsed ? 'SHARP_HEURISTIC_PLUS_ONNX' : 'HEURISTIC_PLUS_ONNX',
+          onnxModelInference: {
+            status: 'EXECUTED',
+            runtimeAvailable: true,
+            weightsFound: true,
+            fallbackUsed: false,
+            defectScore: score,
+            detail: 'Executed local ONNX Runtime inference session against mounted scan-quality weights.',
+          },
+        };
+      } catch (err) {
+        return {
+          ...base,
+          onnxModelInference: {
+            status: 'NOT_EVALUATED',
+            runtimeAvailable: true,
+            weightsFound: true,
+            fallbackUsed: true,
+            detail: `ONNX inference skipped cleanly (${err instanceof Error ? err.message : 'runtime error'}); fell back to classical heuristics.`,
+          },
+        };
+      }
+    }
+
+    return {
+      ...base,
+      sharpAvailable: Boolean(sharpMod),
+      sharpStatsUsed,
     };
   }
 }

@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-02T04:14:36.528Z",
-  "authMode": "DEV_TOKEN",
+  "timestamp": "2026-12-11T07:34:03.870Z",
+  "authMode": "DEV_TOKEN_BLOCKED_HTTP_403",
   "datasetLabel": "SYNTHETIC_TECHNICAL_FIXTURE",
   "realWorldResearchBenchmarkStatus": "NOT_EVALUATED",
   "onnxDeepLearningStatus": "NOT_EVALUATED",
@@ -13,6 +13,8 @@
       ],
       "excludedIncompatibleCount": 2,
       "precisionAt1": 1,
+      "recallAt3": 1,
+      "f1At3": 0.5,
       "hitRateAt3": 1,
       "ndcgAt3": 1,
       "mrr": 1
@@ -24,6 +26,8 @@
       ],
       "excludedIncompatibleCount": 2,
       "precisionAt1": 1,
+      "recallAt3": 1,
+      "f1At3": 0.5,
       "hitRateAt3": 1,
       "ndcgAt3": 1,
       "mrr": 1
@@ -35,6 +39,8 @@
       ],
       "excludedIncompatibleCount": 2,
       "precisionAt1": 1,
+      "recallAt3": 1,
+      "f1At3": 0.5,
       "hitRateAt3": 1,
       "ndcgAt3": 1,
       "mrr": 1
@@ -46,6 +52,8 @@
       ],
       "excludedIncompatibleCount": 2,
       "precisionAt1": 1,
+      "recallAt3": 1,
+      "f1At3": 0.5,
       "hitRateAt3": 1,
       "ndcgAt3": 1,
       "mrr": 1
@@ -61,81 +69,15 @@
     "hp5ProcessedByBw": true
   },
   "semanticSearchFixtureMetrics": {
-    "status": "EXECUTED",
-    "sampleSize": 4,
-    "meanPrecisionAt1": 1,
-    "meanRecallAt3": 1,
-    "meanHitRateAt3": 1,
-    "meanNdcgAt3": 1,
-    "mrr": 1,
-    "details": [
-      {
-        "query": "C-41 temperature Kodak Portra 400",
-        "retrievedTop3": [
-          "kb-c41-guide",
-          "kb-bw-push-guide",
-          "2ac30b08-eda0-4750-af8b-99a266911bd8"
-        ],
-        "precisionAt1": 1,
-        "recallAt3": 1,
-        "hitRateAt3": 1,
-        "ndcgAt3": 1,
-        "mrr": 1
-      },
-      {
-        "query": "Ilford HP5 Plus 400 push ISO 1600 Microphen",
-        "retrievedTop3": [
-          "kb-bw-push-guide",
-          "kb-c41-guide",
-          "2ac30b08-eda0-4750-af8b-99a266911bd8"
-        ],
-        "precisionAt1": 1,
-        "recallAt3": 1,
-        "hitRateAt3": 1,
-        "ndcgAt3": 1,
-        "mrr": 1
-      },
-      {
-        "query": "chromogenic color negative 38.0C",
-        "retrievedTop3": [
-          "kb-c41-guide",
-          "2ac30b08-eda0-4750-af8b-99a266911bd8",
-          "kb-bw-push-guide"
-        ],
-        "precisionAt1": 1,
-        "recallAt3": 1,
-        "hitRateAt3": 1,
-        "ndcgAt3": 1,
-        "mrr": 1
-      },
-      {
-        "query": "black and white shadow contrast XTOL D-76",
-        "retrievedTop3": [
-          "kb-bw-push-guide",
-          "kb-c41-guide",
-          "2ac30b08-eda0-4750-af8b-99a266911bd8"
-        ],
-        "precisionAt1": 1,
-        "recallAt3": 1,
-        "hitRateAt3": 1,
-        "ndcgAt3": 1,
-        "mrr": 1
-      }
-    ]
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
   },
   "ragSafetyAndGrounding": {
-    "status": "EXECUTED",
-    "groundedQuestionStatus": 201,
-    "groundedCitationsCount": 3,
-    "providerMode": "gemini",
-    "promptInjectionStatus": 201,
-    "promptInjectionBlocked": true
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
   },
   "cvScanQualityGate": {
-    "status": "EXECUTED",
-    "consentFalseHttpStatus": 403,
-    "consentTrueHttpStatus": 201,
-    "methodology": "HEURISTIC_IMAGE_PROCESSING",
-    "onnxModelStatus": "NOT_EVALUATED"
+    "status": "BLOCKED_AUTH_REQUIRED",
+    "detail": "Provide EVAL_BEARER_TOKEN (DEV_TOKEN_BLOCKED_HTTP_403)"
   }
 }

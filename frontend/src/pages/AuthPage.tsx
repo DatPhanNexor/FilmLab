@@ -147,12 +147,30 @@ export function AuthPage() {
         onSubmit={handleSubmit}
       >
         {authError && (
-          <div role="alert" style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--fl-danger)', color: 'var(--fl-danger)' }}>
+          <div
+            role="alert"
+            style={{
+              padding: '0.75rem',
+              borderRadius: '8px',
+              border: '1px solid var(--fl-status-danger)',
+              backgroundColor: 'var(--fl-status-danger-bg)',
+              color: 'var(--fl-status-danger)',
+            }}
+          >
             {authError}
           </div>
         )}
         {infoNotice && (
-          <div role="status" style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--fl-success)', color: 'var(--fl-success)' }}>
+          <div
+            role="status"
+            style={{
+              padding: '0.75rem',
+              borderRadius: '8px',
+              border: '1px solid var(--fl-status-success)',
+              backgroundColor: 'var(--fl-status-success-bg)',
+              color: 'var(--fl-status-success)',
+            }}
+          >
             {infoNotice}
           </div>
         )}
@@ -163,7 +181,9 @@ export function AuthPage() {
             </label>
             <input
               id="auth-fullname"
+              name="fullName"
               type="text"
+              autoComplete="name"
               className="fl-input"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -176,7 +196,9 @@ export function AuthPage() {
           </label>
           <input
             id="auth-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             className="fl-input"
             value={email}
@@ -189,7 +211,9 @@ export function AuthPage() {
           </label>
           <input
             id="auth-password"
+            name="password"
             type="password"
+            autoComplete={isRegisterMode ? 'new-password' : 'current-password'}
             required
             minLength={6}
             className="fl-input"

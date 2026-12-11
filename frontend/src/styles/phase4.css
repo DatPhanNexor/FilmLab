@@ -1,0 +1,252 @@
+/* ---------- Phase 4: Enterprise Operational Workspaces (Lab, Expert, Delivery, Admin) ---------- */
+
+.fl-dash-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.fl-dash-hero {
+  padding: clamp(1.2rem, 2.2vw, 1.6rem) clamp(1.35rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+}
+
+.fl-dash-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.fl-dash-kpi {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-left: 3px solid var(--fl-border-strong);
+  transition: transform var(--fl-duration-normal) var(--fl-ease-optical),
+    box-shadow var(--fl-duration-normal) var(--fl-ease-optical);
+}
+
+.fl-dash-kpi--primary {
+  border-left-color: var(--fl-brand-primary);
+}
+
+.fl-dash-kpi--success {
+  border-left-color: var(--fl-status-success);
+}
+
+.fl-dash-kpi--warning {
+  border-left-color: var(--fl-accent-film-amber);
+}
+
+.fl-dash-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fl-text-muted);
+}
+
+.fl-dash-kpi-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--fl-brand-primary);
+}
+
+.fl-dash-kpi--success .fl-dash-kpi-value {
+  color: var(--fl-status-success);
+}
+
+.fl-dash-kpi--warning .fl-dash-kpi-value {
+  color: var(--fl-accent-film-amber);
+}
+
+.fl-dash-kpi-note {
+  font-size: 0.75rem;
+  color: var(--fl-text-secondary);
+}
+
+.fl-dash-panel {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.fl-dash-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.fl-table-surface {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.fl-dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-dash-table thead tr {
+  background-color: var(--fl-bg-porcelain);
+  border-bottom: 1px solid var(--fl-border-hairline);
+}
+
+.fl-dash-table th {
+  text-align: left;
+  padding: 0.78rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fl-text-secondary);
+  white-space: nowrap;
+}
+
+.fl-dash-table td {
+  padding: 0.82rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--fl-border-hairline);
+}
+
+.fl-dash-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fl-dash-table tbody tr {
+  transition: background-color var(--fl-duration-fast) var(--fl-ease-optical);
+}
+
+.fl-dash-table tbody tr:hover {
+  background-color: var(--fl-bg-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-dash-kpi,
+  .fl-dash-table tbody tr {
+    transition: none;
+  }
+}
+
+.fl-dash-table .fl-cell-right {
+  text-align: right;
+}
+
+.fl-dash-mono {
+  font-family: var(--fl-font-mono);
+  font-size: 0.8rem;
+}
+
+.fl-dash-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.fl-dash-op-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fl-dash-moderation-row {
+  padding: 1rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.fl-dash-stage-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+}
+
+.fl-dash-stage-pip {
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--fl-border-hairline);
+}
+
+.fl-dash-stage-pip--done {
+  background-color: var(--fl-status-success);
+}
+
+.fl-dash-stage-pip--active {
+  background-color: var(--fl-brand-primary);
+}
+
+.fl-btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--fl-radius-pill);
+  background-color: transparent;
+  color: var(--fl-status-danger);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: 1px solid var(--fl-status-danger);
+  cursor: pointer;
+  transition: background-color var(--fl-duration-fast) var(--fl-ease-standard);
+}
+
+.fl-btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--fl-status-danger-bg);
+}
+
+.fl-btn-danger-outline:focus-visible {
+  outline: 2px solid var(--fl-status-danger);
+  outline-offset: 2px;
+}
+
+.fl-btn-danger-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fl-dash-chart-summary {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--fl-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .fl-dash-hero {
+    padding: 1.05rem;
+  }
+  .fl-dash-panel {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .fl-container {
+    padding: 0 0.6rem;
+  }
+  .fl-header-controls {
+    gap: 0.25rem;
+  }
+  .fl-header-controls [role='group'] button {
+    padding-left: 0.35rem !important;
+    padding-right: 0.35rem !important;
+    width: auto !important;
+    min-width: 22px;
+  }
+}

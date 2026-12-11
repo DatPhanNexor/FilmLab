@@ -1,6 +1,24 @@
-# PROJECT STATUS — FILMLAB ENTERPRISE AI PLATFORM (v2.1.0 — Ocean Blue Design, Real PMTiles Map, Apache Kafka KRaft & Hardened Release)
+# PROJECT STATUS — FILMLAB ENTERPRISE AI PLATFORM (v2.2.0 — Final Engineering Hardening & Capstone Acceptance)
 
-**Last Updated:** 2026-12-02 (Final UI/Map Polish, Safe Repo Cleanup & Multi-Stack Regression Closure)
+**Last Updated:** 2026-12-11 (Final Hardening, Contract Closure & Traceability Audit — Verdict: **`CONDITIONALLY CAPSTONE READY`**)
+
+> [!IMPORTANT]
+> **Capstone Acceptance Summary (2026-12-11):**
+> - **Post-Edit Verification (`0` failures across edited stacks):** Backend (`tsc --noEmit`, `eslint --max-warnings=0`, `14/14` `nest build`, **`10/10` Jest suites / `46/46` tests PASS** including `acceptance-hardening.spec.ts`), Frontend (`tsc --noEmit`, `eslint src tests`, `vite build` `1.10s`, **`13/13` Vitest suites / `82/82` tests PASS**), Mobile (`flutter analyze` `0`, **`4/4` `flutter test` PASS**), Root gates (`audit-image-assets.mjs` `26/26` / `minPairwiseHammingDistance=17`, `validate-skills.ps1` `63/63`, `audit-agent-structure.ps1` `0`, `4` Docker Compose config checks `0`, `git diff --check` `0`).
+> - **Security, Contract & Hygiene Fixes:** Added `roleCache` invalidation on role/lab/staff mutations in API Gateway; fixed `4` Mobile <-> Backend DTO contract mismatches (`createReview`, `assessScanQuality` `heuristicMetrics`, `PICKUP` booking enum, `MINT/NEW/GOOD/FAIR` marketplace conditions); kept strictly `9` standard root files and relocated `ASSET_LICENSES.md` -> `docs/ASSET_LICENSES.md`.
+> - **Strict RTM Coverage:** `17/25` **PASS** (`68.0%`), `8/25` **PARTIAL** (`32.0%` external cloud/device/ONNX/real-benchmark/container-rebuild boundaries), `0` **FAIL**, `0` **MISSING** (`100.0%` implemented & locally gated). **Note:** Running Docker containers (`17/17` healthy during pre-edit baseline) require a container rebuild to serve latest local source edits. Full details: [`FINAL_ENGINEERING_REPORT.md`](FINAL_ENGINEERING_REPORT.md) & [`REQUIREMENTS_TRACEABILITY_MATRIX.md`](REQUIREMENTS_TRACEABILITY_MATRIX.md).
+
+> [!NOTE]
+> **Phase 0–5 Frontend UI/UX Baseline Summary (`v2.2.0`):**
+> - **Quality Gates:** `tsc --noEmit` (`0`), `eslint src tests` (`0`), `vitest run` (`13/13` suites, `80/80` tests), `vite build` (`0`), `npm audit --omit=dev` (`0` prod vulnerabilities; `3` upstream dev-only advisories).
+> - **Runtime & Containers:** `17/17` Docker Compose services healthy; Chrome verified `/` and `320px` `/community` on rebuilt `http://localhost:5173` (`0` console errors, `0` broken images, `0` overflowers; `charts-*` isolated; `three-vendor-*` desktop-only on `/`).
+> - **GPU & Protected Scope:** `RTX3050_RENDERER_STATUS=NOT_ACTIVE` (Chrome binds Intel Iris Xe until Windows Graphics Preference assigns `chrome.exe` to RTX 3050); `PROTECTED_TOUCH_COUNT=0` across `1,151` SHA-256 protected hashes (`backend/`, `mobile/`, `infrastructure/`, `research/`, `scripts/`, `testing/`, `.github/`, `docker-compose.yml`, `colors.css`, `domain.ts`, `api/`, `auth/`).
+> - **Status Flags:** `UI_IMPLEMENTATION_COMPLETE=TRUE`, `AUTHENTICATED_E2E_COMPLETE=FALSE` (live credentials `NOT_RUN`), `PRODUCTION_READY=CONDITIONAL_READY`. Full report: [`FILMLAB_UI_UX_FINAL_REPORT.md`](FILMLAB_UI_UX_FINAL_REPORT.md).
+> - **Repository & Agent Consolidation (2026-12-09, `v2.2.0` unchanged):** Standardized root governance (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` -> `.github/`), design/project docs (`DESIGN.md` -> `docs/03-system-design/DESIGN.md`; `CHANGELOG.md`, `FILMLAB_UI_UX_FINAL_REPORT.md` -> `docs/06-project-management/`), clean VS Code Explorer exclusions (`.vscode/settings.json`), canonical `.agent/` workspace (`rules/`, `skills/`, `workflows/`, `agents/`, `evals/`, `scripts/`, `docs/`), and verified Ponytail Full + Karpathy activation (`.agent/rules/08-code-simplicity.md`) with `PROTECTED_TOUCH_COUNT=0`. See [`.agent/docs/migration-report.md`](../../.agent/docs/migration-report.md).
+
+---
+
+### Previous Engineering Baseline (`v2.1.0` — 2026-12-02)
 **Workspace:** `D:\Project\FilmLab`
 **Docker Compose Project:** **`film-lab`** (`13/13` Business Services, `14/14` App Processes, **`17/17` Containers `HEALTHY`**, `1,540.3 MiB` / `1.50 GiB` live RAM)
 
@@ -25,7 +43,7 @@
 - [FINAL_ENGINEERING_REPORT.md](FINAL_ENGINEERING_REPORT.md) *(Master Engineering Summary)*
 - [RELEASE_READINESS_REPORT.md](../09-testing/RELEASE_READINESS_REPORT.md) *(Truthful Release Readiness Classification & Honest Boundaries)*
 - [KAFKA_MIGRATION_REPORT.md](../02-architecture/KAFKA_MIGRATION_REPORT.md) · [KAFKA_FAILURE_RECOVERY_REPORT.md](../02-architecture/KAFKA_FAILURE_RECOVERY_REPORT.md) · [EVENT_CATALOG.md](../02-architecture/EVENT_CATALOG.md) · [asyncapi-filmlab.yaml](../02-architecture/asyncapi-filmlab.yaml)
-- [UI_UX_DESIGN_SYSTEM.md](../03-system-design/UI_UX_DESIGN_SYSTEM.md) · [ASSET_LICENSES.md](../../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json)
+- [UI_UX_DESIGN_SYSTEM.md](../03-system-design/UI_UX_DESIGN_SYSTEM.md) · [ASSET_LICENSES.md](../ASSET_LICENSES.md) · [IMAGE_PROVENANCE.json](../../frontend/src/assets/images/IMAGE_PROVENANCE.json)
 - [FULL_BUSINESS_FLOW_TEST_REPORT.md](../09-testing/FULL_BUSINESS_FLOW_TEST_REPORT.md) · [PERFORMANCE_COMPARISON_REPORT.md](../09-testing/PERFORMANCE_COMPARISON_REPORT.md) · [BROWSER_TEST_REPORT.md](../09-testing/BROWSER_TEST_REPORT.md)
 - [AI_VALIDATION_REPORT.md](../10-ai-research/AI_VALIDATION_REPORT.md) · [SECURITY_VALIDATION_REPORT.md](../08-security/SECURITY_VALIDATION_REPORT.md) · [SECURITY_TEST_REPORT.md](../08-security/SECURITY_TEST_REPORT.md)
 - [PROJECT_TREE.txt](PROJECT_TREE.txt)

@@ -241,6 +241,7 @@ export class CommunityService implements OnModuleDestroy {
         eventType: DOMAIN_EVENTS.COMMUNITY_KNOWLEDGE_PUBLISHED,
         producer: 'community-service',
         aggregateId: article.id,
+        partitionKey: article.id,
         payload: {
           sourceId: article.id, title: article.title, category: article.category,
           content: article.content, tags: article.tags,
@@ -254,6 +255,10 @@ export class CommunityService implements OnModuleDestroy {
     if (!this.pool) return 'memory';
     try { await this.pool.query('SELECT 1'); return 'up'; } catch { return 'down'; }
   }
+
+  async messagingHealth(): Promise<'up' | 'down' | 'memory'> {
+    return this.eventBus.healthCheck();
+  }
 }
 
 @ApiTags('Community & Knowledge')
@@ -262,10 +267,16 @@ export class CommunityController {
   constructor(private readonly communityService: CommunityService) {}
 
   @Public() @Get('health') async health() {
-    return buildHealthPayload('community', { database: { status: await this.communityService.dbHealth() } });
+    return buildHealthPayload('community', {
+      database: { status: await this.communityService.dbHealth() },
+      messaging: { status: await this.communityService.messagingHealth() },
+    });
   }
   @Public() @Get('ready') async ready() {
-    return buildHealthPayload('community', { database: { status: await this.communityService.dbHealth() } });
+    return buildHealthPayload('community', {
+      database: { status: await this.communityService.dbHealth() },
+      messaging: { status: await this.communityService.messagingHealth() },
+    });
   }
 
   @Public() @Get('api/v1/community/articles')

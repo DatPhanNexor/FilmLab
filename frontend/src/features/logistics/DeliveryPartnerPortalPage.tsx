@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Truck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, RefreshCw, Truck } from 'lucide-react';
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { DashboardHeroHeader, SpatialMetricCard } from '../../components/spatial/DashboardPrimitives';
 import { formatDateTime } from '../../utils/format';
 import type { ShipmentRecord, ShipmentStatus } from '../../types/domain';
 
@@ -34,25 +36,40 @@ export function DeliveryPartnerPortalPage() {
   const { t, i18n } = useTranslation(['workspace', 'errors', 'common']);
   const { hasRole } = useAuth();
   const [shipments, setShipments] = useState<ShipmentRecord[]>(IS_DEMO_MODE ? DEMO_SHIPMENTS : []);
+  const [loading, setLoading] = useState(!IS_DEMO_MODE);
+  const [filterMode, setFilterMode] = useState<'ALL' | 'ACTIVE' | 'COMPLETED'>('ALL');
+  const [notice, setNotice] = useState<string | null>(null);
 
   const loadShipments = useCallback(async () => {
-    if (IS_DEMO_MODE) return;
-    const list = await apiRequest<ShipmentRecord[]>('/logistics/shipments').catch(() => []);
-    setShipments(Array.isArray(list) ? list : []);
+    if (IS_DEMO_MODE) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    try {
+      const list = await apiRequest<ShipmentRecord[]>('/logistics/shipments');
+      setShipments(Array.isArray(list) ? list : []);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Error');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
     if (hasRole('DELIVERY_PARTNER', 'ADMIN')) {
       loadShipments();
+    } else {
+      setLoading(false);
     }
   }, [hasRole, loadShipments]);
 
   if (!hasRole('DELIVERY_PARTNER', 'ADMIN')) {
     return (
-      <div className="fl-card" style={{ padding: '2rem' }}>
-        <h2 style={{ marginTop: 0 }}>{t('errors:permissionDeniedTitle')}</h2>
-        <p style={{ color: 'var(--fl-text-secondary)' }}>{t('errors:permissionDeniedBody')}</p>
-      </div>
+      <SpatialCard variant="porcelain" className="fl-dash-panel" role="alert">
+        <h2 style={{ margin: 0 }}>{t('errors:permissionDeniedTitle')}</h2>
+        <p style={{ margin: 0, color: 'var(--fl-text-secondary)' }}>{t('errors:permissionDeniedBody')}</p>
+      </SpatialCard>
     );
   }
 
@@ -60,53 +77,128 @@ export function DeliveryPartnerPortalPage() {
     const idx = SHIPMENT_FLOW.indexOf(shipment.status as ShipmentStatus);
     if (idx < 0 || idx >= SHIPMENT_FLOW.length - 1) return;
     const nextStatus = SHIPMENT_FLOW[idx + 1];
+    setNotice(null);
     if (IS_DEMO_MODE) {
       setShipments((prev) => prev.map((s) => (s.id === shipment.id ? { ...s, status: nextStatus } : s)));
       return;
     }
-    await apiRequest(`/logistics/shipments/${shipment.id}/status`, {
-      method: 'PATCH',
-      body: { status: nextStatus },
-    });
-    await loadShipments();
+    try {
+      await apiRequest(`/logistics/shipments/${shipment.id}/status`, {
+        method: 'PATCH',
+        body: { status: nextStatus },
+      });
+      await loadShipments();
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Error');
+    }
   };
 
+  const activeCount = shipments.filter((s) => s.status !== 'COMPLETED').length;
+  const completedCount = shipments.filter((s) => s.status === 'COMPLETED').length;
+  const visibleShipments = shipments.filter((s) => {
+    if (filterMode === 'ACTIVE') return s.status !== 'COMPLETED';
+    if (filterMode === 'COMPLETED') return s.status === 'COMPLETED';
+    return true;
+  });
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div>
-        <span className="fl-eyebrow">{t('workspace:deliveryPortal.eyebrow')}</span>
-        <h1 style={{ margin: '0.4rem 0 0', fontSize: '1.8rem' }}>{t('workspace:deliveryPortal.title')}</h1>
-        <p style={{ margin: '0.4rem 0 0', color: 'var(--fl-text-secondary)', maxWidth: '720px' }}>
-          {t('workspace:deliveryPortal.subtitle')}
-        </p>
+    <div className="fl-dash-stack">
+      <DashboardHeroHeader
+        eyebrow={t('workspace:deliveryPortal.eyebrow')}
+        title={t('workspace:deliveryPortal.title')}
+        subtitle={t('workspace:deliveryPortal.subtitle')}
+        badges={
+          <>
+            <StatusBadge tone="warning">{t('common:sandboxBadge')}</StatusBadge>
+            <StatusBadge tone="info">{t('workspace:delivery.trackingCode')}: {shipments.length}</StatusBadge>
+          </>
+        }
+      />
+
+      <div className="fl-sandbox-banner">
+        <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+        <span>{t('workspace:delivery.sandboxNotice')}</span>
       </div>
 
-      {shipments.length === 0 ? (
-        <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>
-          {t('workspace:deliveryPortal.empty')}
+      <div className="fl-metric-grid">
+        <SpatialMetricCard label={t('workspace:delivery.trackingCode')} value={shipments.length} tone="primary" />
+        <SpatialMetricCard label={t('workspace:delivery.statuses.PICKED_UP')} value={activeCount} tone="warning" />
+        <SpatialMetricCard label={t('workspace:deliveryPortal.completedLabel')} value={completedCount} tone="success" />
+      </div>
+
+      <SpatialCard variant="porcelain" style={{ padding: '0.85rem 1.05rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+          <button type="button" className="fl-pill-filter" aria-pressed={filterMode === 'ALL'} onClick={() => setFilterMode('ALL')}>
+            {t('common:actions')} ({shipments.length})
+          </button>
+          <button type="button" className="fl-pill-filter" aria-pressed={filterMode === 'ACTIVE'} onClick={() => setFilterMode('ACTIVE')}>
+            {t('workspace:delivery.statuses.ASSIGNED')} ({activeCount})
+          </button>
+          <button type="button" className="fl-pill-filter" aria-pressed={filterMode === 'COMPLETED'} onClick={() => setFilterMode('COMPLETED')}>
+            {t('workspace:delivery.statuses.COMPLETED')} ({completedCount})
+          </button>
         </div>
+        {!IS_DEMO_MODE && (
+          <button type="button" className="fl-btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }} onClick={loadShipments}>
+            <RefreshCw size={14} /> {t('common:refresh')}
+          </button>
+        )}
+      </SpatialCard>
+
+      {notice && (
+        <SpatialCard variant="porcelain" role="alert" style={{ padding: '0.85rem 1.05rem', color: 'var(--fl-status-danger)', fontWeight: 600 }}>
+          {notice}
+        </SpatialCard>
+      )}
+
+      {loading ? (
+        <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>
+          {t('common:loading')}
+        </SpatialCard>
+      ) : visibleShipments.length === 0 ? (
+        <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>
+          {t('workspace:deliveryPortal.empty')}
+        </SpatialCard>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '1rem' }}>
-          {shipments.map((s) => {
+        <div className="fl-dash-card-grid">
+          {visibleShipments.map((s) => {
             const idx = SHIPMENT_FLOW.indexOf(s.status as ShipmentStatus);
             const nextStatus = idx >= 0 && idx < SHIPMENT_FLOW.length - 1 ? SHIPMENT_FLOW[idx + 1] : null;
             return (
-              <article key={s.id} className="fl-surface-canvas" style={{ padding: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+              <SpatialCard as="article" key={s.id} variant="canvas" className="fl-dash-op-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <strong className="fl-dash-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                     <Truck size={15} /> {s.trackingCode}
                   </strong>
                   <StatusBadge tone={s.status === 'COMPLETED' ? 'success' : 'info'}>
                     {t(`workspace:delivery.statuses.${s.status}`, { defaultValue: s.status })}
                   </StatusBadge>
                 </div>
-                <div style={{ fontSize: '0.825rem', color: 'var(--fl-text-secondary)' }}>
-                  <div>{t('workspace:delivery.pickupAddress')}: {s.pickupAddress}</div>
-                  <div>{t('workspace:delivery.deliveryAddress')}: {s.deliveryAddress}</div>
+
+                <div className="fl-dash-stage-track" aria-hidden="true">
+                  {SHIPMENT_FLOW.map((step, stepIdx) => (
+                    <div
+                      key={step}
+                      className={`fl-dash-stage-pip ${
+                        stepIdx < idx || s.status === 'COMPLETED'
+                          ? 'fl-dash-stage-pip--done'
+                          : stepIdx === idx
+                            ? 'fl-dash-stage-pip--active'
+                            : ''
+                      }`}
+                    />
+                  ))}
                 </div>
+
+                <div style={{ fontSize: '0.825rem', color: 'var(--fl-text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                  <div><strong>{t('workspace:delivery.pickupAddress')}:</strong> {s.pickupAddress}</div>
+                  <div><strong>{t('workspace:delivery.deliveryAddress')}:</strong> {s.deliveryAddress}</div>
+                </div>
+
                 <div style={{ fontSize: '0.75rem', color: 'var(--fl-text-muted)' }}>
                   {formatDateTime(s.createdAt, i18n.language)}
                 </div>
+
                 {nextStatus ? (
                   <button type="button" className="fl-btn-primary" style={{ marginTop: 'auto', fontSize: '0.8125rem' }} onClick={() => handleAdvance(s)}>
                     {t('workspace:deliveryPortal.advanceAction', {
@@ -119,7 +211,7 @@ export function DeliveryPartnerPortalPage() {
                     ✓ {t('workspace:deliveryPortal.completedLabel')}
                   </div>
                 )}
-              </article>
+              </SpatialCard>
             );
           })}
         </div>

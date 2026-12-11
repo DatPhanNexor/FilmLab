@@ -37,6 +37,19 @@
     "prevScan": "Ảnh scan trước",
     "nextScan": "Ảnh scan tiếp theo"
   },
-  "viewerTitle": "Chi tiết ảnh phim scan",
-  "viewerPrivateNote": "Tệp gốc được bảo vệ tại kho riêng tư ({{provider}}). Sử dụng liên kết ký tạm thời để tải ảnh gốc đầy đủ độ phân giải."
+  "viewerTitle": "Bàn đèn soi phim & Chi tiết ảnh scan",
+  "viewerPrivateNote": "Tệp gốc được bảo vệ tại kho riêng tư ({{provider}}). Sử dụng liên kết ký tạm thời để tải ảnh gốc đầy đủ độ phân giải.",
+  "lightTable": {
+    "surfaceLabel": "Bàn đèn soi phim chuyên dụng",
+    "zoomOut": "Thu nhỏ",
+    "zoomIn": "Phóng to kính lúp",
+    "zoomReset": "Khôi phục 1x",
+    "zoomLevel": "Độ phóng đại {{zoom}}x",
+    "privateLockedTitle": "Tệp scan gốc được bảo vệ riêng tư",
+    "privateLockedHint": "Nhấn \"Lấy liên kết tải (15 phút)\" để cấp quyền truy cập tạm thời tới tệp gốc độ phân giải đầy đủ.",
+    "frameStripLabel": "Dải phim trong album đang xem",
+    "capturedAt": "Tạo ngày",
+    "shootingDate": "Ngày chụp",
+    "cvNotRequested": "Chưa có dữ liệu phân tích CV (chỉ chạy khi bật AI Consent trong Không gian AI)."
+  }
 }

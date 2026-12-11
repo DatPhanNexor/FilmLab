@@ -12,6 +12,7 @@
     "build:core": "npm run build:gateway && npm run build:profile && npm run build:lab && npm run build:order && npm run build:workflow",
     "build:phase2": "nest build media && nest build payment && nest build logistics && nest build marketplace && nest build community && nest build review && nest build ai && nest build notification && nest build platform-operations",
     "build:all": "npm run build:core && npm run build:phase2",
+    "build": "npm run build:all",
     "start:gateway": "SERVICE_NAME=api-gateway node -r ./register-paths.js dist/apps/api-gateway/apps/api-gateway/src/main.js",
     "start:profile": "SERVICE_NAME=profile node -r ./register-paths.js dist/apps/profile/apps/profile/src/main.js",
     "start:lab": "SERVICE_NAME=lab node -r ./register-paths.js dist/apps/lab/apps/lab/src/main.js",
@@ -22,7 +23,7 @@
     "lint": "eslint . --max-warnings=0",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage",
-    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --testPathPattern=test/e2e"
+    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --testPathPatterns=test/e2e"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

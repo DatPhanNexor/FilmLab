@@ -1,12 +1,16 @@
 # Dependencies
 node_modules/
+**/node_modules/
 .pnp
 .pnp.js
 
 # Build artifacts
 dist/
+**/dist/
 build/
+**/build/
 coverage/
+**/.coverage
 *.tsbuildinfo
 
 # Environment & secrets
@@ -29,6 +33,7 @@ npm-debug.log*
 playwright-report/
 test-results/
 .ci-reports/
+testing/final-audit-summary.txt
 
 # Flutter / Dart / Android
 mobile/.dart_tool/
@@ -56,7 +61,11 @@ infrastructure/maps/data/*.pmtiles
 infrastructure/maps/fonts/
 infrastructure/maps/.tools/
 
-# IDE / OS
+# IDE / OS / Scratch root snapshots
 .idea/
 .DS_Store
 Thumbs.db
+/PROJECT_TREE.txt
+/docs/PROJECT_TREE.txt
+
+PROJECT_TREE.txt

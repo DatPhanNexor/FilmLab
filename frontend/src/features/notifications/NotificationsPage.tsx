@@ -5,6 +5,7 @@ import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { CustomerWorkspaceShell } from '../../components/shared/WorkspaceShell';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
 import { formatDateTime } from '../../utils/format';
 import type { NotificationItem } from '../../types/domain';
 
@@ -25,13 +26,17 @@ export function NotificationsPage() {
   const { user } = useAuth();
   const [items, setItems] = useState<NotificationItem[]>(IS_DEMO_MODE ? DEMO_NOTIFICATIONS : []);
   const [loading, setLoading] = useState(!IS_DEMO_MODE);
+  const [error, setError] = useState<string | null>(null);
 
   const loadNotifications = useCallback(async () => {
     if (!user || IS_DEMO_MODE) return;
     setLoading(true);
+    setError(null);
     try {
       const data = await apiRequest<NotificationItem[]>('/notifications');
       setItems(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error');
     } finally {
       setLoading(false);
     }
@@ -81,16 +86,26 @@ export function NotificationsPage() {
           </div>
         </div>
 
+        {error && (
+          <SpatialCard variant="porcelain" role="alert" style={{ padding: '0.85rem 1.05rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+            <span style={{ color: 'var(--fl-status-danger)', fontSize: '0.875rem' }}>{error}</span>
+            <button type="button" className="fl-btn-secondary" style={{ fontSize: '0.75rem' }} onClick={loadNotifications}>
+              {t('common:refresh')}
+            </button>
+          </SpatialCard>
+        )}
+
         {loading ? (
-          <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('common:loading')}</div>
+          <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>{t('common:loading')}</SpatialCard>
         ) : items.length === 0 ? (
-          <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('workspace:notifications.empty')}</div>
+          <SpatialCard variant="porcelain" className="fl-dash-panel" style={{ color: 'var(--fl-text-secondary)' }}>{t('workspace:notifications.empty')}</SpatialCard>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {items.map((n) => (
-              <article
+              <SpatialCard
+                as="article"
                 key={n.id}
-                className="fl-surface-canvas"
+                variant="canvas"
                 style={{
                   padding: '1rem 1.15rem',
                   display: 'flex',
@@ -120,7 +135,7 @@ export function NotificationsPage() {
                     {t('workspace:notifications.markRead')}
                   </button>
                 )}
-              </article>
+              </SpatialCard>
             ))}
           </div>
         )}

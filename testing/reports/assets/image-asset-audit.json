@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-02T06:51:02.940Z",
+  "timestamp": "2026-12-11T07:43:39.301Z",
   "status": "PASS",
-  "assetCount": 18,
-  "diskAssetCount": 18,
+  "assetCount": 26,
+  "diskAssetCount": 26,
   "liveDhashVerified": true,
   "minPairwiseHammingDistance": 17,
   "closestPair": "HERO-05 <-> LAB-02",
@@ -46,75 +46,193 @@
     ],
     "archiveReels": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 24
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 52
+        "line": 135
       }
     ],
     "serviceDeveloping": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 21
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 37
+        "line": 120
       }
     ],
     "serviceScanning": [
       {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 22
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 42
+        "line": 125
       }
     ],
     "servicePrinting": [
       {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 24
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 47
+        "line": 130
       }
     ],
     "serviceArchiveRolls": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 26
+      },
+      {
         "file": "frontend/src/features/media/DigitalArchivePage.tsx",
-        "line": 305
+        "line": 319
       }
     ],
     "labRolls": [
       {
+        "file": "frontend/src/components/spatial/labPhoto.ts",
+        "line": 4
+      },
+      {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 19
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 220
+        "line": 446
       }
     ],
     "labGoldAgfa": [
       {
+        "file": "frontend/src/components/spatial/labPhoto.ts",
+        "line": 5
+      },
+      {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 22
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 220
+        "line": 446
       }
     ],
     "aiStudioCamera": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 16
+      },
+      {
+        "file": "frontend/src/features/ai/AiWorkspacePage.tsx",
+        "line": 383
+      },
+      {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 19
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 351
+        "line": 563
       }
     ],
     "marketplaceCameras": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 27
+      },
+      {
         "file": "frontend/src/features/marketplace/MarketplacePage.tsx",
-        "line": 279
+        "line": 299
       }
     ],
     "marketplaceFilmRolls": [
       {
+        "file": "frontend/src/components/spatial/EquipmentVisual.tsx",
+        "line": 18
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 375
+        "line": 584
       }
     ],
     "communityEditorial": [
       {
         "file": "frontend/src/features/community/CommunityPage.tsx",
-        "line": 197
+        "line": 24
+      },
+      {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 212
       }
     ],
     "communityWorkshops": [
       {
+        "file": "frontend/src/features/community/CommunityPage.tsx",
+        "line": 16
+      },
+      {
         "file": "frontend/src/pages/HomePage.tsx",
-        "line": 417
+        "line": 623
       }
+    ]
+  },
+  "sharedCategoryUsages": {
+    "archiveReels": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:24",
+      "frontend/src/pages/HomePage.tsx:135"
+    ],
+    "serviceDeveloping": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:21",
+      "frontend/src/pages/HomePage.tsx:120"
+    ],
+    "serviceScanning": [
+      "frontend/src/features/community/CommunityPage.tsx:22",
+      "frontend/src/pages/HomePage.tsx:125"
+    ],
+    "servicePrinting": [
+      "frontend/src/features/community/CommunityPage.tsx:24",
+      "frontend/src/pages/HomePage.tsx:130"
+    ],
+    "serviceArchiveRolls": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:26",
+      "frontend/src/features/media/DigitalArchivePage.tsx:319"
+    ],
+    "labRolls": [
+      "frontend/src/components/spatial/labPhoto.ts:4",
+      "frontend/src/features/community/CommunityPage.tsx:19",
+      "frontend/src/pages/HomePage.tsx:446"
+    ],
+    "labGoldAgfa": [
+      "frontend/src/components/spatial/labPhoto.ts:5",
+      "frontend/src/features/community/CommunityPage.tsx:22",
+      "frontend/src/pages/HomePage.tsx:446"
+    ],
+    "aiStudioCamera": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:16",
+      "frontend/src/features/ai/AiWorkspacePage.tsx:383",
+      "frontend/src/features/community/CommunityPage.tsx:19",
+      "frontend/src/pages/HomePage.tsx:563"
+    ],
+    "marketplaceCameras": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:27",
+      "frontend/src/features/marketplace/MarketplacePage.tsx:299"
+    ],
+    "marketplaceFilmRolls": [
+      "frontend/src/components/spatial/EquipmentVisual.tsx:18",
+      "frontend/src/pages/HomePage.tsx:584"
+    ],
+    "communityEditorial": [
+      "frontend/src/features/community/CommunityPage.tsx:24",
+      "frontend/src/features/community/CommunityPage.tsx:212"
+    ],
+    "communityWorkshops": [
+      "frontend/src/features/community/CommunityPage.tsx:16",
+      "frontend/src/pages/HomePage.tsx:623"
     ]
   },
   "errors": []

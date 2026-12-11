@@ -7,7 +7,7 @@
   --fl-space-6: 1.5rem;
   --fl-space-8: 2rem;
   --fl-space-12: 3rem;
-  --fl-container-max: 1240px;
+  --fl-container-max: min(1440px, 94vw);
 
   --fl-radius-xs: 4px;
   --fl-radius-sm: 6px;

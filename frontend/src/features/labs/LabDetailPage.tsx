@@ -7,6 +7,9 @@ import { useAuth } from '../../auth/AuthContext';
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { formatCurrencyVnd, formatDateTime } from '../../utils/format';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { pickLabCategoryPhoto } from '../../components/spatial/labPhoto';
 import type { LabReview } from '../../types/domain';
 
 export function LabDetailPage() {
@@ -40,6 +43,7 @@ export function LabDetailPage() {
     return <div className="fl-card" style={{ padding: '2rem' }}>{t('common:emptyState')}</div>;
   }
 
+  const categoryPhoto = pickLabCategoryPhoto(lab.id);
   const mapsQuery =
     typeof lab.latitude === 'number' && typeof lab.longitude === 'number'
       ? `${lab.latitude},${lab.longitude}`
@@ -88,6 +92,17 @@ export function LabDetailPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+      <CinematicImage
+        src={categoryPhoto.src}
+        alt={t('common:home.neutralLabPhotoAlt')}
+        width={categoryPhoto.width}
+        height={categoryPhoto.height}
+        aspectRatio="21 / 7"
+        sizes="(max-width: 1200px) 100vw, 1200px"
+        loading="eager"
+        fetchPriority="high"
+        className="fl-lab-hero-banner"
+      />
       <div
         style={{
           display: 'flex',
@@ -134,36 +149,34 @@ export function LabDetailPage() {
       {/* Pricing Table */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('labs:servicesTitle')}</h2>
-        <div className="fl-surface-canvas" style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+        <SpatialCard variant="canvas" style={{ overflowX: 'auto' }}>
+          <table className="fl-compare-table">
             <thead>
-              <tr style={{ backgroundColor: 'var(--fl-bg-porcelain)', borderBottom: '1px solid var(--fl-border-hairline)' }}>
-                <th style={{ textAlign: 'left', padding: '0.8rem 1rem' }}>{t('common:tables.package')}</th>
-                <th style={{ textAlign: 'left', padding: '0.8rem 1rem' }}>{t('labs:filmFormat')}</th>
-                <th style={{ textAlign: 'left', padding: '0.8rem 1rem' }}>{t('labs:processType')}</th>
-                <th style={{ textAlign: 'left', padding: '0.8rem 1rem' }}>{t('labs:scanResolution')}</th>
-                <th style={{ textAlign: 'left', padding: '0.8rem 1rem' }}>{t('labs:turnaround')}</th>
-                <th style={{ textAlign: 'right', padding: '0.8rem 1rem' }}>{t('labs:price')}</th>
+              <tr>
+                <th scope="col">{t('common:tables.package')}</th>
+                <th scope="col">{t('labs:filmFormat')}</th>
+                <th scope="col">{t('labs:processType')}</th>
+                <th scope="col">{t('labs:scanResolution')}</th>
+                <th scope="col">{t('labs:turnaround')}</th>
+                <th scope="col" style={{ textAlign: 'right' }}>{t('labs:price')}</th>
               </tr>
             </thead>
             <tbody>
               {lab.services.map((svc) => (
-                <tr key={svc.id} style={{ borderBottom: '1px solid var(--fl-border-hairline)' }}>
-                  <td style={{ padding: '0.8rem 1rem', fontWeight: 600 }}>{svc.name}</td>
-                  <td style={{ padding: '0.8rem 1rem' }}><StatusBadge tone="info">{svc.filmFormat}</StatusBadge></td>
-                  <td style={{ padding: '0.8rem 1rem' }}>{svc.processType}</td>
-                  <td style={{ padding: '0.8rem 1rem' }}>
-                    {t(`labs:scanResolutions.${svc.scanResolution}`, { defaultValue: svc.scanResolution })}
-                  </td>
-                  <td style={{ padding: '0.8rem 1rem' }}>{svc.turnaroundHours} {t('common:hours')}</td>
-                  <td style={{ padding: '0.8rem 1rem', textAlign: 'right', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>
+                <tr key={svc.id}>
+                  <td style={{ fontWeight: 600 }}>{svc.name}</td>
+                  <td><StatusBadge tone="info">{svc.filmFormat}</StatusBadge></td>
+                  <td>{svc.processType}</td>
+                  <td>{t(`labs:scanResolutions.${svc.scanResolution}`, { defaultValue: svc.scanResolution })}</td>
+                  <td>{svc.turnaroundHours} {t('common:hours')}</td>
+                  <td className="fl-price-amount" style={{ textAlign: 'right', fontWeight: 700 }}>
                     {formatCurrencyVnd(svc.priceVnd, i18n.language)}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </SpatialCard>
       </section>
 
       {/* Lab Reviews */}
@@ -182,6 +195,7 @@ export function LabDetailPage() {
               </label>
               <select
                 id="lab-review-rating"
+                name="rating"
                 className="fl-select"
                 style={{ maxWidth: '140px' }}
                 value={rating}
@@ -193,6 +207,9 @@ export function LabDetailPage() {
               </select>
             </div>
             <textarea
+              id="lab-review-comment"
+              name="comment"
+              aria-label={t('labs:reviews.commentPlaceholder')}
               rows={3}
               className="fl-textarea"
               placeholder={t('labs:reviews.commentPlaceholder')}

@@ -1,23 +1,23 @@
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 'filmlab_theme';
+export const THEME_STORAGE_KEY = 'filmlab-theme-v2';
 
 export const CHART_PALETTE = {
   light: {
-    primary: '#0052CC',
-    cobalt: '#2563EB',
+    primary: '#0369A1',
+    cobalt: '#0284C7',
     sky: '#0EA5E9',
     cyan: '#06B6D4',
-    grid: '#E2E8F0',
-    axisText: '#475569',
+    grid: '#DCE7F3',
+    axisText: '#334E68',
   },
   dark: {
-    primary: '#60A5FA',
-    cobalt: '#38BDF8',
-    sky: '#22D3EE',
-    cyan: '#06B6D4',
-    grid: '#334155',
+    primary: '#38BDF8',
+    cobalt: '#0EA5E9',
+    sky: '#7DD3FC',
+    cyan: '#22D3EE',
+    grid: '#1E354D',
     axisText: '#CBD5E1',
   },
 } as const;

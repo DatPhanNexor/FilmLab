@@ -5,6 +5,9 @@ import { AlertTriangle, CheckCircle2, Flag, Plus, Search, ShoppingBag, Star, X }
 import { apiRequest, IS_DEMO_MODE } from '../../api/httpClient';
 import { useAuth } from '../../auth/AuthContext';
 import { StatusBadge } from '../../components/shared/StatusBadge';
+import { SpatialCard } from '../../components/spatial/SpatialCard';
+import { CinematicImage } from '../../components/spatial/CinematicImage';
+import { EquipmentVisual } from '../../components/spatial/EquipmentVisual';
 import { EDITORIAL_PHOTOS } from '../../assets/images';
 import { formatCurrencyVnd, formatDateTime } from '../../utils/format';
 import type { MarketplaceListing, MarketplaceTransaction } from '../../types/domain';
@@ -50,6 +53,7 @@ export function MarketplacePage() {
   const [listings, setListings] = useState<MarketplaceListing[]>(IS_DEMO_MODE ? DEMO_LISTINGS : []);
   const [transactions, setTransactions] = useState<MarketplaceTransaction[]>([]);
   const [loading, setLoading] = useState(!IS_DEMO_MODE);
+  const [loadError, setLoadError] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   // Create form state
@@ -72,6 +76,7 @@ export function MarketplacePage() {
   const loadListings = useCallback(async () => {
     if (IS_DEMO_MODE) return;
     setLoading(true);
+    setLoadError(false);
     try {
       const params = new URLSearchParams();
       if (category !== 'ALL') params.set('category', category);
@@ -80,6 +85,9 @@ export function MarketplacePage() {
         `/marketplace/listings${params.toString() ? `?${params.toString()}` : ''}`,
       );
       setListings(Array.isArray(data) ? data : []);
+    } catch {
+      setListings([]);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -98,6 +106,18 @@ export function MarketplacePage() {
   useEffect(() => {
     if (tab === 'myTransactions' && user) loadTransactions();
   }, [tab, user, loadTransactions]);
+
+  useEffect(() => {
+    if (!offerListing && !ratingTx) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOfferListing(null);
+        setRatingTx(null);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [offerListing, ratingTx]);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -260,8 +280,8 @@ export function MarketplacePage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <section className="fl-editorial-banner">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <SpatialCard as="section" variant="glass" className="fl-mkt-hero">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
             <span className="fl-eyebrow">{t('marketplace:eyebrow')}</span>
             <StatusBadge tone="warning">{t('common:sandboxBadge')}</StatusBadge>
@@ -274,21 +294,21 @@ export function MarketplacePage() {
             {t('marketplace:editorialCaption')}
           </span>
         </div>
-        <div style={{ aspectRatio: '3 / 2', width: '100%', overflow: 'hidden', borderRadius: 'var(--fl-radius-md)', border: '1px solid var(--fl-border-hairline)' }}>
-          <img
+        <div className="fl-mkt-hero-media">
+          <CinematicImage
             src={EDITORIAL_PHOTOS.marketplaceCameras.src}
             alt={t('marketplace:editorialPhotoAlt')}
             width={EDITORIAL_PHOTOS.marketplaceCameras.width}
             height={EDITORIAL_PHOTOS.marketplaceCameras.height}
             loading="eager"
-            decoding="async"
-            className="fl-editorial-img"
+            fetchPriority="high"
+            sizes="(max-width: 860px) 100vw, 420px"
           />
         </div>
-      </section>
+      </SpatialCard>
 
-      <div className="fl-sandbox-banner">
-        <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+      <div className="fl-mkt-sandbox-pill">
+        <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--fl-brand-primary)' }} />
         <span>{t('marketplace:sandboxNotice')}</span>
       </div>
 
@@ -317,8 +337,8 @@ export function MarketplacePage() {
 
       {tab === 'browse' && (
         <>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+          <SpatialCard variant="glass" className="fl-mkt-toolbar">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -331,77 +351,114 @@ export function MarketplacePage() {
                 </button>
               ))}
             </div>
-            <div style={{ position: 'relative', minWidth: '220px', flex: '0 1 280px' }}>
-              <Search size={15} style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
+            <div style={{ position: 'relative', minWidth: '220px', flex: '1 1 280px', maxWidth: '340px' }}>
+              <Search size={15} aria-hidden="true" style={{ position: 'absolute', left: '10px', top: '12px', color: 'var(--fl-text-muted)' }} />
               <input
+                id="mkt-search"
+                name="search"
                 type="search"
                 className="fl-input"
                 style={{ paddingLeft: '2rem' }}
+                aria-label={t('marketplace:searchPlaceholder')}
                 placeholder={t('marketplace:searchPlaceholder')}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-          </div>
+          </SpatialCard>
 
           {loading ? (
-            <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('common:loading')}</div>
+            <div className="fl-mkt-grid" aria-busy="true" aria-label={t('common:loading')}>
+              {[0, 1, 2, 3, 4, 5].map((idx) => (
+                <SpatialCard key={idx} variant="canvas" className="fl-mkt-skeleton-card">
+                  <div className="fl-skeleton" style={{ height: '108px', width: '100%' }} />
+                  <div className="fl-skeleton" style={{ height: '20px', width: '78%' }} />
+                  <div className="fl-skeleton" style={{ height: '14px', width: '92%' }} />
+                  <div className="fl-skeleton" style={{ height: '24px', width: '44%', marginTop: 'auto' }} />
+                </SpatialCard>
+              ))}
+            </div>
+          ) : loadError ? (
+            <SpatialCard variant="porcelain" className="fl-mkt-panel" role="alert" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <span style={{ color: 'var(--fl-status-danger)' }}>{t('marketplace:loadError')}</span>
+              <button type="button" className="fl-btn-secondary" onClick={loadListings}>
+                {t('common:refresh')}
+              </button>
+            </SpatialCard>
           ) : visibleListings.length === 0 ? (
-            <div className="fl-card" style={{ padding: '2rem', color: 'var(--fl-text-secondary)' }}>{t('marketplace:empty')}</div>
+            <SpatialCard variant="porcelain" className="fl-mkt-panel" style={{ color: 'var(--fl-text-secondary)' }}>
+              {t('marketplace:empty')}
+            </SpatialCard>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.2rem' }}>
+            <div className="fl-mkt-grid">
               {visibleListings.map((item) => {
                 const isMine = user && item.sellerId === user.id;
+                const categoryLabel = t(`marketplace:categories.${item.category}`, { defaultValue: item.category });
+                const typeLabel = t(`marketplace:listingTypes.${item.listingType}`, { defaultValue: item.listingType });
+                const conditionLabel = t(`marketplace:conditions.${item.condition}`, { defaultValue: item.condition });
                 return (
-                  <article key={item.id} className="fl-surface-canvas" style={{ padding: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                      <StatusBadge tone="info">{t(`marketplace:categories.${item.category}`, { defaultValue: item.category })}</StatusBadge>
-                      <StatusBadge tone="neutral">{t(`marketplace:listingTypes.${item.listingType}`, { defaultValue: item.listingType })}</StatusBadge>
-                      <StatusBadge tone="success">{t(`marketplace:conditions.${item.condition}`, { defaultValue: item.condition })}</StatusBadge>
-                    </div>
-                    <h2 style={{ margin: 0, fontSize: '1.08rem', lineHeight: 1.35 }}>{item.title}</h2>
-                    {item.description && (
-                      <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--fl-text-secondary)', lineHeight: 1.55 }}>
-                        {item.description}
-                      </p>
-                    )}
-                    <div style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--fl-brand-primary)' }}>
-                      {formatCurrencyVnd(item.priceVnd, i18n.language)}
-                    </div>
-                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--fl-border-hairline)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      {isMine ? (
-                        <button type="button" className="fl-btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }} onClick={() => handleMarkSold(item.id)}>
-                          <CheckCircle2 size={14} /> {t('marketplace:actions.markSold')}
-                        </button>
-                      ) : user ? (
-                        <button
-                          type="button"
-                          className="fl-btn-primary"
-                          style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}
-                          onClick={() => {
-                            setOfferListing(item);
-                            setOfferType(item.listingType === 'EXCHANGE' ? 'EXCHANGE' : 'PURCHASE');
-                            setOfferPriceVnd(item.priceVnd);
-                          }}
-                        >
-                          <ShoppingBag size={14} /> {t('marketplace:actions.offer')}
-                        </button>
-                      ) : (
-                        <Link to="/login" className="fl-btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}>
-                          {t('navigation:login')}
-                        </Link>
+                  <SpatialCard as="article" key={item.id} variant="canvas" interactive className="fl-mkt-card">
+                    <EquipmentVisual
+                      category={item.category}
+                      title={item.title}
+                      categoryLabel={categoryLabel}
+                      typeLabel={typeLabel}
+                      conditionLabel={conditionLabel}
+                      referenceLabel={t('marketplace:createForm.condition')}
+                    />
+                    <div className="fl-mkt-card-body">
+                      {item.status !== 'ACTIVE' && (
+                        <div>
+                          <StatusBadge tone="neutral">{t(`marketplace:statuses.${item.status}`, { defaultValue: item.status })}</StatusBadge>
+                        </div>
                       )}
-                      {user && !isMine && (
-                        <button
-                          type="button"
-                          onClick={() => handleReport(item.id)}
-                          style={{ background: 'none', border: 'none', color: 'var(--fl-text-muted)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem' }}
-                        >
-                          <Flag size={13} /> {t('marketplace:actions.report')}
-                        </button>
+                      <h2 style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.35 }}>{item.title}</h2>
+                      {item.description && (
+                        <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--fl-text-secondary)', lineHeight: 1.55 }}>
+                          {item.description}
+                        </p>
                       )}
+                      <div className="fl-price-block" style={{ marginTop: '0.15rem' }}>
+                        <span className="fl-price-label">{t('marketplace:createForm.priceVnd')}</span>
+                        <strong className="fl-price-amount">
+                          {formatCurrencyVnd(item.priceVnd, i18n.language)}
+                        </strong>
+                      </div>
+                      <div className="fl-mkt-card-footer">
+                        {isMine ? (
+                          <button type="button" className="fl-btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }} onClick={() => handleMarkSold(item.id)}>
+                            <CheckCircle2 size={14} /> {t('marketplace:actions.markSold')}
+                          </button>
+                        ) : user ? (
+                          <button
+                            type="button"
+                            className="fl-btn-primary"
+                            style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}
+                            onClick={() => {
+                              setOfferListing(item);
+                              setOfferType(item.listingType === 'EXCHANGE' ? 'EXCHANGE' : 'PURCHASE');
+                              setOfferPriceVnd(item.priceVnd);
+                            }}
+                          >
+                            <ShoppingBag size={14} /> {t('marketplace:actions.offer')}
+                          </button>
+                        ) : (
+                          <Link to="/login" className="fl-btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.75rem' }}>
+                            {t('navigation:login')}
+                          </Link>
+                        )}
+                        {user && !isMine && (
+                          <button
+                            type="button"
+                            onClick={() => handleReport(item.id)}
+                            style={{ background: 'none', border: 'none', color: 'var(--fl-text-muted)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem' }}
+                          >
+                            <Flag size={13} /> {t('marketplace:actions.report')}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </article>
+                  </SpatialCard>
                 );
               })}
             </div>
@@ -423,7 +480,7 @@ export function MarketplacePage() {
               const isSeller = user.id === tx.sellerId;
               const isBuyer = user.id === tx.buyerId;
               return (
-                <div key={tx.id} className="fl-surface-canvas" style={{ padding: '1rem 1.15rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                <SpatialCard key={tx.id} variant="canvas" style={{ padding: '1rem 1.15rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                   <div>
                     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       <strong>{tx.offerType}</strong>
@@ -457,7 +514,7 @@ export function MarketplacePage() {
                       </button>
                     )}
                   </div>
-                </div>
+                </SpatialCard>
               );
             })}
           </div>
@@ -471,50 +528,52 @@ export function MarketplacePage() {
             <Link to="/login" className="fl-btn-primary">{t('navigation:login')}</Link>
           </div>
         ) : (
-          <form onSubmit={handleCreate} className="fl-surface-canvas" style={{ padding: '1.4rem', maxWidth: '680px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div>
-              <label htmlFor="mkt-title" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
-                {t('marketplace:createForm.title')}
-              </label>
-              <input id="mkt-title" className="fl-input" required value={title} onChange={(e) => setTitle(e.target.value)} />
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
+          <SpatialCard variant="porcelain" className="fl-mkt-panel" style={{ maxWidth: '680px' }}>
+            <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label htmlFor="mkt-cat" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.category')}</label>
-                <select id="mkt-cat" className="fl-select" value={formCat} onChange={(e) => setFormCat(e.target.value)}>
-                  {(['CAMERA', 'LENS', 'FILM_ROLL', 'DARKROOM', 'ACCESSORY'] as const).map((c) => (
-                    <option key={c} value={c}>{t(`marketplace:categories.${c}`)}</option>
-                  ))}
-                </select>
+                <label htmlFor="mkt-title" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>
+                  {t('marketplace:createForm.title')}
+                </label>
+                <input id="mkt-title" name="title" className="fl-input" required value={title} onChange={(e) => setTitle(e.target.value)} />
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
+                <div>
+                  <label htmlFor="mkt-cat" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.category')}</label>
+                  <select id="mkt-cat" name="category" className="fl-select" value={formCat} onChange={(e) => setFormCat(e.target.value)}>
+                    {(['CAMERA', 'LENS', 'FILM_ROLL', 'DARKROOM', 'ACCESSORY'] as const).map((c) => (
+                      <option key={c} value={c}>{t(`marketplace:categories.${c}`)}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="mkt-type" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.listingType')}</label>
+                  <select id="mkt-type" name="listingType" className="fl-select" value={listingType} onChange={(e) => setListingType(e.target.value)}>
+                    <option value="SALE">{t('marketplace:listingTypes.SALE')}</option>
+                    <option value="EXCHANGE">{t('marketplace:listingTypes.EXCHANGE')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="mkt-cond" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.condition')}</label>
+                  <select id="mkt-cond" name="condition" className="fl-select" value={condition} onChange={(e) => setCondition(e.target.value)}>
+                    {(['NEW', 'MINT', 'GOOD', 'FAIR'] as const).map((c) => (
+                      <option key={c} value={c}>{t(`marketplace:conditions.${c}`)}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="mkt-price" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.priceVnd')}</label>
+                  <input id="mkt-price" name="priceVnd" type="number" min={0} className="fl-input" required value={priceVnd} onChange={(e) => setPriceVnd(Number(e.target.value))} />
+                </div>
               </div>
               <div>
-                <label htmlFor="mkt-type" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.listingType')}</label>
-                <select id="mkt-type" className="fl-select" value={listingType} onChange={(e) => setListingType(e.target.value)}>
-                  <option value="SALE">{t('marketplace:listingTypes.SALE')}</option>
-                  <option value="EXCHANGE">{t('marketplace:listingTypes.EXCHANGE')}</option>
-                </select>
+                <label htmlFor="mkt-desc" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.description')}</label>
+                <textarea id="mkt-desc" name="description" rows={3} className="fl-textarea" value={description} onChange={(e) => setDescription(e.target.value)} />
               </div>
               <div>
-                <label htmlFor="mkt-cond" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.condition')}</label>
-                <select id="mkt-cond" className="fl-select" value={condition} onChange={(e) => setCondition(e.target.value)}>
-                  {(['NEW', 'MINT', 'GOOD', 'FAIR'] as const).map((c) => (
-                    <option key={c} value={c}>{t(`marketplace:conditions.${c}`)}</option>
-                  ))}
-                </select>
+                <button type="submit" className="fl-btn-primary">{t('marketplace:createForm.submit')}</button>
               </div>
-              <div>
-                <label htmlFor="mkt-price" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.priceVnd')}</label>
-                <input id="mkt-price" type="number" min={0} className="fl-input" required value={priceVnd} onChange={(e) => setPriceVnd(Number(e.target.value))} />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="mkt-desc" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:createForm.description')}</label>
-              <textarea id="mkt-desc" rows={3} className="fl-textarea" value={description} onChange={(e) => setDescription(e.target.value)} />
-            </div>
-            <div>
-              <button type="submit" className="fl-btn-primary">{t('marketplace:createForm.submit')}</button>
-            </div>
-          </form>
+            </form>
+          </SpatialCard>
         )
       )}
 
@@ -531,20 +590,20 @@ export function MarketplacePage() {
             <div style={{ fontWeight: 600 }}>{offerListing.title}</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.offerType')}</label>
-                <select className="fl-select" value={offerType} onChange={(e) => setOfferType(e.target.value as 'PURCHASE' | 'EXCHANGE')}>
+                <label htmlFor="mkt-offer-type" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.offerType')}</label>
+                <select id="mkt-offer-type" name="offerType" className="fl-select" value={offerType} onChange={(e) => setOfferType(e.target.value as 'PURCHASE' | 'EXCHANGE')}>
                   <option value="PURCHASE">{t('marketplace:offerModal.purchase')}</option>
                   <option value="EXCHANGE">{t('marketplace:offerModal.exchange')}</option>
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.offerPrice')}</label>
-                <input type="number" min={0} className="fl-input" value={offerPriceVnd} onChange={(e) => setOfferPriceVnd(Number(e.target.value))} />
+                <label htmlFor="mkt-offer-price" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.offerPrice')}</label>
+                <input id="mkt-offer-price" name="offerPriceVnd" type="number" min={0} className="fl-input" value={offerPriceVnd} onChange={(e) => setOfferPriceVnd(Number(e.target.value))} />
               </div>
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.note')}</label>
-              <textarea rows={2} className="fl-textarea" value={offerNote} onChange={(e) => setOfferNote(e.target.value)} />
+              <label htmlFor="mkt-offer-note" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '4px' }}>{t('marketplace:offerModal.note')}</label>
+              <textarea id="mkt-offer-note" name="note" rows={2} className="fl-textarea" value={offerNote} onChange={(e) => setOfferNote(e.target.value)} />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
               <button type="button" className="fl-btn-secondary" onClick={() => setOfferListing(null)}>{t('common:cancel')}</button>
@@ -576,7 +635,12 @@ export function MarketplacePage() {
                 </button>
               ))}
             </div>
+            <label htmlFor="mkt-seller-comment" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600 }}>
+              {t('marketplace:actions.rateSeller')}
+            </label>
             <textarea
+              id="mkt-seller-comment"
+              name="comment"
               rows={3}
               className="fl-textarea"
               placeholder={t('marketplace:actions.sellerReviewPlaceholder')}

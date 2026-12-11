@@ -115,6 +115,7 @@ export class ReviewService implements OnModuleDestroy {
         eventType: DOMAIN_EVENTS.REVIEW_CREATED,
         producer: 'review-service',
         aggregateId: review.id,
+        partitionKey: review.targetId,
         payload: { reviewId: review.id, targetType: review.targetType, targetId: review.targetId, rating: review.rating },
       }),
     );
@@ -206,6 +207,10 @@ export class ReviewService implements OnModuleDestroy {
     if (!this.pool) return 'memory';
     try { await this.pool.query('SELECT 1'); return 'up'; } catch { return 'down'; }
   }
+
+  async messagingHealth(): Promise<'up' | 'down' | 'memory'> {
+    return this.eventBus.healthCheck();
+  }
 }
 
 @ApiTags('Reviews')
@@ -214,10 +219,16 @@ export class ReviewController {
   constructor(private readonly reviewService: ReviewService) {}
 
   @Public() @Get('health') async health() {
-    return buildHealthPayload('review', { database: { status: await this.reviewService.dbHealth() } });
+    return buildHealthPayload('review', {
+      database: { status: await this.reviewService.dbHealth() },
+      messaging: { status: await this.reviewService.messagingHealth() },
+    });
   }
   @Public() @Get('ready') async ready() {
-    return buildHealthPayload('review', { database: { status: await this.reviewService.dbHealth() } });
+    return buildHealthPayload('review', {
+      database: { status: await this.reviewService.dbHealth() },
+      messaging: { status: await this.reviewService.messagingHealth() },
+    });
   }
 
   @Public() @Get('api/v1/reviews')

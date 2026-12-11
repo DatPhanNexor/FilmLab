@@ -37,6 +37,19 @@
     "prevScan": "Previous scan",
     "nextScan": "Next scan"
   },
-  "viewerTitle": "Film Scan Details",
-  "viewerPrivateNote": "Original asset is protected in private storage ({{provider}}). Generate a temporary signed URL to access the full-resolution master file."
+  "viewerTitle": "Film Light Table & Scan Details",
+  "viewerPrivateNote": "Original asset is protected in private storage ({{provider}}). Generate a temporary signed URL to access the full-resolution master file.",
+  "lightTable": {
+    "surfaceLabel": "Illuminated film light-table viewer",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Optical loupe zoom in",
+    "zoomReset": "Reset 1x",
+    "zoomLevel": "{{zoom}}x magnification",
+    "privateLockedTitle": "Original scan protected in private storage",
+    "privateLockedHint": "Click \"Get 15-min Signed Link\" to issue a temporary authorized URL for the full-resolution master file.",
+    "frameStripLabel": "Contact sheet strip in current view",
+    "capturedAt": "Uploaded",
+    "shootingDate": "Shot date",
+    "cvNotRequested": "No CV scan analysis metrics recorded (run only when AI Consent is enabled in AI Workspace)."
+  }
 }

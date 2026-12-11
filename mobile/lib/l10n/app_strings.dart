@@ -107,6 +107,14 @@ class AppStrings {
       isVi ? 'Thanh toán (Sandbox)' : 'Payments (Sandbox)';
   String get paymentsEmpty =>
       isVi ? 'Chưa có giao dịch thanh toán nào.' : 'No payment records yet.';
+  String get payVnPaySandbox =>
+      isVi ? 'Thanh toán VNPay (Sandbox)' : 'Pay with VNPay (Sandbox)';
+  String get vnpayReadyTitle =>
+      isVi ? 'Liên kết VNPay Sandbox' : 'VNPay Sandbox Checkout';
+  String get vnpayFailed => isVi
+      ? 'Không tạo được phiên VNPay Sandbox lúc này.'
+      : 'Unable to create VNPay Sandbox checkout right now.';
+  String get closeLabel => isVi ? 'Đóng' : 'Close';
   String get deliveryHeading =>
       isVi ? 'Giao nhận cuộn phim' : 'Pickup & Delivery';
   String get deliveryEmpty =>
@@ -116,6 +124,172 @@ class AppStrings {
   String get recommendAction => isVi ? 'Gợi ý ngay' : 'Match Labs';
   String get heroBannerCaption =>
       isVi ? 'Mỗi cuộn phim, một câu chuyện.' : 'Every roll tells a story.';
+  String get heroSpecBadge => '35mm · 120 · C-41 · ECN-2';
+  String get pipelineHeadline =>
+      isVi ? 'Quy trình phòng tối 8 công đoạn' : '8-Stage Darkroom Pipeline';
+  String get logisticsReadyBadge =>
+      isVi ? 'Giao nhận hai chiều' : 'Pickup & Delivery Ready';
+  String get archiveSpotlightTitle =>
+      isVi ? 'Kho Ảnh Phim Số Hóa Riêng Tư' : 'Private Digital Film Archive';
+  String get archiveSpotlightBody => isVi
+      ? 'Bảo quản ảnh scan cùng EXIF, tên cuộn phim, máy ảnh và link tải riêng tư có chữ ký thời hạn.'
+      : 'Preserves your scans with EXIF, film stock, camera metadata, and time-limited signed URLs.';
+  String get archiveExifPill => 'EXIF · SIGNED URL';
+  String get communitySpotlightPill => isVi
+      ? 'Workshop · Photowalk · Lab Guide'
+      : 'Workshops · Photowalks · Field Guides';
+  String get cvConsentBadge => isVi
+      ? 'CV Scan · Cần Đồng Ý'
+      : 'Scan CV · Consent-Gated';
+  String get searchLabsHint => isVi
+      ? 'Tìm tên Lab, 35mm/120, C-41/B&W...'
+      : 'Search lab, 35mm/120, C-41/B&W...';
+  String get bookFilmCta => isVi ? 'Đặt tráng phim' : 'Book Roll';
+  String compareCountLabel(int n) =>
+      isVi ? 'So sánh $n Lab' : 'Compare $n Labs';
+  String get compareRatingLabel => isVi ? 'Đánh giá' : 'Rating';
+  String get compareTurnaroundLabel => isVi ? 'Thời gian trả' : 'Turnaround';
+  String get compareFormatsLabel => isVi ? 'Khổ phim' : 'Formats';
+  String get compareProcessesLabel => isVi ? 'Thuốc tráng' : 'Processes';
+  String get comparePriceTierLabel => isVi ? 'Mức giá từ' : 'Starts from';
+  String get compareDistanceLabel => isVi ? 'Khoảng cách' : 'Distance';
+  String get formatLabel => isVi ? 'Khổ phim' : 'Film Format';
+  String get processLabel => isVi ? 'Quy trình tráng' : 'Process';
+  String get scanResLabel => isVi ? 'Độ phân giải Scan' : 'Scan Resolution';
+  String get scanStandard => isVi ? 'Standard JPG' : 'Standard JPG';
+  String get scanHighRes => 'High-Res TIFF';
+  String get printOptionLabel =>
+      isVi ? 'In ảnh Darkroom (10x15cm)' : 'Print Set (10x15cm)';
+  String get rollQtyLabel => isVi ? 'Số lượng cuộn' : 'Rolls';
+  String get deliveryModeLabel => isVi ? 'Hình thức giao nhận' : 'Collection';
+  String get dropOffLabel => isVi ? 'Tự gửi tại Lab' : 'Lab Drop-off';
+  String get doorToDoorLabel => isVi
+      ? 'Giao nhận 2 chiều (Ahamove/Lalamove Sandbox)'
+      : '2-Way Courier (Ahamove/Lalamove Sandbox)';
+  String get pickupAddressLabel =>
+      isVi ? 'Địa chỉ lấy & trả phim' : 'Pickup & Return Address';
+  String get pickupAddressHint => isVi
+      ? 'VD: 120 Pasteur, Quận 1, TP.HCM'
+      : 'e.g. 120 Pasteur, District 1, HCMC';
+  String get estimatedTotalLabel =>
+      isVi ? 'Tạm tính (Sandbox)' : 'Estimated Total';
+  String get confirmOrderCta =>
+      isVi ? 'Xác nhận đặt tráng' : 'Confirm Roll Order';
+  String get openArchiveAction =>
+      isVi ? 'Mở Kho Ảnh Số' : 'Open Digital Archive';
+  String get advanceStageSim =>
+      isVi ? 'Mô phỏng công đoạn tiếp' : 'Advance Stage (Sandbox)';
+  String get rateLabTitle => isVi ? 'Đánh giá Film Lab' : 'Rate This Film Lab';
+  String get reviewHint => isVi
+      ? 'Màu tráng, hạt phim, tốc độ giao trả...'
+      : 'Color rendition, grain, turnaround...';
+  String get submitReviewCta => isVi ? 'Gửi đánh giá' : 'Submit Review';
+  String get reviewSubmitted =>
+      isVi ? 'Đã ghi nhận đánh giá Lab.' : 'Review submitted.';
+  String get downloadSignedAction =>
+      isVi ? 'Tải ảnh (Signed URL)' : 'Download (Signed URL)';
+  String signedUrlReady(String file) => isVi
+      ? 'Đã tạo URL tải riêng tư tạm thời cho $file.'
+      : 'Temporary signed URL generated for $file.';
+  String get paidSandboxLabel =>
+      isVi ? 'Đã thanh toán (Sandbox)' : 'Paid (Sandbox)';
+  String get logisticsCardLabel => isVi
+      ? 'Vận đơn Ahamove/Lalamove Sandbox'
+      : 'Ahamove/Lalamove Sandbox Tracking';
+  String get searchGearHint =>
+      isVi ? 'Tìm máy ảnh, lens, film...' : 'Search cameras, lenses, film...';
+  String get postGearCta => isVi ? '+ Đăng bán' : '+ Sell Gear';
+  String get createListingTitle =>
+      isVi ? 'Đăng bán thiết bị phim' : 'List Analog Gear';
+  String get listingTitleLabel => isVi ? 'Tên thiết bị / phim' : 'Item Title';
+  String get listingPriceLabel => isVi ? 'Giá bán (VND)' : 'Price (VND)';
+  String get listingDescLabel =>
+      isVi ? 'Tình trạng cơ tốc, thấu kính...' : 'Shutter & optics notes...';
+  String get publishListingCta => isVi ? 'Đăng lên Chợ' : 'Publish Listing';
+  String get listingCreatedMsg =>
+      isVi ? 'Đã đăng thiết bị lên Chợ.' : 'Listing added to Marketplace.';
+  String get messageSellerAction =>
+      isVi ? 'Nhắn người bán' : 'Message Seller';
+  String get messageSellerHint => isVi
+      ? 'Hỏi về máy đo sáng, vòng nét...'
+      : 'Ask about meter or lens condition...';
+  String get messageSentMsg =>
+      isVi ? 'Đã gửi tin nhắn tới người bán.' : 'Message sent to seller.';
+  String get buyGearSandboxCta =>
+      isVi ? 'Đặt mua (Sandbox)' : 'Reserve Gear (Sandbox)';
+  String get gearReservedMsg => isVi
+      ? 'Đã giữ thiết bị ở chế độ Sandbox (không thu tiền thật).'
+      : 'Item reserved in Sandbox Mode (no real charge).';
+  String get registerEventAction =>
+      isVi ? 'Đăng ký tham gia' : 'Register Spot';
+  String get registeredEventAction => isVi ? 'Đã đăng ký' : 'Registered';
+  String get readGuideAction => isVi ? 'Đọc bài viết' : 'Read Guide';
+  String get aiQuickPrompt1 =>
+      isVi ? 'Nhiệt độ tráng C-41' : 'C-41 bath temperature';
+  String get aiQuickPrompt2 =>
+      isVi ? 'Push Ilford HP5 +2' : 'Push Ilford HP5 +2 stops';
+  String get aiQuickPrompt3 =>
+      isVi ? 'Chọn phim chụp đêm' : 'Best night film stocks';
+  String get kgInspectorTitle =>
+      isVi ? 'Liên kết Tri thức Phim' : 'Knowledge Graph Relations';
+  String get cvDiagnosticTitle => isVi
+      ? 'Kiểm tra Chất lượng Ảnh Scan (CV)'
+      : 'CV Scan Quality Diagnostic';
+  String get cvConsentCheckbox => isVi
+      ? 'Tôi đồng ý phân tích ảnh scan (cần đồng ý rõ ràng)'
+      : 'I explicitly consent to analyze my sample scan';
+  String get cvRunAction =>
+      isVi ? 'Chạy phân tích Scan' : 'Run Scan Diagnostic';
+  String get fillDemoAccount =>
+      isVi ? 'Điền nhanh Photographer Demo' : 'Fill Demo Photographer';
+  String get invalidEmailError =>
+      isVi ? 'Vui lòng nhập email hợp lệ.' : 'Please enter a valid email.';
+  String get activeOrdersStat => isVi ? 'Đơn đang xử lý' : 'Active Orders';
+  String get archivedRollsStat => isVi ? 'Cuộn đã lưu' : 'Archived Rolls';
+  String get sandboxBannerNote => isVi
+      ? 'Mạng Demo Sandbox (Ngoại tuyến) — mọi thao tác vẫn lưu cục bộ.'
+      : 'Offline Sandbox Demo — all interactions work locally.';
+  String get bookQuickAction => isVi ? 'Đặt ngay' : 'Book Now';
+  List<String> get pipelineStages => isVi
+      ? const [
+          'Nhận phim',
+          'Tráng',
+          'Rửa',
+          'Sấy',
+          'Scan',
+          'QC',
+          'Trả ảnh',
+          'Hoàn tất',
+        ]
+      : const [
+          'Received',
+          'Dev',
+          'Wash',
+          'Dry',
+          'Scan',
+          'QC',
+          'Ready',
+          'Done',
+        ];
+  String get exploreLabsCta => isVi ? 'Khám phá Film Lab' : 'Browse Film Labs';
+  String get signInForOrdersCta => isVi ? 'Đăng nhập' : 'Sign In';
+  String get gearMintBadge => 'MINT';
+  String get gearSandboxBadge => 'Sandbox';
+  String get editorialPreviewCaption => isVi
+      ? 'Bộ sưu tập thiết bị & cuộn phim chọn lọc'
+      : 'Curated Analog Gear & Film Roll Showcase';
+  String get aiStudioTitle =>
+      isVi ? 'Studio Quang học AI' : 'AI Optical Studio';
+  String get aiCitationsBadge => isVi
+      ? 'RAG Có Trích Dẫn · Không Tự Đặt Đơn'
+      : 'Cited RAG · Advisory Only';
+  String get memberPassTitle =>
+      isVi ? 'Thẻ Thành Viên Analog' : 'Analog Member Pass';
+  String get memberPassGuest => isVi
+      ? 'Chế độ Khách · Kết nối hệ sinh thái FilmLab'
+      : 'Guest Mode · Connected to FilmLab Services';
+  String get memberPassVerified =>
+      isVi ? 'Thành viên Đã Xác Thực' : 'Verified Member';
 
   String orderStatus(Object? raw) {
     final code = raw?.toString() ?? '';

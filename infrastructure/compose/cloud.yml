@@ -57,7 +57,23 @@ services:
     volumes:
       - ./infrastructure/certs:/app/certs:ro
   payment:
-    <<: *cloud-common
+    environment:
+      NODE_ENV: production
+      ALLOW_DEV_JWT_FALLBACK: "false"
+      PG_POOL_MAX: "${PG_POOL_MAX:-1}"
+      PG_SSL_CA_PATH: "${PG_SSL_CA_PATH_CONTAINER:-}"
+      SUPABASE_DATABASE_URL: "${SUPABASE_DATABASE_URL:-}"
+      DATABASE_URL: "${SUPABASE_DATABASE_URL:-${DATABASE_URL}}"
+      SUPABASE_URL: "${SUPABASE_URL}"
+      SUPABASE_JWKS_URL: "${SUPABASE_JWKS_URL}"
+      SUPABASE_JWT_SECRET: "${SUPABASE_JWT_SECRET:-}"
+      SUPABASE_AUDIENCE: "${SUPABASE_AUDIENCE:-authenticated}"
+      VNP_TMN_CODE: "${VNP_TMN_CODE:-}"
+      VNP_HASH_SECRET: "${VNP_HASH_SECRET:-}"
+      VNP_URL: "${VNP_URL:-https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}"
+      VNP_RETURN_URL: "${VNP_RETURN_URL:-http://localhost:5173/customer/payments?vnpay=return}"
+    volumes:
+      - ./infrastructure/certs:/app/certs:ro
   logistics:
     <<: *cloud-common
   marketplace:

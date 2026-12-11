@@ -166,7 +166,22 @@
     "compareLabsCta": "So sánh Lab",
     "neutralLabPhotoCaption": "Ảnh minh họa danh mục phòng tối — không đại diện cơ sở vật chất của phòng lab.",
     "neutralLabPhotoAlt": "Các cuộn phim 35mm minh họa dịch vụ tráng phim tại Film Lab",
-    "demoDataNote": "Hiển thị các phòng lab đã phê duyệt từ danh mục hiện hành. Dữ liệu mẫu được gắn nhãn [Demo] minh bạch."
+    "demoDataNote": "Hiển thị các phòng lab đã phê duyệt từ danh mục hiện hành. Dữ liệu mẫu được gắn nhãn [Demo] minh bạch.",
+    "studioShowcase": {
+      "eyebrow": "KHÁM PHÁ CƠ KHÍ & QUANG HỌC 3D",
+      "title": "Chuẩn mực máy phim & quy trình hóa chất 35mm.",
+      "subtitle": "Xoay và cuộn trang để quan sát thân máy hợp kim nhôm phay xước, cụm thấu kính 50mm f/1.4 đa lớp phủ cùng cuộn phim chuẩn FilmLab trước khi gửi cuộn phim của bạn tới phòng tối.",
+      "interactionHint": "Kéo chuột hoặc cuộn trang để quan sát thân máy, thấu kính 50mm f/1.4 và cần lên phim",
+      "staticFallbackTitle": "Kiểm chuẩn Cơ khí & Quang học Phim",
+      "staticFallbackNote": "Chuẩn phim 35mm & 120 • Scan trên Frontier SP3000 & Noritsu HS-1800",
+      "chapters": {
+        "body": "01 Thân máy & Báng",
+        "optics": "02 Ống kính 50mm",
+        "controls": "03 Cò & Tốc độ màn trập"
+      },
+      "primaryCta": "Đặt tráng theo chuẩn Lab",
+      "secondaryCta": "Tìm phòng Lab đối tác"
+    }
   },
   "skipToContent": "Chuyển thẳng đến nội dung chính",
   "tables": {

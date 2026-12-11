@@ -25,7 +25,7 @@ export interface EditorialPhotoAsset {
 /**
  * Centrally managed, locally bundled, license-verified photography assets.
  * Full provenance, source URLs, SHA-256 hashes, perceptual dHashes, and license terms are
- * recorded in `frontend/src/assets/images/IMAGE_PROVENANCE.json` and `ASSET_LICENSES.md`.
+ * recorded in `frontend/src/assets/images/IMAGE_PROVENANCE.json` and `docs/ASSET_LICENSES.md`.
  *
  * Asset Uniqueness Policy:
  * - Hero Slide assets (`hero*`) are reserved exclusively for `HeroCarousel.tsx` and are NEVER reused.
