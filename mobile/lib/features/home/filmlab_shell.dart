@@ -245,8 +245,7 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
   }
 
   Future<void> _runRecommender() async {
-    final pool =
-        _labs.isNotEmpty ? _labs : FilmLabSandboxData.sampleLabs();
+    final pool = _labs.isNotEmpty ? _labs : FilmLabSandboxData.sampleLabs();
     final candidates = pool
         .map((l) => {
               'labId': l['id'] ?? '',
@@ -293,12 +292,13 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
     if (!_cvConsentGranted) return;
     try {
       final res = await ref.read(apiClientProvider).assessScanQuality(
-            assetId: 'sample-scan-001',
-            aiConsent: true,
-            sampleLuminanceValues: const [112, 126, 134, 142, 150],
-          );
+        assetId: 'sample-scan-001',
+        aiConsent: true,
+        sampleLuminanceValues: const [112, 126, 134, 142, 150],
+      );
       if (!mounted) return;
-      final heuristic = (res['heuristicMetrics'] ?? res['heuristicAnalysis']) as Map<dynamic, dynamic>?;
+      final heuristic = (res['heuristicMetrics'] ?? res['heuristicAnalysis'])
+          as Map<dynamic, dynamic>?;
       final onnx = res['onnxModelInference'] as Map<dynamic, dynamic>?;
       setState(() {
         _cvResult =
@@ -408,7 +408,8 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
         });
       },
       onPayVnPay: (ord) async {
-        final labId = '${ord['labId'] ?? '11111111-1111-4111-8111-111111111101'}';
+        final labId =
+            '${ord['labId'] ?? '11111111-1111-4111-8111-111111111101'}';
         final amountVnd = (ord['totalAmountVnd'] as num?)?.toInt() ?? 85000;
         Map<String, dynamic> checkout;
         try {
@@ -821,10 +822,11 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
   Widget _buildLabCard(Map<String, dynamic> lab, int index, AppStrings s) {
     final labId = '${lab['id'] ?? ''}';
     final isSelected = _compareIds.contains(labId);
-    final formats = (lab['supportedFormats'] as List<dynamic>? ?? const ['35mm'])
-        .map((e) => '$e')
-        .take(2)
-        .join(' · ');
+    final formats =
+        (lab['supportedFormats'] as List<dynamic>? ?? const ['35mm'])
+            .map((e) => '$e')
+            .take(2)
+            .join(' · ');
     final processes =
         (lab['supportedProcesses'] as List<dynamic>? ?? const ['C-41'])
             .map((e) => '$e')
@@ -1153,8 +1155,8 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
                       const SizedBox(height: 8),
                       FilledButton.tonalIcon(
                         onPressed: () => _openArchiveGallery(s),
-                        icon: const Icon(Icons.photo_library_outlined,
-                            size: 16),
+                        icon:
+                            const Icon(Icons.photo_library_outlined, size: 16),
                         label: Text(s.openArchiveAction),
                       ),
                     ],
@@ -1204,7 +1206,8 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
         Row(
           children: [
             Expanded(
-              child: Text('${s.marketplaceHeading} (${filteredListings.length})',
+              child: Text(
+                  '${s.marketplaceHeading} (${filteredListings.length})',
                   style: Theme.of(context)
                       .textTheme
                       .titleMedium
@@ -1330,7 +1333,9 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
                   height: 128,
                   child: Row(
                     children: [
-                      for (var i = 0; i < MobileAssets.gearShowcases.length; i++)
+                      for (var i = 0;
+                          i < MobileAssets.gearShowcases.length;
+                          i++)
                         Expanded(
                           child: Padding(
                             padding: EdgeInsets.only(
@@ -1723,8 +1728,7 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
                     label: Text('${kgList[i]['name'] ?? ''}'),
-                    selected:
-                        _selectedKgEntity?['name'] == kgList[i]['name'],
+                    selected: _selectedKgEntity?['name'] == kgList[i]['name'],
                     onSelected: (_) async {
                       final ent = kgList[i];
                       setState(() => _selectedKgEntity = ent);
@@ -1791,8 +1795,7 @@ class _FilmLabShellState extends ConsumerState<FilmLabShell> {
                     style: Theme.of(context).textTheme.bodySmall),
               ),
               FilledButton.tonalIcon(
-                onPressed:
-                    _cvConsentGranted ? () => _runCvDiagnostic(s) : null,
+                onPressed: _cvConsentGranted ? () => _runCvDiagnostic(s) : null,
                 icon: const Icon(Icons.document_scanner_outlined, size: 18),
                 label: Text(s.cvRunAction),
               ),

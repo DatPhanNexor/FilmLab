@@ -138,9 +138,8 @@ class AppStrings {
   String get communitySpotlightPill => isVi
       ? 'Workshop · Photowalk · Lab Guide'
       : 'Workshops · Photowalks · Field Guides';
-  String get cvConsentBadge => isVi
-      ? 'CV Scan · Cần Đồng Ý'
-      : 'Scan CV · Consent-Gated';
+  String get cvConsentBadge =>
+      isVi ? 'CV Scan · Cần Đồng Ý' : 'Scan CV · Consent-Gated';
   String get searchLabsHint => isVi
       ? 'Tìm tên Lab, 35mm/120, C-41/B&W...'
       : 'Search lab, 35mm/120, C-41/B&W...';
@@ -208,8 +207,7 @@ class AppStrings {
   String get publishListingCta => isVi ? 'Đăng lên Chợ' : 'Publish Listing';
   String get listingCreatedMsg =>
       isVi ? 'Đã đăng thiết bị lên Chợ.' : 'Listing added to Marketplace.';
-  String get messageSellerAction =>
-      isVi ? 'Nhắn người bán' : 'Message Seller';
+  String get messageSellerAction => isVi ? 'Nhắn người bán' : 'Message Seller';
   String get messageSellerHint => isVi
       ? 'Hỏi về máy đo sáng, vòng nét...'
       : 'Ask about meter or lens condition...';
@@ -220,8 +218,7 @@ class AppStrings {
   String get gearReservedMsg => isVi
       ? 'Đã giữ thiết bị ở chế độ Sandbox (không thu tiền thật).'
       : 'Item reserved in Sandbox Mode (no real charge).';
-  String get registerEventAction =>
-      isVi ? 'Đăng ký tham gia' : 'Register Spot';
+  String get registerEventAction => isVi ? 'Đăng ký tham gia' : 'Register Spot';
   String get registeredEventAction => isVi ? 'Đã đăng ký' : 'Registered';
   String get readGuideAction => isVi ? 'Đọc bài viết' : 'Read Guide';
   String get aiQuickPrompt1 =>
@@ -232,9 +229,8 @@ class AppStrings {
       isVi ? 'Chọn phim chụp đêm' : 'Best night film stocks';
   String get kgInspectorTitle =>
       isVi ? 'Liên kết Tri thức Phim' : 'Knowledge Graph Relations';
-  String get cvDiagnosticTitle => isVi
-      ? 'Kiểm tra Chất lượng Ảnh Scan (CV)'
-      : 'CV Scan Quality Diagnostic';
+  String get cvDiagnosticTitle =>
+      isVi ? 'Kiểm tra Chất lượng Ảnh Scan (CV)' : 'CV Scan Quality Diagnostic';
   String get cvConsentCheckbox => isVi
       ? 'Tôi đồng ý phân tích ảnh scan (cần đồng ý rõ ràng)'
       : 'I explicitly consent to analyze my sample scan';

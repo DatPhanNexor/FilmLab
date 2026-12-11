@@ -355,8 +355,8 @@ class _Spatial3DCardState extends State<Spatial3DCard>
                               gradient: LinearGradient(
                                 begin: Alignment(
                                     -0.9 + _nx * 0.5, -0.9 + _ny * 0.5),
-                                end: Alignment(
-                                    0.9 + _nx * 0.5, 0.9 + _ny * 0.5),
+                                end:
+                                    Alignment(0.9 + _nx * 0.5, 0.9 + _ny * 0.5),
                                 stops: const [0.0, 0.44, 0.54, 1.0],
                                 colors: const [
                                   Colors.transparent,
@@ -585,9 +585,8 @@ class FloatingGlassNavCapsule extends StatelessWidget {
               height: 66,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
               decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xD40A192E)
-                    : const Color(0xF0FFFFFF),
+                color:
+                    isDark ? const Color(0xD40A192E) : const Color(0xF0FFFFFF),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
                   color: isDark

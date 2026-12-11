@@ -118,7 +118,8 @@ class FilmLabSandboxData {
   static List<Map<String, dynamic>> sampleArticles() => [
         {
           'id': '44444444-4444-4444-8444-444444444401',
-          'title': 'C-41 vs ECN-2: Khi nào nên chọn phim điện ảnh CineStill 800T?',
+          'title':
+              'C-41 vs ECN-2: Khi nào nên chọn phim điện ảnh CineStill 800T?',
           'category': 'TUTORIAL',
           'summary':
               'So sánh độ nhạy màu tungsten, lớp halation đỏ và bước tẩy remjet an toàn cho máy tráng mini.',

@@ -107,9 +107,7 @@ class CinemaPhotoFrame extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: borderRadius,
           border: Border.all(
-            color: isDark
-                ? const Color(0x527DD3FC)
-                : const Color(0xD9FFFFFF),
+            color: isDark ? const Color(0x527DD3FC) : const Color(0xD9FFFFFF),
             width: 1.0,
           ),
         ),

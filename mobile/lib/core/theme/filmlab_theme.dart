@@ -43,16 +43,12 @@ class FilmLabTheme {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return [
       BoxShadow(
-        color: isDark
-            ? const Color(0x73020A16)
-            : const Color(0x140284C7),
+        color: isDark ? const Color(0x73020A16) : const Color(0x140284C7),
         blurRadius: 18,
         offset: const Offset(0, 8) + offsetDelta,
       ),
       BoxShadow(
-        color: isDark
-            ? const Color(0x1F38BDF8)
-            : const Color(0x2438BDF8),
+        color: isDark ? const Color(0x1F38BDF8) : const Color(0x2438BDF8),
         blurRadius: 28,
         spreadRadius: -4,
         offset: const Offset(0, 14) + offsetDelta,

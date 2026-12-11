@@ -56,7 +56,8 @@ class FilmLabSheets {
                         Text('${lab['city'] ?? ''}',
                             style: Theme.of(ctx).textTheme.bodySmall),
                         const Divider(height: 18),
-                        _kvRow(s.compareRatingLabel, '★ ${lab['ratingAvg'] ?? 0}'),
+                        _kvRow(
+                            s.compareRatingLabel, '★ ${lab['ratingAvg'] ?? 0}'),
                         _kvRow(s.compareTurnaroundLabel,
                             '${lab['avgTurnaroundHours'] ?? 48} ${s.hoursShort}'),
                         _kvRow(
@@ -206,8 +207,7 @@ class FilmLabSheets {
                   ChoiceChip(
                     label: Text(s.scanStandard),
                     selected: !highResTiff,
-                    onSelected: (_) =>
-                        setSheetState(() => highResTiff = false),
+                    onSelected: (_) => setSheetState(() => highResTiff = false),
                   ),
                   ChoiceChip(
                     label: Text('${s.scanHighRes} (+30k)'),
@@ -491,15 +491,17 @@ class FilmLabSheets {
                       ? null
                       : () async {
                           await onPayVnPay(current);
-                          current = {...current, 'paymentStatus': 'PAID_SANDBOX'};
+                          current = {
+                            ...current,
+                            'paymentStatus': 'PAID_SANDBOX'
+                          };
                           onOrderUpdated(current);
                           if (sheetCtx.mounted) setSheetState(() {});
                         },
                   icon: Icon(isPaid
                       ? Icons.check_circle_outline
                       : Icons.payments_outlined),
-                  label: Text(
-                      isPaid ? s.paidSandboxLabel : s.payVnPaySandbox),
+                  label: Text(isPaid ? s.paidSandboxLabel : s.payVnPaySandbox),
                 ),
                 const SizedBox(height: 8),
               ],
@@ -548,8 +550,8 @@ class FilmLabSheets {
                             setSheetState(() => reviewDone = true);
                           }
                         },
-                  child: Text(
-                      reviewDone ? s.reviewSubmitted : s.submitReviewCta),
+                  child:
+                      Text(reviewDone ? s.reviewSubmitted : s.submitReviewCta),
                 ),
               ],
             ],
@@ -927,8 +929,9 @@ class FilmLabSheets {
                 icon: Icon(registered
                     ? Icons.check_circle_outline
                     : Icons.event_available),
-                label: Text(
-                    registered ? s.registeredEventAction : s.registerEventAction),
+                label: Text(registered
+                    ? s.registeredEventAction
+                    : s.registerEventAction),
               ),
             ],
           ],

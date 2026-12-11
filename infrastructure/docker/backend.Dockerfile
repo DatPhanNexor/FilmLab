@@ -1,6 +1,6 @@
 # Hardened, layer-cached multi-stage Dockerfile for all 14 FilmLab NestJS apps (1 API Gateway + 13 Business Microservices)
 # Layer optimization: ARG SERVICE_NAME is placed AFTER npm ci and prisma generate so BuildKit shares those layers across all 14 images.
-FROM node:24.22.3-alpine3.23 AS builder
+FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -12,7 +12,7 @@ RUN npm run prisma:generate:core
 ARG SERVICE_NAME=api-gateway
 RUN npx nest build ${SERVICE_NAME} && npm prune --omit=dev --ignore-scripts
 
-FROM node:24.22.3-alpine3.23 AS runner
+FROM node:24.24.0-alpine3.25 AS runner
 ARG SERVICE_NAME=api-gateway
 ENV NODE_ENV=development
 ENV SERVICE_NAME=${SERVICE_NAME}
