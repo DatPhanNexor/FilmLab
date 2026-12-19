@@ -317,18 +317,22 @@ describe('V6 Cloud Integration & Hardening Tests', () => {
     });
 
     it('fails closed when PG_SSL_CA_PATH points to a non-existent file and configures strict CA verify-full when present', async () => {
+      const buildSyntheticSupabasePoolerUri = () => {
+        const uri = new URL('postgresql://aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres');
+        uri.username = 'synthetic_test_user';
+        uri.password = randomUUID();
+        uri.searchParams.set('sslmode', 'require');
+        return uri.toString();
+      };
+
       process.env.PG_SSL_CA_PATH = path.join(os.tmpdir(), `missing-ca-${randomUUID()}.crt`);
-      expect(() =>
-        createBoundedPgPool('postgresql://user:pass@aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require'),
-      ).toThrow(/does not exist/i);
+      expect(() => createBoundedPgPool(buildSyntheticSupabasePoolerUri())).toThrow(/does not exist/i);
 
       const tmpCa = path.join(os.tmpdir(), `filmlab-test-ca-${randomUUID()}.pem`);
       fs.writeFileSync(tmpCa, '-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n', 'utf8');
       process.env.PG_SSL_CA_PATH = tmpCa;
       try {
-        const pool = createBoundedPgPool(
-          'postgresql://postgres:dummy@aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require',
-        );
+        const pool = createBoundedPgPool(buildSyntheticSupabasePoolerUri());
         const opts = (pool as unknown as { options: { connectionString: string; ssl?: { rejectUnauthorized?: boolean; servername?: string; ca?: string; checkServerIdentity?: unknown } } }).options;
         expect(opts.connectionString).not.toContain('sslmode=require');
         expect(opts.ssl?.rejectUnauthorized).toBe(true);

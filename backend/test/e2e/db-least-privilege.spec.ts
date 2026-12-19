@@ -36,10 +36,12 @@ describe('PostgreSQL 13-Schema Least-Privilege Service Accounts (V6)', () => {
     const composeFull = readFileSync(path.join(repoRoot, 'infrastructure/compose/full.yml'), 'utf8');
     const combined = `${composeCore}\n${composeFull}`;
 
+    expect(combined).not.toMatch(/\$\{POSTGRES_PASSWORD:-[^}]*\}/);
+    expect(combined.match(/PGPASSWORD:\s*\$\{POSTGRES_PASSWORD\}/g) ?? []).toHaveLength(THIRTEEN_SCHEMAS.length);
     for (const schema of THIRTEEN_SCHEMAS) {
-      expect(combined).toContain(`postgresql://svc_${schema}:`);
-      expect(combined).not.toContain(
-        `postgresql://\${POSTGRES_USER:-filmlab}:\${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/\${POSTGRES_DB:-filmlab}?schema=${schema}`,
+      expect(combined).toContain(`postgresql://svc_${schema}@postgres:5432/`);
+      expect(combined).not.toMatch(
+        new RegExp(`postgresql://\\$\\{POSTGRES_USER[^@]*@postgres:5432/[^?]*\\?schema=${schema}`),
       );
     }
   });
@@ -52,10 +54,14 @@ describe('PostgreSQL 13-Schema Least-Privilege Service Accounts (V6)', () => {
     }
     const port = Number(process.env.POSTGRES_LEAST_PRIV_TEST_PORT || 5432);
     const db = process.env.POSTGRES_DB || 'filmlab';
-    const pw = process.env.POSTGRES_PASSWORD || 'filmlab_local_dev';
+    const pw = process.env.POSTGRES_PASSWORD;
+    if (!pw) {
+      throw new Error('POSTGRES_PASSWORD must be set when POSTGRES_LEAST_PRIV_TEST_HOST is provided');
+    }
 
     const ordersPool = new Pool({
-      connectionString: `postgresql://svc_orders:${encodeURIComponent(pw)}@${host}:${port}/${db}?schema=orders`,
+      connectionString: `postgresql://svc_orders@${host}:${port}/${db}?schema=orders`,
+      password: pw,
       max: 1,
     });
     try {

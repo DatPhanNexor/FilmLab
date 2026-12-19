@@ -41,7 +41,8 @@ services:
     environment:
       PORT: 3005
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_media:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=media
+      DATABASE_URL: postgresql://svc_media@postgres:5432/${POSTGRES_DB:-filmlab}?schema=media
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -76,7 +77,8 @@ services:
     environment:
       PORT: 3006
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_payments:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=payments
+      DATABASE_URL: postgresql://svc_payments@postgres:5432/${POSTGRES_DB:-filmlab}?schema=payments
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -110,7 +112,8 @@ services:
     environment:
       PORT: 3007
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_logistics:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=logistics
+      DATABASE_URL: postgresql://svc_logistics@postgres:5432/${POSTGRES_DB:-filmlab}?schema=logistics
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -140,7 +143,8 @@ services:
     environment:
       PORT: 3008
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_marketplace:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=marketplace
+      DATABASE_URL: postgresql://svc_marketplace@postgres:5432/${POSTGRES_DB:-filmlab}?schema=marketplace
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -166,7 +170,8 @@ services:
     environment:
       PORT: 3009
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_community:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=community
+      DATABASE_URL: postgresql://svc_community@postgres:5432/${POSTGRES_DB:-filmlab}?schema=community
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -196,7 +201,8 @@ services:
     environment:
       PORT: 3010
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_reviews:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=reviews
+      DATABASE_URL: postgresql://svc_reviews@postgres:5432/${POSTGRES_DB:-filmlab}?schema=reviews
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -229,7 +235,8 @@ services:
     environment:
       PORT: 3011
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_ai:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=ai
+      DATABASE_URL: postgresql://svc_ai@postgres:5432/${POSTGRES_DB:-filmlab}?schema=ai
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -265,7 +272,8 @@ services:
     environment:
       PORT: 3012
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_notifications:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=notifications
+      DATABASE_URL: postgresql://svc_notifications@postgres:5432/${POSTGRES_DB:-filmlab}?schema=notifications
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -295,7 +303,8 @@ services:
     environment:
       PORT: 3013
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_platform_operations:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=platform_operations
+      DATABASE_URL: postgresql://svc_platform_operations@postgres:5432/${POSTGRES_DB:-filmlab}?schema=platform_operations
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}

@@ -10,3 +10,10 @@ secret:
     - "backend/node_modules/**"
     - "backend/dist/**"
     - "mobile/.dart_tool/**"
+  ignored_matches:
+    - name: "Historical e9e62ac5 Incident 42538718: local Docker Compose dev password fallback (removed in HEAD)"
+      match: f968c01306023719e15c7f3f0625ec1e0f4b98e5bad82e075a30ae46c768654d
+    - name: "Historical e9e62ac5 Incident 43663663: db-least-privilege test dev password fallback (removed in HEAD)"
+      match: 6a7134ebd752f902e0eae567f0779d3a97278d4cf9e2028a3fade3f67450745b
+    - name: "Historical e9e62ac5 Incident 43663664: v6-cloud-integration synthetic dummy PostgreSQL TLS test URI (removed in HEAD)"
+      match: 049e8f87e49aabf1e94fe5f0b67488b2201cf52cac225b83054220c0693a8bf5

@@ -138,7 +138,8 @@ services:
     environment:
       PORT: 3001
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_profiles:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=profiles
+      DATABASE_URL: postgresql://svc_profiles@postgres:5432/${POSTGRES_DB:-filmlab}?schema=profiles
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -172,7 +173,8 @@ services:
     environment:
       PORT: 3002
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_labs:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=labs
+      DATABASE_URL: postgresql://svc_labs@postgres:5432/${POSTGRES_DB:-filmlab}?schema=labs
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:-filmlab-local-internal-secret-32chars}
       SUPABASE_URL: ${SUPABASE_URL:-}
@@ -206,7 +208,8 @@ services:
     environment:
       PORT: 3003
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_orders:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=orders
+      DATABASE_URL: postgresql://svc_orders@postgres:5432/${POSTGRES_DB:-filmlab}?schema=orders
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -248,7 +251,8 @@ services:
     environment:
       PORT: 3004
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://svc_workflows:${POSTGRES_PASSWORD:-filmlab_local_dev}@postgres:5432/${POSTGRES_DB:-filmlab}?schema=workflows
+      DATABASE_URL: postgresql://svc_workflows@postgres:5432/${POSTGRES_DB:-filmlab}?schema=workflows
+      PGPASSWORD: ${POSTGRES_PASSWORD}
       PG_POOL_MAX: ${PG_POOL_MAX:-5}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-filmlab}
@@ -301,7 +305,7 @@ services:
       com.filmlab.phase: "phase1"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-filmlab}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-filmlab_local_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-filmlab}
     volumes:
       - filmlab_pgdata:/var/lib/postgresql/data
